@@ -113,6 +113,7 @@ jspm_packages/
 # Configuration files with sensitive data
 config.json
 src/config.json
+assets/js/config.js
 
 # Deployment artifacts
 deployments/
@@ -121,3 +122,20 @@ deployments/
 # Temporary files
 tmp/
 temp/
+Security Specialty Questions/*
+/docs/medium-blog-portfolio.md
+terraform/tfplan
+terraform/tfplan.backup
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/terraform.tfstate.backup.lock
+terraform/terraform.tfstate.lock
+terraform/terraform.tfstate.lock.backup
+terraform/terraform.tfstate.lock.backup.lock
+
+CKAD.pdf
+parsed_questions.js
+parse_questions.js
+fix_questions.js
+create_comprehensive_questions.js
+CKS EXAM/*
