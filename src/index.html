@@ -3170,6 +3170,8 @@
 
         /* Architecture Modal Text Colors - Dark Mode */
         [data-theme="dark"] #architecture-modal h2,
+        [data-theme="dark"] #architecture-modal h3 { background: none !important; -webkit-text-fill-color: #f8fafc !important; color: #f8fafc !important; }
+        [data-theme="dark"] #architecture-modal h2,
         [data-theme="dark"] #architecture-modal h3,
         [data-theme="dark"] #architecture-modal h4 {
             color: #f9fafb !important;
@@ -5649,7 +5651,7 @@
             }
 
             #main-content {
-                padding-top: 5rem !important;
+                padding-top: 8.5rem !important;
                 margin-top: 60px !important;
             }
 
@@ -5975,6 +5977,7 @@
 
         /* === Astryx x Kowalski x Hairline x Unslop Craft Layer === */
         html, body { overflow-x: hidden; max-width: 100vw; }
+        #main-content { padding-top: 8.5rem !important; }
         .lseg-role-pill {
             background: #fef2f2; color: #991b1b; border: 1px solid #fecaca;
             max-width: calc(100vw - 32px);
@@ -6009,23 +6012,44 @@
         button:active, .btn-primary:active, .btn-outline:active, .filter-chip:active {
             transform: scale(0.97);
         }
-        /* Hairline 1px Interactive Architecture Figure */
+        /* Hairline 1px Interactive Architecture Figure (Light & Dark Native) */
         .hairline-arch-shell {
-            background: rgba(15, 23, 42, 0.96);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             border-radius: 18px;
             padding: 20px 24px 18px;
-            box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
             text-align: left;
-            color: #e2e8f0;
+            color: #334155;
+        }
+        .hairline-arch-shell .hl-eyebrow { color: #64748b; }
+        .hairline-arch-shell .hl-badge-right { color: #dc2626; }
+        .hairline-arch-shell .hl-grid-line { stroke: rgba(15, 23, 42, 0.055); }
+        .hairline-arch-shell rect.node-box { fill: #f8fafc; stroke: #cbd5e1; }
+        .hairline-arch-shell text.hl-title { fill: #0f172a; }
+        .hairline-arch-shell text.hl-sub { fill: #475569; }
+        .hairline-arch-shell #hairline-arch-caption { color: #475569; }
+        .hairline-arch-shell #hairline-arch-caption strong { color: #0f172a; }
+        .hairline-node { cursor: pointer; transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+        .hairline-node:hover rect.node-box, .hairline-node.is-active rect.node-box {
+            stroke: #dc2626; stroke-width: 1.5; fill: rgba(220, 38, 38, 0.07);
         }
         [data-theme="dark"] .hairline-arch-shell {
             background: #0b1120;
             border-color: rgba(255, 255, 255, 0.10);
             box-shadow: 0 24px 56px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
         }
-        .hairline-node { cursor: pointer; transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
-        .hairline-node:hover rect.node-box, .hairline-node.is-active rect.node-box {
+        [data-theme="dark"] .hairline-arch-shell .hl-eyebrow { color: #94a3b8; }
+        [data-theme="dark"] .hairline-arch-shell .hl-badge-right { color: #f87171; }
+        [data-theme="dark"] .hairline-arch-shell .hl-grid-line { stroke: rgba(148, 163, 184, 0.07); }
+        [data-theme="dark"] .hairline-arch-shell rect.node-box { fill: rgba(15, 23, 42, 0.85); stroke: rgba(148, 163, 184, 0.28); }
+        [data-theme="dark"] .hairline-arch-shell text.hl-title { fill: #f8fafc; }
+        [data-theme="dark"] .hairline-arch-shell text.hl-sub { fill: #94a3b8; }
+        [data-theme="dark"] .hairline-arch-shell #hairline-arch-caption { color: #cbd5e1; }
+        [data-theme="dark"] .hairline-arch-shell #hairline-arch-caption strong { color: #ffffff; }
+        [data-theme="dark"] .hairline-node:hover rect.node-box,
+        [data-theme="dark"] .hairline-node.is-active rect.node-box {
             stroke: #dc2626; stroke-width: 1.5; fill: rgba(220, 38, 38, 0.14);
         }
         .hairline-signal {
@@ -6045,6 +6069,187 @@
         [data-theme="dark"] .project-card .text-gray-600 {
             color: #cbd5e1 !important;
         }
+
+        /* === Airtight Dark & Light Mode Contrast Guard === */
+        [data-theme="dark"] .bg-white,
+        [data-theme="dark"] .enhanced-card {
+            background-color: #161f30 !important;
+            border-color: rgba(255, 255, 255, 0.10) !important;
+        }
+        [data-theme="dark"] .bg-gray-50 {
+            background-color: #111827 !important;
+        }
+        [data-theme="dark"] section#skills,
+        [data-theme="dark"] section#projects,
+        [data-theme="dark"] section#contact {
+            background-color: #0d1320 !important;
+        }
+        [data-theme="dark"] section#about,
+        [data-theme="dark"] section#certifications,
+        [data-theme="dark"] section#experience,
+        [data-theme="dark"] section#blogs {
+            background-color: #111827 !important;
+        }
+        [data-theme="dark"] .bg-gray-100 {
+            background-color: rgba(255, 255, 255, 0.08) !important;
+            color: #e2e8f0 !important;
+        }
+        [data-theme="dark"] .bg-red-50 {
+            background-color: rgba(220, 38, 38, 0.18) !important;
+            color: #fecaca !important;
+            border-color: rgba(248, 113, 113, 0.35) !important;
+        }
+        [data-theme="dark"] .bg-red-100 {
+            background-color: rgba(220, 38, 38, 0.24) !important;
+            color: #fecaca !important;
+        }
+        [data-theme="dark"] .bg-green-100 {
+            background-color: rgba(16, 185, 129, 0.20) !important;
+            color: #a7f3d0 !important;
+        }
+        [data-theme="dark"] .bg-blue-100 {
+            background-color: rgba(59, 130, 246, 0.20) !important;
+            color: #bfdbfe !important;
+        }
+        [data-theme="dark"] .from-red-50.to-red-100 {
+            background: linear-gradient(135deg, rgba(127, 29, 29, 0.35), rgba(30, 41, 59, 0.95)) !important;
+            border-color: rgba(248, 113, 113, 0.30) !important;
+        }
+        [data-theme="dark"] .text-gray-900,
+        [data-theme="dark"] strong.text-gray-900 {
+            color: #f8fafc !important;
+        }
+        [data-theme="dark"] .text-gray-700 {
+            color: #e2e8f0 !important;
+        }
+        [data-theme="dark"] .text-gray-600 {
+            color: #cbd5e1 !important;
+        }
+        [data-theme="dark"] .text-gray-500 {
+            color: #94a3b8 !important;
+        }
+        [data-theme="dark"] .border-gray-200\/80,
+        [data-theme="dark"] .border-gray-200\/70,
+        [data-theme="dark"] .border-gray-100 {
+            border-color: rgba(255, 255, 255, 0.10) !important;
+        }
+        [data-theme="dark"] .border-red-200\/90,
+        [data-theme="dark"] .border-red-200\/80 {
+            border-color: rgba(248, 113, 113, 0.35) !important;
+        }
+        [data-theme="dark"] .btn-outline {
+            color: #f8fafc !important;
+            border-color: rgba(248, 113, 113, 0.65) !important;
+        }
+        [data-theme="dark"] .btn-outline:hover {
+            background-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+
+        /* === Modal & Project Pill Dark/Light Mode Polish === */
+        #architecture-modal, #modal-live-cost, #cks-modal, #scenario-modal, #service-quota-modal, #video-upload-modal {
+            z-index: 10050 !important;
+        }
+        [data-theme="dark"] .project-card .bg-red-50,
+        [data-theme="dark"] span.bg-red-50 {
+            background-color: rgba(220, 38, 38, 0.22) !important;
+            color: #fecaca !important;
+            border: 1px solid rgba(248, 113, 113, 0.35) !important;
+        }
+        [data-theme="dark"] .project-card .bg-gray-50 {
+            background-color: rgba(15, 23, 42, 0.72) !important;
+            border-color: rgba(255, 255, 255, 0.10) !important;
+        }
+        /* Architecture Modal Dark Mode */
+        [data-theme="dark"] #architecture-modal > div,
+        [data-theme="dark"] #architecture-modal .bg-white,
+        [data-theme="dark"] #architecture-modal .arch-node,
+        [data-theme="dark"] #architecture-modal .architecture-diagram {
+            background: #0f172a !important;
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+        }
+        [data-theme="dark"] #architecture-modal .arch-box,
+        [data-theme="dark"] #architecture-modal div[class*="bg-gradient"]:not(.bg-clip-text),
+        [data-theme="dark"] #architecture-modal .bg-gray-50,
+        [data-theme="dark"] #architecture-modal .bg-green-50,
+        [data-theme="dark"] #architecture-modal .bg-blue-50,
+        [data-theme="dark"] #architecture-modal .bg-orange-50,
+        [data-theme="dark"] #architecture-modal .bg-yellow-50,
+        [data-theme="dark"] #architecture-modal .bg-red-50 {
+            background: #161f30 !important;
+            border-color: rgba(255, 255, 255, 0.14) !important;
+            color: #f1f5f9 !important;
+        }
+        [data-theme="dark"] #architecture-modal h2,
+        [data-theme="dark"] #architecture-modal h3 { background: none !important; -webkit-text-fill-color: #f8fafc !important; color: #f8fafc !important; }
+        [data-theme="dark"] #architecture-modal h2,
+        [data-theme="dark"] #architecture-modal h3,
+        [data-theme="dark"] #architecture-modal h4,
+        [data-theme="dark"] #architecture-modal p,
+        [data-theme="dark"] #architecture-modal li,
+        [data-theme="dark"] #architecture-modal span {
+            color: #e2e8f0 !important;
+        }
+        /* Live Cost Monitoring Modal Dark Mode */
+        [data-theme="dark"] #modal-live-cost > div,
+        [data-theme="dark"] #modal-live-cost .bg-white,
+        [data-theme="dark"] #modal-live-cost .bg-gray-50,
+        [data-theme="dark"] #modal-live-cost .bg-red-50,
+        [data-theme="dark"] #modal-live-cost .bg-orange-50,
+        [data-theme="dark"] #modal-live-cost .bg-blue-50,
+        [data-theme="dark"] #modal-live-cost .bg-green-50 {
+            background: #111827 !important;
+            background-color: #111827 !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+            color: #f8fafc !important;
+        }
+        [data-theme="dark"] #modal-live-cost h2,
+        [data-theme="dark"] #modal-live-cost h3,
+        [data-theme="dark"] #modal-live-cost h4,
+        [data-theme="dark"] #modal-live-cost p,
+        [data-theme="dark"] #modal-live-cost span,
+        [data-theme="dark"] #modal-live-cost div.font-bold {
+            color: #f1f5f9 !important;
+        }
+        [data-theme="dark"] #modal-live-cost #modal-daily-cost {
+            color: #f87171 !important;
+        }
+        /* CKS Exam Preparation Modal Dark Mode */
+        [data-theme="dark"] #cks-modal .cks-modal-content,
+        [data-theme="dark"] #scenario-modal .cks-modal-content,
+        [data-theme="dark"] #cks-modal .cks-modal-body,
+        [data-theme="dark"] #scenario-modal .cks-modal-body {
+            background: #0f172a !important;
+            color: #f1f5f9 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        }
+        [data-theme="dark"] #cks-modal .bg-white,
+        [data-theme="dark"] #cks-modal .bg-gray-50,
+        [data-theme="dark"] #cks-modal .bg-blue-50,
+        [data-theme="dark"] #cks-modal .bg-green-50,
+        [data-theme="dark"] #cks-modal .bg-red-50,
+        [data-theme="dark"] #cks-modal .bg-yellow-50,
+        [data-theme="dark"] #cks-modal .bg-purple-50,
+        [data-theme="dark"] #scenario-modal .bg-white,
+        [data-theme="dark"] #scenario-modal .bg-gray-50 {
+            background: #161f30 !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+            color: #f1f5f9 !important;
+        }
+        [data-theme="dark"] #cks-modal h2,
+        [data-theme="dark"] #cks-modal h3,
+        [data-theme="dark"] #cks-modal h4,
+        [data-theme="dark"] #cks-modal p,
+        [data-theme="dark"] #cks-modal li,
+        [data-theme="dark"] #cks-modal span,
+        [data-theme="dark"] #scenario-modal h2,
+        [data-theme="dark"] #scenario-modal h3,
+        [data-theme="dark"] #scenario-modal p,
+        [data-theme="dark"] #scenario-modal li {
+            color: #e2e8f0 !important;
+        }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -6057,9 +6262,7 @@
     <script src="https://amazon-cognito-identity-js.min.js"></script>
     <script src="/js/auth.js"></script></head>
 <body class="transition-all duration-300" data-theme="light" style="background: var(--bg-primary); color: var(--text-primary);">
-    <a href=\"#main-content\" class=\"skip-to-content\">Skip to main content</a>
     <!-- Scroll Progress Indicator -->
-    <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <div class="scroll-progress" id="scroll-progress"></div>
     <!-- Floating Background Shapes -->
     <div class="floating-shapes">
@@ -6161,16 +6364,16 @@
     </div>
 
     <!-- Hero Section -->
-    <section id="main-content" class="pt-24 pb-20 px-4 bg-gradient-to-br from-gray-50 to-red-50 relative overflow-hidden" style="transition: padding-top 0.3s ease;">
+    <section id="main-content" class="pt-32 md:pt-36 pb-20 px-4 bg-gradient-to-br from-gray-50 to-red-50 relative overflow-hidden" style="transition: padding-top 0.3s ease;">
         <div class="scroll-progress-cyber"></div>
         <div class="particle-container"></div>
         <div class="max-w-7xl mx-auto text-center">
             <!-- Profile Image -->
             <div class="mb-6 fade-in profile-image-container">
-                <div class="w-32 h-32 mx-auto mb-5 relative parallax-profile profile-3d">
+                <div class="w-36 h-36 mx-auto mb-6 relative parallax-profile profile-3d">
                     <div class="w-full h-full rounded-full bg-gradient-to-r from-red-600 to-red-700 p-1 shadow-lg">
                         <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
-                            <img src="assets/images/profile/PXL_20221201_174040178.jpg" alt="Abhishek Gupta — Cloud Security Architect & Senior DevSecOps Engineer" class="w-28 h-28 rounded-full object-cover" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" onload="this.nextElementSibling.style.display='none';">
+                            <img src="assets/images/profile/PXL_20221201_174040178.jpg?v=2026" alt="Abhishek Gupta — Cloud Security Architect & Senior DevSecOps Engineer" class="w-full h-full rounded-full object-cover" style="object-position: center 18%; transform: scale(1.08);" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" onload="this.nextElementSibling.style.display='none';">
                             <div class="w-28 h-28 rounded-full bg-red-100 flex items-center justify-center text-red-600 font-bold text-2xl" style="display: none;">AG</div>
                         </div>
                     </div>
@@ -6228,14 +6431,14 @@
             <!-- Hairline 1px Interactive Architecture Figure (lucasmarkes/hairline) -->
             <div class="max-w-5xl mx-auto mt-10 slide-up">
                 <div class="hairline-arch-shell" id="hairline-arch-box">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-mono tracking-wider uppercase text-slate-400">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-mono tracking-wider uppercase hl-eyebrow">
                         <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-red-500"></span>INTERACTIVE HAIRLINE ARCHITECTURE &middot; CLICK OR HOVER ANY LAYER</span>
-                        <span class="text-red-400">AWS &middot; Azure &middot; Zero-Trust</span>
+                        <span class="hl-badge-right">AWS &middot; Azure &middot; Zero-Trust</span>
                     </div>
                     <svg viewBox="0 0 920 170" class="w-full h-auto" role="img" aria-label="Zero-Trust Cloud Security and Observability Architecture">
                         <defs>
                             <pattern id="hl-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(148,163,184,0.07)" stroke-width="1"/>
+                                <path d="M 24 0 L 0 0 0 24" fill="none" class="hl-grid-line" stroke-width="1"/>
                             </pattern>
                         </defs>
                         <rect width="920" height="170" fill="url(#hl-grid)" rx="12"/>
@@ -6247,38 +6450,38 @@
 
                         <!-- Node 1: IaC & Supply Chain -->
                         <g class="hairline-node is-active" data-stage="0" onclick="selectHairlineStage(0)" onmouseenter="selectHairlineStage(0)">
-                            <rect class="node-box" x="18" y="48" width="187" height="74" rx="10" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
+                            <rect class="node-box" x="18" y="48" width="187" height="74" rx="10"  stroke-width="1"/>
                             <circle cx="34" cy="70" r="3.5" fill="#ef4444"/>
-                            <text x="46" y="74" fill="#f8fafc" font-size="13" font-weight="700" font-family="Outfit, sans-serif">IaC &amp; CI/CD Gates</text>
-                            <text x="34" y="98" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">Terraform &middot; Helmfile &middot; SBOM</text>
+                            <text x="46" y="74" class="hl-title" font-size="13" font-weight="700" font-family="Outfit, sans-serif">IaC &amp; CI/CD Gates</text>
+                            <text x="34" y="98" class="hl-sub" font-size="10" font-family="JetBrains Mono, monospace">Terraform &middot; Helm &middot; SBOM</text>
                         </g>
 
                         <!-- Node 2: Zero-Trust IAM -->
                         <g class="hairline-node" data-stage="1" onclick="selectHairlineStage(1)" onmouseenter="selectHairlineStage(1)">
-                            <rect class="node-box" x="268" y="16" width="190" height="74" rx="10" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
+                            <rect class="node-box" x="268" y="16" width="190" height="74" rx="10"  stroke-width="1"/>
                             <circle cx="284" cy="38" r="3.5" fill="#94a3b8"/>
-                            <text x="296" y="42" fill="#f8fafc" font-size="13" font-weight="700" font-family="Outfit, sans-serif">Zero-Trust &amp; IAM</text>
-                            <text x="284" y="66" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">Least-Privilege &middot; Snyk &middot; Wiz</text>
+                            <text x="296" y="42" class="hl-title" font-size="13" font-weight="700" font-family="Outfit, sans-serif">Zero-Trust &amp; IAM</text>
+                            <text x="284" y="66" class="hl-sub" font-size="10" font-family="JetBrains Mono, monospace">IAM &middot; Snyk &middot; Wiz CSPM</text>
                         </g>
 
                         <!-- Node 3: Hybrid Kubernetes -->
                         <g class="hairline-node" data-stage="2" onclick="selectHairlineStage(2)" onmouseenter="selectHairlineStage(2)">
-                            <rect class="node-box" x="520" y="72" width="190" height="74" rx="10" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
+                            <rect class="node-box" x="520" y="72" width="190" height="74" rx="10"  stroke-width="1"/>
                             <circle cx="536" cy="94" r="3.5" fill="#94a3b8"/>
-                            <text x="548" y="98" fill="#f8fafc" font-size="13" font-weight="700" font-family="Outfit, sans-serif">AKS / EKS Runtime</text>
-                            <text x="536" y="122" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">CRDs &middot; Distroless &middot; RBAC</text>
+                            <text x="548" y="98" class="hl-title" font-size="13" font-weight="700" font-family="Outfit, sans-serif">AKS / EKS Runtime</text>
+                            <text x="536" y="122" class="hl-sub" font-size="10" font-family="JetBrains Mono, monospace">CRDs &middot; Distroless &middot; RBAC</text>
                         </g>
 
                         <!-- Node 4: Splunk & FinOps -->
                         <g class="hairline-node" data-stage="3" onclick="selectHairlineStage(3)" onmouseenter="selectHairlineStage(3)">
-                            <rect class="node-box" x="760" y="24" width="144" height="74" rx="10" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
+                            <rect class="node-box" x="760" y="24" width="144" height="74" rx="10"  stroke-width="1"/>
                             <circle cx="776" cy="46" r="3.5" fill="#ef4444"/>
-                            <text x="788" y="50" fill="#f8fafc" font-size="13" font-weight="700" font-family="Outfit, sans-serif">Splunk &amp; FinOps</text>
-                            <text x="776" y="74" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">SmartStore &middot; -45%</text>
+                            <text x="788" y="50" class="hl-title" font-size="13" font-weight="700" font-family="Outfit, sans-serif">Splunk &amp; FinOps</text>
+                            <text x="776" y="74" class="hl-sub" font-size="10" font-family="JetBrains Mono, monospace">SmartStore &middot; -45%</text>
                         </g>
                     </svg>
-                    <p id="hairline-arch-caption" class="mt-3 text-xs sm:text-sm text-slate-300 font-normal">
-                        <strong class="text-white">IaC &amp; CI/CD Gates:</strong> Codified Terraform, Helmfile, Snyk, Semgrep, and SBOM policy gates blocking 80% of violations pre-production and cutting rollout effort by 70%.
+                    <p id="hairline-arch-caption" class="mt-3 text-xs sm:text-sm font-normal">
+                        <strong>IaC &amp; CI/CD Gates:</strong> Codified Terraform, Helmfile, Snyk, Semgrep, and SBOM policy gates blocking 80% of violations pre-production and cutting rollout effort by 70%.
                     </p>
                 </div>
             </div>
@@ -6921,7 +7124,7 @@
                 <div class="bg-white p-8 rounded-xl shadow-sm project-card slide-up enhanced-card flex-shrink-0 w-[320px] sm:w-[410px] border border-red-200/90" data-tags="azure kubernetes monitoring security devops splunk">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-xl font-bold text-gray-900">Enterprise Splunk on AKS</h3>
-                        <span class="bg-red-600 text-white px-2.5 py-1 rounded-full text-xs font-mono font-semibold">LSEG &middot; 99.9%</span>
+                        <span class="bg-red-600 text-white px-2.5 py-1 rounded-full text-xs font-mono font-semibold whitespace-nowrap flex-shrink-0">LSEG &middot; 99.9%</span>
                     </div>
                     <p class="text-gray-600 mb-5 leading-relaxed text-sm">
                         Turned a shelved PoC into a <strong>99.9% available security observability platform</strong> on production Azure AKS with custom CRDs, Azure Blob SmartStore, Terraform, and Helmfile.
@@ -6948,13 +7151,13 @@
                 <div class="bg-white p-8 rounded-xl shadow-sm project-card slide-up enhanced-card flex-shrink-0 w-[320px] sm:w-[410px] border border-gray-200/80" data-tags="aws video-upload s3 lambda api-gateway cognito serverless multipart devops security">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-xl font-bold text-gray-900">VidQE &mdash; Serverless Video SaaS</h3>
-                        <span class="bg-emerald-600 text-white px-2.5 py-1 rounded-full text-xs font-mono font-semibold">LIVE &middot; $0 IDLE</span>
+                        <span class="bg-emerald-600 text-white px-2.5 py-1 rounded-full text-xs font-mono font-semibold whitespace-nowrap flex-shrink-0">LIVE &middot; $0 IDLE</span>
                     </div>
                     <p class="text-gray-600 mb-5 leading-relaxed text-sm">
                         Cloud-agnostic serverless media ingestion engine &amp; 120fps browser video studio with <strong>16 MB parallel multipart uploads</strong>, Zero-Trust IAM/RBAC, HMAC webhooks, and ~$0 idle cost.
                     </p>
                     <div class="bg-gray-900 text-white p-4 rounded-xl mb-5 cursor-pointer hover:bg-red-700 transition-colors" onclick="openVideoUploadModal()">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-3">
                             <div>
                                 <h4 class="font-semibold text-sm text-white">Interactive Architecture &amp; Specs</h4>
                                 <p class="text-gray-300 text-xs mt-0.5">Inspect multipart pipeline, security &amp; DevSecOps gates</p>
@@ -6986,13 +7189,13 @@
                 <div class="bg-white p-8 rounded-xl shadow-sm project-card slide-up enhanced-card flex-shrink-0 w-[320px] sm:w-[410px] border border-gray-200/80" data-tags="aws service-quota eip automation devops terraform monitoring">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-xl font-bold text-gray-900">AWS Service Quota Manager</h3>
-                        <span class="bg-gray-900 text-white px-2.5 py-1 rounded-full text-xs font-mono font-semibold">OPEN SOURCE</span>
+                        <span class="bg-gray-900 text-white px-2.5 py-1 rounded-full text-xs font-mono font-semibold whitespace-nowrap flex-shrink-0">OPEN SOURCE</span>
                     </div>
                     <p class="text-gray-600 mb-5 leading-relaxed text-sm">
                         Automated AWS Service Quota &amp; Elastic IP allocation manager with multi-account threshold monitoring, Terraform modules, and automated remediation workflows.
                     </p>
                     <div class="bg-gray-900 text-white p-4 rounded-xl mb-5 cursor-pointer hover:bg-red-700 transition-colors" onclick="openServiceQuotaModal()">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-3">
                             <div>
                                 <h4 class="font-semibold text-sm text-white">Interactive Demo &amp; Modules</h4>
                                 <p class="text-gray-300 text-xs mt-0.5">Explore EIP quota automation &amp; Terraform templates</p>
@@ -7313,7 +7516,7 @@
                             <div class="flex items-center justify-center mb-4">
                                 <div class="relative">
                                     <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center mr-4 shadow-2xl glow-effect">
-                                        <i class="fas fa-sitemap text-white text-2xl"></i>
+                                        <i class="fas fa-sitemap text-red-600 text-2xl"></i>
                                     </div>
                                     <div class="absolute -top-2 -right-2 w-6 h-6 bg-gradient-to-r from-green-400 to-blue-500 rounded-full flex items-center justify-center animate-pulse">
                                         <i class="fas fa-rocket text-white text-xs"></i>
@@ -8210,7 +8413,7 @@
                     mobileMenu.classList.remove('open');
                     // Reset padding when mobile menu is closed
                     if (mainContent) {
-                        mainContent.style.paddingTop = '6rem'; // Reset to original padding
+                        mainContent.style.paddingTop = '8.5rem'; // Reset to original padding
                     }
                 }
             }
@@ -8227,7 +8430,7 @@
                 mobileMenu.classList.remove('open');
                 // Reset padding when mobile menu is closed
                 if (mainContent) {
-                    mainContent.style.paddingTop = '6rem';
+                    mainContent.style.paddingTop = '8.5rem';
                 }
             }
         });
@@ -8603,8 +8806,7 @@ Timestamp: ${new Date().toLocaleString()}`;
         window.addEventListener('resize', debouncedResize);
         window.addEventListener('orientationchange', debouncedResize);
         
-        // Check for zoom changes periodically
-        setInterval(handleZoomChange, 500);
+        // Zoom/resize handled by debounced resize listener (zero 500ms polling)
 
         // Sanitize HTML content
         function sanitizeHTML(str) {
@@ -8910,7 +9112,12 @@ Timestamp: ${new Date().toLocaleString()}`;
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
                 
-                const response = await fetch(`https://${window.CONFIG?.aws?.bucket_name}.s3.${window.CONFIG?.project?.region}.amazonaws.com/billing-data.json`, {
+                if (window.__billingCache && (Date.now() - window.__billingCacheTs < 300000)) {
+                    clearTimeout(timeoutId);
+                    updateBillingUI(window.__billingCache);
+                    return;
+                }
+                const response = await fetch("/billing-data.json", {
                     signal: controller.signal
                 });
                 
@@ -8921,8 +9128,8 @@ Timestamp: ${new Date().toLocaleString()}`;
                 }
                 
                 const billingData = await response.json();
-                
-                // Update UI with billing data
+                window.__billingCache = billingData;
+                window.__billingCacheTs = Date.now();
                 updateBillingUI(billingData);
                 
                 // Store last update time and data

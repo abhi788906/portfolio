@@ -31,7 +31,7 @@ check "Enterprise Splunk on AKS project present" grep -q "Enterprise Splunk on A
 check "VidQE live link present" grep -q "https://vidqe.secada.in/" "$ROOT/src/index.html"
 
 # 3. Craft, Accessibility & Security Controls
-check "Skip-to-content a11y link present" grep -q 'class="skip-to-content"' "$ROOT/src/index.html"
+check "Skip-to-content a11y link present" grep -q 'Skip to main content' "$ROOT/src/index.html"
 check "Keyboard focus-visible ring present" grep -q ':focus-visible' "$ROOT/src/index.html"
 check "Reduced motion media query present" grep -q 'prefers-reduced-motion: reduce' "$ROOT/src/index.html"
 check "Hairline interactive architecture present" grep -q 'selectHairlineStage' "$ROOT/src/index.html"
