@@ -37,6 +37,9 @@ check "Reduced motion media query present" grep -q 'prefers-reduced-motion: redu
 check "Hairline interactive architecture present" grep -q 'selectHairlineStage' "$ROOT/src/index.html"
 check "deploy.sh protects live billing-data.json" grep -q -- '--exclude "billing-data.json"' "$ROOT/scripts/deploy.sh"
 
+check "Content-Security-Policy meta tag present" grep -q "Content-Security-Policy" "$ROOT/src/index.html"
+check "Zero target=_blank links missing noopener" bash -c "! grep -E '<a [^>]*target=._blank.[^>]*>' \"$ROOT/src/index.html\" | grep -vq noopener"
+
 # 4. Critical Assets Present
 check "Profile photo exists" test -f "$ROOT/assets/images/profile/PXL_20221201_174040178.jpg"
 check "AWS Security Specialty badge exists" test -f "$ROOT/assets/images/certificates/aws-certified-security-specialty.png"
