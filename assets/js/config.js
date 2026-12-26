@@ -31,8 +31,7 @@ const CONFIG = {
   },
   "cloudflare": {
     "domain": "secada.in",
-    "subdomain": "abhishek",
-    "api_token": "0-bU_gk14RWU4FbIzJI0fAIFxamV_b4uCZyim4BO"
+    "subdomain": "abhishek"
   }
 };
 

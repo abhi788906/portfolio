@@ -106,6 +106,8 @@ deploy_website() {
     # Sync files from temp directory to S3 bucket
     if aws s3 sync "$temp_dir" "s3://$bucket_name" \
         --delete \
+        --exclude "billing-data.json" \
+        --exclude ".DS_Store" \
         --cache-control "max-age=31536000" \
         --metadata-directive REPLACE; then
         

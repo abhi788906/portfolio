@@ -32,8 +32,7 @@ const CONFIG = {
   },
   "cloudflare": {
     "domain": "your-domain.com",
-    "subdomain": "your-subdomain",
-    "api_token": "YOUR_CLOUDFLARE_API_TOKEN_HERE"
+    "subdomain": "your-subdomain"
   }
 };
 
