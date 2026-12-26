@@ -6251,6 +6251,161 @@
         [data-theme="dark"] #scenario-modal li {
             color: #e2e8f0 !important;
         }
+
+        /* === 5-Skill Futuristic Craft: Pagination, Segmented Controls & 3D Isometric AWS Stage === */
+        .seg-bar {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 4px; border-radius: 12px;
+            background: #f1f5f9; border: 1px solid #e2e8f0;
+        }
+        [data-theme="dark"] .seg-bar {
+            background: #0f172a; border-color: rgba(255, 255, 255, 0.10);
+        }
+        .seg-btn {
+            padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+            color: #475569; cursor: pointer; border: none; background: transparent;
+            transition: background-color 180ms cubic-bezier(0.23,1,0.32,1), color 180ms cubic-bezier(0.23,1,0.32,1), transform 150ms cubic-bezier(0.23,1,0.32,1);
+        }
+        .seg-btn:hover { color: #0f172a; }
+        .seg-bar { position: relative; z-index: 30; }
+        .seg-btn { position: relative; z-index: 31; pointer-events: auto; }
+        .seg-btn.is-active, [data-theme="dark"] .seg-btn.is-active {
+            background: #dc2626 !important; color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+        }
+        [data-theme="dark"] .seg-btn { color: #94a3b8; }
+        [data-theme="dark"] .seg-btn:hover { color: #f8fafc; }
+
+        /* Smooth Project Carousel & Pagination Bar */
+        #projects-track {
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+        }
+        #projects-track > .project-card {
+            scroll-snap-align: start;
+        }
+        .pager-bar {
+            display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px;
+        }
+        .pager-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+            background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0; cursor: pointer;
+            transition: transform 160ms cubic-bezier(0.23,1,0.32,1), border-color 160ms, background-color 160ms;
+        }
+        .pager-btn:hover { border-color: #dc2626; color: #dc2626; transform: translateY(-1px); }
+        .pager-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+        [data-theme="dark"] .pager-btn {
+            background: #161f30; color: #f1f5f9; border-color: rgba(255,255,255,0.12);
+        }
+        [data-theme="dark"] .pager-btn:hover { border-color: #f87171; color: #fca5a5; }
+        .pager-dot {
+            width: 8px; height: 8px; border-radius: 999px; background: #cbd5e1;
+            border: none; cursor: pointer; padding: 0;
+            transition: width 220ms cubic-bezier(0.23,1,0.32,1), background-color 220ms;
+        }
+        .pager-dot.is-active { width: 26px; background: #dc2626; }
+        [data-theme="dark"] .pager-dot { background: #334155; }
+        [data-theme="dark"] .pager-dot.is-active { background: #ef4444; }
+
+        /* Compact Experience Mode */
+        #experience.is-compact .exp-bullets { display: none; }
+        #experience.is-compact .timeline-item > div { padding: 20px 24px !important; }
+
+        /* 3D Isometric AWS Architecture Stage (Light & Dark Native) */
+        .iso3d-viewport {
+            perspective: 1400px;
+            padding: 36px 32px 32px;
+            overflow: hidden;
+            border-radius: 18px;
+            background: radial-gradient(circle at 50% 0%, rgba(220,38,38,0.06), transparent 65%), #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        [data-theme="dark"] .iso3d-viewport {
+            background: radial-gradient(circle at 50% 0%, rgba(220,38,38,0.14), transparent 65%), #070c17;
+            border-color: rgba(255,255,255,0.10);
+        }
+        .iso3d-plane {
+            transform-style: preserve-3d;
+            transform: rotateX(14deg) rotateY(-4deg) rotateZ(1deg);
+            transition: transform 420ms cubic-bezier(0.23, 1, 0.32, 1);
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
+            max-width: 1080px; margin: 0 auto;
+        }
+        .iso3d-viewport.is-flat .iso3d-plane {
+            transform: none !important;
+        }
+        .iso3d-viewport.is-flat .iso3d-tile {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14) !important;
+        }
+        @media (max-width: 900px) {
+            .iso3d-plane { grid-template-columns: repeat(2, minmax(0, 1fr)); transform: none; }
+        }
+        @media (max-width: 560px) {
+            .iso3d-plane { grid-template-columns: 1fr; transform: none; }
+        }
+        .iso3d-tile {
+            position: relative;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            text-align: left;
+            transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), border-color 200ms, box-shadow 240ms;
+        }
+        .iso3d-tile.is-selected {
+            border-color: #dc2626;
+            box-shadow: 0 16px 36px rgba(220, 38, 38, 0.18), 0 0 0 1px rgba(220, 38, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+        .iso3d-tile:hover {
+            transform: translateY(-5px) translateZ(10px);
+            border-color: #dc2626;
+            box-shadow: 0 20px 44px rgba(220, 38, 38, 0.22), 0 0 0 1px rgba(220, 38, 38, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+        [data-theme="dark"] .iso3d-tile {
+            background: linear-gradient(155deg, #162033, #0f172a);
+            border-color: rgba(255, 255, 255, 0.14);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        }
+        [data-theme="dark"] .iso3d-tile:hover,
+        [data-theme="dark"] .iso3d-tile.is-selected {
+            border-color: #ef4444;
+            box-shadow: 0 20px 44px rgba(220, 38, 38, 0.26), 0 0 0 1px rgba(239, 68, 68, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+        .iso3d-layer-tag {
+            display: inline-flex; align-self: flex-start; width: fit-content; font-family: 'JetBrains Mono', monospace;
+            font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 3px 8px; border-radius: 6px; margin-bottom: 10px;
+            background: rgba(220, 38, 38, 0.10); color: #dc2626;
+        }
+        [data-theme="dark"] .iso3d-layer-tag { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+        .iso3d-inspector {
+            margin-top: 34px; padding: 20px 24px; border-radius: 14px;
+            background: #ffffff; border: 1px solid #e2e8f0;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+        }
+        [data-theme="dark"] .iso3d-inspector {
+            background: #111827; border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Clean vertical breathing room inside System Architecture flow container */
+        .architecture-container { padding-top: 40px !important; overflow: visible !important; margin-top: 24px !important; }
+        .architecture-diagram { padding-top: 56px !important; }
+        .terraform-box-label, .iac-label { top: 8px !important; }
+
+        /* Smooth scroll-triggered section title reveal (GPU-composited) */
+        .section-title.reveal-ready {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 420ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .section-title.reveal-ready.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -6259,10 +6414,8 @@
             }
         }
     </style>
-    <script src="https://sdk.amazonaws.com/js/aws-sdk-2.1001.0.min.js"></script>
-    <script src="https://amazon-cognito-identity-js.min.js"></script>
-    <script src="/js/auth.js"></script></head>
-<body class="transition-all duration-300" data-theme="light" style="background: var(--bg-primary); color: var(--text-primary);">
+    </head>
+<body class="transition-transform duration-200" data-theme="light" style="background: var(--bg-primary); color: var(--text-primary);">
     <!-- Scroll Progress Indicator -->
     <div class="scroll-progress" id="scroll-progress"></div>
     <!-- Floating Background Shapes -->
@@ -6276,7 +6429,7 @@
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-red-600 text-white px-4 py-2 rounded-lg z-50">Skip to main content</a>
 
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 border-b shadow-sm enhanced-card transition-all duration-300 nav-sticky nav-3d" style="background: var(--nav-bg); border-color: var(--border-color); z-index: 9999;">
+    <nav class="fixed top-0 w-full z-50 border-b shadow-sm enhanced-card transition-transform duration-200 nav-sticky nav-3d" style="background: var(--nav-bg); border-color: var(--border-color); z-index: 9999;">
         <div class="max-w-7xl mx-auto px-4 py-4">
             <div class="flex justify-between items-center">
                 <div class="flex items-center space-x-3">
@@ -6291,8 +6444,8 @@
                         <i class="fas fa-sun text-yellow-500 text-sm"></i>
                         <label class="relative inline-flex items-center cursor-pointer">
                             <input type="checkbox" id="theme-toggle" class="sr-only" onchange="toggleTheme()">
-                            <div class="w-11 h-6 bg-gray-200 rounded-full transition-all duration-300 relative" id="slider-track">
-                                <div class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-md transition-all duration-300 transform translate-x-0" id="slider-thumb"></div>
+                            <div class="w-11 h-6 bg-gray-200 rounded-full transition-transform duration-200 relative" id="slider-track">
+                                <div class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-md transition-transform duration-200 transform translate-x-0" id="slider-thumb"></div>
                             </div>
                         </label>
                         <i class="fas fa-moon text-gray-600 text-sm"></i>
@@ -6303,21 +6456,21 @@
                 
                 <!-- Desktop Navigation -->
                 <div class="hidden lg:flex space-x-8 font-medium">
-                    <button onclick="scrollToSection('about')" data-section="about" class="nav-link transition-all duration-300 hover:scale-105" style="color: var(--text-secondary);">About</button>
-                    <button onclick="scrollToSection('certifications')" data-section="certifications" class="nav-link transition-all duration-300 hover:scale-105" style="color: var(--text-secondary);">Certifications</button>
-                    <button onclick="scrollToSection('skills')" data-section="skills" class="nav-link transition-all duration-300 hover:scale-105" style="color: var(--text-secondary);">Skills</button>
-                    <button onclick="scrollToSection('experience')" data-section="experience" class="nav-link transition-all duration-300 hover:scale-105" style="color: var(--text-secondary);">Experience</button>
-                    <button onclick="scrollToSection('projects')" data-section="projects" class="nav-link transition-all duration-300 hover:scale-105" style="color: var(--text-secondary);">Projects</button>
-                    <button onclick="scrollToSection('blogs')" data-section="blogs" class="nav-link transition-all duration-300 hover:scale-105" style="color: var(--text-secondary);">Blogs</button>
-                    <button onclick="showArchitectureModal()" class="nav-link transition-all duration-300 hover:scale-105" style="color: var(--text-secondary);">
+                    <button onclick="scrollToSection('about')" data-section="about" class="nav-link transition-transform duration-200 hover:scale-105" style="color: var(--text-secondary);">About</button>
+                    <button onclick="scrollToSection('certifications')" data-section="certifications" class="nav-link transition-transform duration-200 hover:scale-105" style="color: var(--text-secondary);">Certifications</button>
+                    <button onclick="scrollToSection('skills')" data-section="skills" class="nav-link transition-transform duration-200 hover:scale-105" style="color: var(--text-secondary);">Skills</button>
+                    <button onclick="scrollToSection('experience')" data-section="experience" class="nav-link transition-transform duration-200 hover:scale-105" style="color: var(--text-secondary);">Experience</button>
+                    <button onclick="scrollToSection('projects')" data-section="projects" class="nav-link transition-transform duration-200 hover:scale-105" style="color: var(--text-secondary);">Projects</button>
+                    <button onclick="scrollToSection('blogs')" data-section="blogs" class="nav-link transition-transform duration-200 hover:scale-105" style="color: var(--text-secondary);">Blogs</button>
+                    <button onclick="showArchitectureModal()" class="nav-link transition-transform duration-200 hover:scale-105" style="color: var(--text-secondary);">
                         <i class="fas fa-sitemap mr-1"></i>Architecture
                     </button>
-                    <button onclick="scrollToSection('contact')" data-section="contact" class="nav-link transition-all duration-300 hover:scale-105" style="color: var(--text-secondary);">Contact</button>
+                    <button onclick="scrollToSection('contact')" data-section="contact" class="nav-link transition-transform duration-200 hover:scale-105" style="color: var(--text-secondary);">Contact</button>
 
                 </div>
                 
                 <!-- Mobile Menu Button -->
-                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 hover:text-red-600 transition-all duration-300 hover:scale-110" style="color: var(--text-secondary);">
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 hover:text-red-600 transition-transform duration-200 hover:scale-110" style="color: var(--text-secondary);">
                     <i class="fas fa-bars text-xl"></i>
                 </button>
             </div>
@@ -6325,28 +6478,28 @@
             <!-- Enhanced Mobile Menu -->
             <div id="mobile-menu" class="lg:hidden mobile-nav hidden mt-4 pb-4 border-t backdrop-blur-sm rounded-lg shadow-lg z-50" style="border-color: var(--border-color); background: var(--nav-bg); z-index: 9999;">
                 <div class="flex flex-col space-y-3 pt-4 px-4">
-                    <button onclick="scrollToSection('about'); toggleMobileMenu();" data-section="about" class="mobile-nav-item text-left transition-all duration-300 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
+                    <button onclick="scrollToSection('about'); toggleMobileMenu();" data-section="about" class="mobile-nav-item text-left transition-transform duration-200 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
                         <i class="fas fa-user mr-2"></i>About
                     </button>
-                    <button onclick="scrollToSection('certifications'); toggleMobileMenu();" data-section="certifications" class="mobile-nav-item text-left transition-all duration-300 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
+                    <button onclick="scrollToSection('certifications'); toggleMobileMenu();" data-section="certifications" class="mobile-nav-item text-left transition-transform duration-200 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
                         <i class="fas fa-certificate mr-2"></i>Certifications
                     </button>
-                    <button onclick="scrollToSection('skills'); toggleMobileMenu();" data-section="skills" class="mobile-nav-item text-left transition-all duration-300 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
+                    <button onclick="scrollToSection('skills'); toggleMobileMenu();" data-section="skills" class="mobile-nav-item text-left transition-transform duration-200 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
                         <i class="fas fa-cogs mr-2"></i>Skills
                     </button>
-                    <button onclick="scrollToSection('experience'); toggleMobileMenu();" data-section="experience" class="mobile-nav-item text-left transition-all duration-300 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
+                    <button onclick="scrollToSection('experience'); toggleMobileMenu();" data-section="experience" class="mobile-nav-item text-left transition-transform duration-200 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
                         <i class="fas fa-briefcase mr-2"></i>Experience
                     </button>
-                    <button onclick="scrollToSection('projects'); toggleMobileMenu();" data-section="projects" class="mobile-nav-item text-left transition-all duration-300 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
+                    <button onclick="scrollToSection('projects'); toggleMobileMenu();" data-section="projects" class="mobile-nav-item text-left transition-transform duration-200 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
                         <i class="fas fa-project-diagram mr-2"></i>Projects
                     </button>
-                    <button onclick="scrollToSection('blogs'); toggleMobileMenu();" data-section="blogs" class="mobile-nav-item text-left transition-all duration-300 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
+                    <button onclick="scrollToSection('blogs'); toggleMobileMenu();" data-section="blogs" class="mobile-nav-item text-left transition-transform duration-200 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
                         <i class="fas fa-book-open mr-2"></i>Blogs
                     </button>
-                    <button onclick="showArchitectureModal(); toggleMobileMenu();" class="mobile-nav-item text-left transition-all duration-300 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
+                    <button onclick="showArchitectureModal(); toggleMobileMenu();" class="mobile-nav-item text-left transition-transform duration-200 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
                         <i class="fas fa-sitemap mr-2"></i>Architecture
                     </button>
-                    <button onclick="scrollToSection('contact'); toggleMobileMenu();" data-section="contact" class="mobile-nav-item text-left transition-all duration-300 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
+                    <button onclick="scrollToSection('contact'); toggleMobileMenu();" data-section="contact" class="mobile-nav-item text-left transition-transform duration-200 py-2 px-3 rounded-lg hover:bg-red-50" style="color: var(--text-secondary);">
                         <i class="fas fa-envelope mr-2"></i>Contact
                     </button>
                     
@@ -6495,7 +6648,7 @@
             <div class="text-center mb-14">
                 <div class="flex items-center justify-center mb-3">
                     <svg class="w-7 h-7 text-red-600 mr-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                    <h2 class="text-4xl font-bold text-gray-900 section-title">About Me</h2>
+                    <h2 class="text-4xl font-bold text-gray-900 section-title section-3d">About Me</h2>
                 </div>
             </div>
 
@@ -6599,14 +6752,22 @@
             <div class="text-center mb-14">
                 <div class="flex items-center justify-center mb-3">
                     <svg class="w-7 h-7 text-red-600 mr-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-                    <h2 class="text-4xl font-bold text-gray-900 section-title">Certifications</h2>
+                    <h2 class="text-4xl font-bold text-gray-900 section-title section-3d">Certifications</h2>
                 </div>
                 <p class="text-gray-600 text-base max-w-2xl mx-auto">8 industry-recognized credentials spanning AWS Security &amp; DevOps, Kubernetes, and HashiCorp Terraform.</p>
+                <div class="mt-6 flex justify-center">
+                    <div class="seg-bar" role="tablist" aria-label="Filter certifications">
+                        <button type="button" class="seg-btn is-active" onclick="filterCerts('all', this)">All (8)</button>
+                        <button type="button" class="seg-btn" onclick="filterCerts('aws', this)">AWS (5)</button>
+                        <button type="button" class="seg-btn" onclick="filterCerts('k8s', this)">Kubernetes (2)</button>
+                        <button type="button" class="seg-btn" onclick="filterCerts('iac', this)">Terraform (1)</button>
+                    </div>
+                </div>
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- 1. AWS Certified Security - Specialty -->
-                <div class="bg-white p-7 rounded-xl shadow-sm border border-red-200/90 card-hover slide-up enhanced-card">
+                <div data-cert-cat="aws" class="cert-card bg-white p-7 rounded-xl shadow-sm border border-red-200/90 card-hover slide-up enhanced-card">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1">
                             <img src="assets/images/certificates/aws-certified-security-specialty.png" alt="AWS Certified Security - Specialty" class="w-full h-full object-contain" loading="lazy">
@@ -6619,7 +6780,7 @@
                 </div>
 
                 <!-- 2. AWS Certified DevOps Engineer - Professional -->
-                <div class="bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
+                <div data-cert-cat="aws" class="cert-card bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1">
                             <img src="assets/images/certificates/aws-certified-devops-engineer-professional.png" alt="AWS DevOps Engineer Professional" class="w-full h-full object-contain" loading="lazy">
@@ -6634,7 +6795,7 @@
                 </div>
 
                 <!-- 3. CKA -->
-                <div class="bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
+                <div data-cert-cat="k8s" class="cert-card bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1">
                             <img src="assets/images/certificates/cka-certified-kubernetes-administrator.png" alt="Certified Kubernetes Administrator" class="w-full h-full object-contain" loading="lazy">
@@ -6649,7 +6810,7 @@
                 </div>
 
                 <!-- 4. CKAD -->
-                <div class="bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
+                <div data-cert-cat="k8s" class="cert-card bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1">
                             <img src="assets/images/certificates/ckad-certified-kubernetes-application-developer.png" alt="Certified Kubernetes Application Developer" class="w-full h-full object-contain" loading="lazy">
@@ -6664,7 +6825,7 @@
                 </div>
 
                 <!-- 5. HashiCorp Terraform Associate -->
-                <div class="bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
+                <div data-cert-cat="iac" class="cert-card bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1">
                             <img src="assets/images/certificates/hashicorp-certified-terraform-associate-003.png" alt="HashiCorp Terraform Associate 003" class="w-full h-full object-contain" loading="lazy">
@@ -6679,7 +6840,7 @@
                 </div>
 
                 <!-- 6. AWS Solutions Architect - Associate -->
-                <div class="bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
+                <div data-cert-cat="aws" class="cert-card bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1">
                             <img src="assets/images/certificates/aws-certified-solutions-architect-associate.png" alt="AWS Certified Solutions Architect Associate" class="w-full h-full object-contain" loading="lazy">
@@ -6692,7 +6853,7 @@
                 </div>
 
                 <!-- 7. AWS SysOps + Developer Associate + Summary -->
-                <div class="bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
+                <div data-cert-cat="aws" class="cert-card bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center text-red-600 font-mono font-bold text-sm">AWS</div>
                         <span class="bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full text-xs font-mono font-semibold">ASSOCIATE</span>
@@ -6702,12 +6863,12 @@
                     <div class="text-xs font-mono text-gray-500">Operations &middot; Reliability &middot; CloudWatch</div>
                 </div>
 
-                <div class="bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
+                <div data-cert-cat="aws" class="cert-card bg-white p-7 rounded-xl shadow-sm border border-gray-200/80 card-hover slide-up enhanced-card">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center text-red-600 font-mono font-bold text-sm">AWS</div>
                         <span class="bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full text-xs font-mono font-semibold">ASSOCIATE</span>
                     </div>
-                    <h3 class="text-lg font-bold text-gray-900 mb-1.5">AWS Certified Developer &ndash; Associate</h3>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1.5" data-dev-cert="1">AWS Certified Developer &ndash; Associate</h3>
                     <p class="text-gray-600 text-sm mb-2">Amazon Web Services</p>
                     <div class="text-xs font-mono text-gray-500">Lambda &middot; API Gateway &middot; DynamoDB</div>
                 </div>
@@ -6802,7 +6963,7 @@
             <div class="text-center mb-14">
                 <div class="flex items-center justify-center mb-3">
                     <svg class="w-7 h-7 text-red-600 mr-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    <h2 class="text-4xl font-bold text-gray-900 section-title">Technical Skills</h2>
+                    <h2 class="text-4xl font-bold text-gray-900 section-title section-3d">Technical Skills</h2>
                 </div>
                 <p class="text-gray-600 text-base max-w-2xl mx-auto">Hands-on production depth across multi-cloud security architecture, Kubernetes, observability, and DevSecOps automation.</p>
             </div>
@@ -6929,8 +7090,9 @@
             <div class="text-center mb-14">
                 <div class="flex items-center justify-center mb-3">
                     <svg class="w-7 h-7 text-red-600 mr-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    <h2 class="text-4xl font-bold text-gray-900 section-title">Professional Experience</h2>
+                    <h2 class="text-4xl font-bold text-gray-900 section-title section-3d">Professional Experience</h2>
                 </div>
+                <div class="mt-4 flex justify-center"><div class="seg-bar" role="tablist" aria-label="Experience density"><button type="button" class="seg-btn is-active" onclick="setExpMode('full', this)">Full Timeline</button><button type="button" class="seg-btn" onclick="setExpMode('compact', this)">Executive Compact</button></div></div>
             </div>
 
             <div class="relative">
@@ -6947,7 +7109,7 @@
                                 </div>
                                 <span class="bg-red-600 text-white px-3.5 py-1 rounded-full text-xs font-mono font-semibold self-start">Mar 2026 &ndash; Present</span>
                             </div>
-                            <ul class="text-gray-600 space-y-2.5 text-sm leading-relaxed mb-5">
+                            <ul class="exp-bullets text-gray-600 space-y-2.5 text-sm leading-relaxed mb-5">
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Deployed Splunk on production AKS with custom CRDs and Azure Blob Storage SmartStore, cutting hot-tier storage spend by <strong class="text-gray-900">45%</strong> while scaling high-throughput security log retention.</span></li>
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Revived a discarded observability design through GitLab DevSecOps automation, turning it into a <strong class="text-gray-900">99.9% available</strong> platform monitoring high-packet security telemetry.</span></li>
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Codified Splunk installation, upgrades, and hybrid on-premises integrations using Terraform, Helm charts, and Helmfile, cutting rollout effort by <strong class="text-gray-900">70%</strong> with zero-downtime deployments and SSO.</span></li>
@@ -6977,7 +7139,7 @@
                                 </div>
                                 <span class="bg-red-100 text-red-800 px-3.5 py-1 rounded-full text-xs font-mono font-semibold self-start">Oct 2025 &ndash; Feb 2026</span>
                             </div>
-                            <ul class="text-gray-600 space-y-2.5 text-sm leading-relaxed mb-5">
+                            <ul class="exp-bullets text-gray-600 space-y-2.5 text-sm leading-relaxed mb-5">
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Engineered security-by-design serverless reference architectures for AWS-first SaaS teams, reducing baseline cloud spend by <strong class="text-gray-900">35%</strong> under least-privilege controls.</span></li>
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Designed automated governance guardrails, policy checks, and operational runbooks, cutting manual security and onboarding toil by <strong class="text-gray-900">50%</strong>.</span></li>
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Established pre-production security architecture reviews and CI/CD gates (IaC scanning, container validation, SBOM enforcement), blocking <strong class="text-gray-900">80%</strong> of policy violations before release.</span></li>
@@ -7002,7 +7164,7 @@
                                 </div>
                                 <span class="bg-red-100 text-red-800 px-3.5 py-1 rounded-full text-xs font-mono font-semibold self-start">Feb 2025 &ndash; Sep 2025</span>
                             </div>
-                            <ul class="text-gray-600 space-y-2.5 text-sm leading-relaxed mb-5">
+                            <ul class="exp-bullets text-gray-600 space-y-2.5 text-sm leading-relaxed mb-5">
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Architected automated VDI provisioning with Terraform and Jenkins for AWS WorkSpaces, cutting environment spin-up time by <strong class="text-gray-900">40%</strong> and eliminating configuration drift.</span></li>
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Built reusable Terraform security modules with standardized monitoring guardrails, cutting cross-team provisioning effort by <strong class="text-gray-900">50%</strong>.</span></li>
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Hardened container base images via Snyk remediation, cutting high and critical CVEs by <strong class="text-gray-900">65%</strong>, and packaged hardened Linux RPM/DEB base images for multi-environment CI/CD.</span></li>
@@ -7029,7 +7191,7 @@
                                 </div>
                                 <span class="bg-red-100 text-red-800 px-3.5 py-1 rounded-full text-xs font-mono font-semibold self-start">Oct 2023 &ndash; Dec 2024</span>
                             </div>
-                            <ul class="text-gray-600 space-y-2.5 text-sm leading-relaxed mb-5">
+                            <ul class="exp-bullets text-gray-600 space-y-2.5 text-sm leading-relaxed mb-5">
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Migrated regulated healthcare workloads to Microsoft Azure with Terraform and Ansible, delivering <strong class="text-gray-900">HIPAA-aligned</strong> cloud security architecture with zero downtime.</span></li>
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Standardized Kubernetes deployments using Helm and Kustomize, cutting configuration drift by <strong class="text-gray-900">30%</strong> and enforcing uniform security baselines.</span></li>
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Accelerated Azure DevOps pipelines to cut deployment timelines by <strong class="text-gray-900">90%</strong> and integrated Semgrep, Snyk, and SBOM checks to cut remediation time by <strong class="text-gray-900">70%</strong>.</span></li>
@@ -7055,7 +7217,7 @@
                                 </div>
                                 <span class="bg-red-100 text-red-800 px-3.5 py-1 rounded-full text-xs font-mono font-semibold self-start">Jun 2022 &ndash; Oct 2023</span>
                             </div>
-                            <ul class="text-gray-600 space-y-2.5 text-sm leading-relaxed mb-5">
+                            <ul class="exp-bullets text-gray-600 space-y-2.5 text-sm leading-relaxed mb-5">
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Implemented Zero-Trust IAM authentication controls for high-traffic streaming services, raising compliance by <strong class="text-gray-900">50%</strong> and cutting breach risk by <strong class="text-gray-900">70%</strong>.</span></li>
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Centralized cloud threat detection with CloudTrail and GuardDuty, dropping MTTD and MTTR from <strong class="text-gray-900">hours to seconds</strong> via automated runbooks.</span></li>
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Built distroless container hardening pipelines cutting base image size &amp; CVEs by <strong class="text-gray-900">60%</strong>, and developed Python &amp; Go CI/CD security utilities saving <strong class="text-gray-900">30+ hours/month</strong>.</span></li>
@@ -7080,7 +7242,7 @@
                                 </div>
                                 <span class="bg-red-100 text-red-800 px-3.5 py-1 rounded-full text-xs font-mono font-semibold self-start">Nov 2020 &ndash; Jun 2022</span>
                             </div>
-                            <ul class="text-gray-600 space-y-2.5 text-sm leading-relaxed mb-5">
+                            <ul class="exp-bullets text-gray-600 space-y-2.5 text-sm leading-relaxed mb-5">
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Orchestrated database migrations to Amazon RDS with repeatable cutover scripts, cutting planned downtime by <strong class="text-gray-900">40%</strong>.</span></li>
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Scaled multi-account governance with Terraform, CloudFormation, AWS Control Tower, and GuardDuty guardrails, cutting manual errors by <strong class="text-gray-900">25%</strong>.</span></li>
                                 <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold">&rsaquo;</span><span>Delivered serverless APIs on AWS Lambda &amp; API Gateway (cutting spend by <strong class="text-gray-900">40%</strong>) and automated Helm upgrades &amp; compliance tagging (cutting audit prep by <strong class="text-gray-900">50%</strong>).</span></li>
@@ -7120,7 +7282,7 @@
                 </div>
             </div>
             
-            <div class="flex gap-8 overflow-x-auto pt-6 pb-10 scrollbar-hide px-4">
+            <div id="projects-track" class="flex gap-8 overflow-x-auto pt-6 pb-10 scrollbar-hide px-4">
                 <!-- Flagship 1: Enterprise Splunk on AKS & SmartStore (LSEG) -->
                 <div class="bg-white p-8 rounded-xl shadow-sm project-card slide-up enhanced-card flex-shrink-0 w-[320px] sm:w-[410px] border border-red-200/90" data-tags="azure kubernetes monitoring security devops splunk">
                     <div class="flex items-center justify-between mb-4">
@@ -7416,6 +7578,14 @@
 
 
             </div>
+
+            <!-- Tactile Carousel Pagination Bar -->
+            <div class="pager-bar" aria-label="Projects pagination">
+                <button type="button" id="proj-prev-btn" class="pager-btn" onclick="stepProjects(-1)" aria-label="Previous projects">&larr; Prev</button>
+                <div id="proj-dots" class="flex items-center gap-2"></div>
+                <span id="proj-page-label" class="text-xs font-mono text-gray-500 tabular-nums px-1">1 / 4</span>
+                <button type="button" id="proj-next-btn" class="pager-btn" onclick="stepProjects(1)" aria-label="Next projects">Next &rarr;</button>
+            </div>
         </div>
     </section>
 
@@ -7473,7 +7643,7 @@
 
     <!-- Architecture Modal -->
     <div id="architecture-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-7xl w-full max-h-[90vh] overflow-y-auto relative transform scale-95 opacity-0 transition-all duration-500 ease-out shadow-2xl border border-gray-200 dark:border-gray-700" style="background: white;">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-7xl w-full max-h-[90vh] overflow-y-auto relative transform scale-95 opacity-0 transition-colors duration-200 duration-500 ease-out shadow-2xl border border-gray-200 dark:border-gray-700" style="background: white;">
             <!-- Modal Header -->
             <div class="sticky top-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-6 rounded-t-2xl backdrop-blur-sm" style="background: white;">
                 <div class="flex justify-between items-center">
@@ -7486,7 +7656,7 @@
                             <p class="text-gray-600 dark:text-gray-300 mt-1" style="color: #6b7280;">Production-grade DevOps infrastructure</p>
                         </div>
                     </div>
-                    <button onclick="hideArchitectureModal()" class="text-gray-500 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-400 transition-all duration-300 hover:scale-110 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <button onclick="hideArchitectureModal()" class="text-gray-500 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-400 transition-transform duration-200 hover:scale-110 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
                         <i class="fas fa-times text-2xl"></i>
                     </button>
                 </div>
@@ -7497,7 +7667,7 @@
                 <!-- Architecture Diagram Section -->
                 <div class="bg-gradient-to-br from-white via-red-50 to-white dark:from-gray-800 dark:via-red-900/30 dark:to-gray-800 relative overflow-hidden rounded-xl p-8 border border-gray-200 dark:border-gray-600 shadow-lg" style="background: linear-gradient(to bottom right, white, #fef2f2, white);">
                     <!-- Animated Background Elements -->
-                    <div class="absolute inset-0 opacity-5">
+                    <div class="absolute inset-0 opacity-5 pointer-events-none">
                         <div class="absolute top-20 left-20 w-32 h-32 bg-red-500 rounded-full blur-3xl animate-pulse"></div>
                         <div class="absolute top-40 right-32 w-24 h-24 bg-red-400 rounded-full blur-2xl animate-pulse" style="animation-delay: 1s;"></div>
                         <div class="absolute bottom-32 left-1/3 w-28 h-28 bg-red-300 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
@@ -7540,13 +7710,64 @@
                             </div>
                         </div>
 
+                                <!-- Interactive 3D Isometric Production AWS Architecture Stage -->
+                                <div class="mb-8">
+                                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                        <div class="text-left">
+                                            <div class="text-xs font-mono uppercase tracking-wider text-red-600 font-semibold">Live Production AWS + Cloudflare Topology</div>
+                                            <div class="text-sm text-gray-600">Click any 3D service block to inspect Terraform resources, security controls &amp; cost</div>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <div class="seg-bar">
+                                                <button type="button" class="seg-btn is-active" onclick="setArch3DMode(true, this)">3D Isometric</button>
+                                                <button type="button" class="seg-btn" onclick="setArch3DMode(false, this)">Flat 2D</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="iso3d-viewport" class="iso3d-viewport">
+                                        <div class="iso3d-plane">
+                                            <button type="button" class="iso3d-tile is-selected" onclick="inspectAwsNode(0, this)">
+                                                <span class="iso3d-layer-tag">01 &middot; Edge WAF</span>
+                                                <div class="font-bold text-gray-900 text-base mb-1">Cloudflare Perimeter</div>
+                                                <div class="text-xs text-gray-600 leading-relaxed mb-3">DNS (abhishek.secada.in), WAF Ruleset, Rate Limiting &amp; Strict TLS 1.3.</div>
+                                                <div class="text-[11px] font-mono text-red-600">cloudflare.tf &middot; 10 res</div>
+                                            </button>
+                                            <button type="button" class="iso3d-tile" onclick="inspectAwsNode(1, this)">
+                                                <span class="iso3d-layer-tag">02 &middot; Global CDN</span>
+                                                <div class="font-bold text-gray-900 text-base mb-1">CloudFront + OAC</div>
+                                                <div class="text-xs text-gray-600 leading-relaxed mb-3">Distribution E1B34WDBG65GFG, ACM TLSv1.2+, SigV4 OAC &amp; strict CSP.</div>
+                                                <div class="text-[11px] font-mono text-red-600">main.tf &middot; Edge Cached</div>
+                                            </button>
+                                            <button type="button" class="iso3d-tile" onclick="inspectAwsNode(2, this)">
+                                                <span class="iso3d-layer-tag">03 &middot; Private Origin</span>
+                                                <div class="font-bold text-gray-900 text-base mb-1">Private S3 Vault</div>
+                                                <div class="text-xs text-gray-600 leading-relaxed mb-3">abhishek-portfolio-website (ap-south-1), Public Access Blocked &amp; Versioned.</div>
+                                                <div class="text-[11px] font-mono text-red-600">main.tf &middot; Zero Public ACL</div>
+                                            </button>
+                                            <button type="button" class="iso3d-tile" onclick="inspectAwsNode(3, this)">
+                                                <span class="iso3d-layer-tag">04 &middot; FinOps API</span>
+                                                <div class="font-bold text-gray-900 text-base mb-1">Lambda Cost Explorer</div>
+                                                <div class="text-xs text-gray-600 leading-relaxed mb-3">Scheduled Lambda writes /billing-data.json from AWS Cost Explorer (~$0 idle).</div>
+                                                <div class="text-[11px] font-mono text-red-600">billing-api.tf &middot; 9 res</div>
+                                            </button>
+                                        </div>
+                                        <div id="iso3d-inspector" class="iso3d-inspector">
+                                            <div>
+                                                <div id="iso3d-insp-title" class="font-bold text-gray-900 text-sm">Cloudflare Zero-Trust Edge Perimeter</div>
+                                                <div id="iso3d-insp-desc" class="text-xs text-gray-600 mt-0.5">Enforces DDoS mitigation, WAF rulesets, rate limiting, browser integrity checks, and strict SSL before traffic ever touches AWS CloudFront.</div>
+                                            </div>
+                                            <span id="iso3d-insp-badge" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-red-50 text-red-700 whitespace-nowrap">TLS 1.3 &middot; WAF Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+
                         <!-- Architecture Diagram Container -->
                         <div class="architecture-container relative">
                             <!-- AWS Style Background Grid -->
                             <div class="aws-grid-overlay"></div>
                             <div class="architecture-diagram-wrapper">
                                 <!-- Clean Architecture Diagram -->
-                                <div class="architecture-diagram" id="architecture-diagram">
+                                                            <div class="architecture-diagram" id="architecture-diagram">
                                     <!-- Flow Labels -->
                                     <div class="flow-labels">
                                         <div class="flow-label user-flow">User Request Flow</div>
@@ -7737,7 +7958,7 @@
 
                         <!-- View Source Code Button -->
                         <div class="text-center mt-12">
-                            <a href="https://github.com/abhi788906/portfolio" target="_blank" rel="noopener noreferrer" class="btn-primary btn-3d inline-block px-8 py-3 rounded-xl font-semibold text-base shadow-2xl hover:shadow-3xl transition-all duration-500">
+                            <a href="https://github.com/abhi788906/portfolio" target="_blank" rel="noopener noreferrer" class="btn-primary btn-3d inline-block px-8 py-3 rounded-xl font-semibold text-base shadow-2xl hover:shadow-3xl transition-colors duration-200 duration-500">
                                 <i class="fab fa-github mr-3"></i>View Source Code
                             </a>
                         </div>
@@ -7791,16 +8012,16 @@
                     <div class="grid md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-gray-700 font-semibold mb-2">Name</label>
-                            <input type="text" id="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-all">
+                            <input type="text" id="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors duration-200">
                         </div>
                         <div>
                             <label class="block text-gray-700 font-semibold mb-2">Email</label>
-                            <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-all">
+                            <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors duration-200">
                         </div>
                     </div>
                     <div>
                         <label class="block text-gray-700 font-semibold mb-2">Subject</label>
-                        <select id="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-all">
+                        <select id="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors duration-200">
                             <option value="">Select a topic</option>
                             <option value="Infrastructure Design">Infrastructure Design</option>
                             <option value="CI/CD Implementation">CI/CD Implementation</option>
@@ -7812,7 +8033,7 @@
                     </div>
                     <div>
                         <label class="block text-gray-700 font-semibold mb-2">Message</label>
-                        <textarea id="message" rows="6" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-all resize-none" placeholder="Tell me about your project, infrastructure needs, or how I can help you achieve your DevOps goals. Include details about your current setup, challenges, and desired outcomes."></textarea>
+                        <textarea id="message" rows="6" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors duration-200 resize-none" placeholder="Tell me about your project, infrastructure needs, or how I can help you achieve your DevOps goals. Include details about your current setup, challenges, and desired outcomes."></textarea>
                     </div>
                     <div class="text-center">
                         <button type="submit" class="btn-primary px-8 py-3 rounded-lg font-semibold">
@@ -7851,12 +8072,12 @@
     </footer>
 
     <!-- Call Button -->
-    <a href="tel:+917889066943" id="call-button" class="fixed bottom-8 left-8 bg-red-600 text-white p-3 sm:p-4 rounded-full shadow-lg transition-all duration-300 opacity-0 invisible z-40 flex items-center justify-center">
+    <a href="tel:+917889066943" id="call-button" class="fixed bottom-8 left-8 bg-red-600 text-white p-3 sm:p-4 rounded-full shadow-lg transition-transform duration-200 opacity-0 invisible z-40 flex items-center justify-center">
         <i class="fas fa-phone text-lg sm:text-xl"></i>
     </a>
 
     <!-- Live Cost Button -->
-    <button id="live-cost-button" onclick="openCostModal()" class="fixed bottom-8 right-24 bg-gradient-to-r from-orange-500 to-red-600 text-white p-3 sm:p-4 rounded-full shadow-lg transition-all duration-300 opacity-0 invisible z-40 group dark-mode-button flex items-center justify-center">
+    <button id="live-cost-button" onclick="openCostModal()" class="fixed bottom-8 right-24 bg-gradient-to-r from-orange-500 to-red-600 text-white p-3 sm:p-4 rounded-full shadow-lg transition-transform duration-200 opacity-0 invisible z-40 group dark-mode-button flex items-center justify-center">
         <div class="flex items-center space-x-1 sm:space-x-2">
             <i class="fab fa-aws text-lg sm:text-xl"></i>
             <span class="font-semibold text-sm sm:text-base">Live Cost</span>
@@ -7864,7 +8085,7 @@
         </div>
         
         <!-- Hover Preview Card -->
-        <div class="absolute bottom-full right-0 mb-2 sm:mb-4 w-56 sm:w-64 bg-white rounded-lg shadow-xl border border-gray-200 opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-95 group-hover:scale-100 pointer-events-none dark-mode-preview">
+        <div class="absolute bottom-full right-0 mb-2 sm:mb-4 w-56 sm:w-64 bg-white rounded-lg shadow-xl border border-gray-200 opacity-0 group-hover:opacity-100 transition-transform duration-200 transform scale-95 group-hover:scale-100 pointer-events-none dark-mode-preview">
             <div class="p-3 sm:p-4">
                 <div class="flex items-center justify-between mb-2 sm:mb-3">
                     <h4 class="font-semibold text-gray-900 text-sm sm:text-base dark-mode-text">Today's Cost</h4>
@@ -7891,11 +8112,11 @@
 
     <!-- Scroll Progress Indicator -->
     <div class="fixed top-0 left-0 w-full h-1 bg-gray-200 z-50">
-        <div id="scroll-progress" class="h-full bg-gradient-to-r from-red-500 to-red-600 transition-all duration-300" style="width: 0%"></div>
+        <div id="scroll-progress" class="h-full bg-gradient-to-r from-red-500 to-red-600 transition-transform duration-200" style="width: 0%"></div>
     </div>
 
     <!-- Scroll to Top Button -->
-    <button id="scroll-to-top" onclick="scrollToTop()" class="fixed bottom-8 right-8 bg-red-600 text-white p-3 sm:p-4 rounded-full shadow-lg transition-all duration-300 opacity-0 invisible z-40 flex items-center justify-center">
+    <button id="scroll-to-top" onclick="scrollToTop()" class="fixed bottom-8 right-8 bg-red-600 text-white p-3 sm:p-4 rounded-full shadow-lg transition-transform duration-200 opacity-0 invisible z-40 flex items-center justify-center">
         <i class="fas fa-arrow-up text-lg sm:text-xl"></i>
     </button>
 
@@ -7946,7 +8167,7 @@
                 
                 <!-- Progress Bar -->
                 <div class="w-full bg-gray-200 rounded-full h-3 mb-6">
-                    <div class="bg-gradient-to-r from-red-500 to-orange-500 h-3 rounded-full transition-all duration-1000" style="width: 0%" id="modal-cost-progress"></div>
+                    <div class="bg-gradient-to-r from-red-500 to-orange-500 h-3 rounded-full transition-colors duration-200 duration-1000" style="width: 0%" id="modal-cost-progress"></div>
                 </div>
                 
                 <!-- Monthly Comparison -->
@@ -15613,6 +15834,118 @@ export S3_BUCKET_NAME=your-bucket-name</code>
     </script>
 
 
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9723842bd4e17f37',t:'MTc1NTcwOTk1NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>
+        // === 5-Skill Interactive Controllers (Pagination, Filters, 3D Architecture & Pointer Parallax) ===
+        window.filterCerts = function(cat, btn) {
+            btn.parentElement.querySelectorAll(".seg-btn").forEach(function(b) { b.classList.remove("is-active"); });
+            btn.classList.add("is-active");
+            document.querySelectorAll("#certifications .cert-card").forEach(function(card) {
+                var show = (cat === "all" || card.getAttribute("data-cert-cat") === cat);
+                card.style.display = show ? "" : "none";
+            });
+        };
+
+        window.setExpMode = function(mode, btn) {
+            btn.parentElement.querySelectorAll(".seg-btn").forEach(function(b) { b.classList.remove("is-active"); });
+            btn.classList.add("is-active");
+            var sec = document.getElementById("experience");
+            if (sec) sec.classList.toggle("is-compact", mode === "compact");
+        };
+
+        var _projPage = 0;
+        window.updateProjectPager = function() {
+            var track = document.getElementById("projects-track");
+            var dotsEl = document.getElementById("proj-dots");
+            var labelEl = document.getElementById("proj-page-label");
+            if (!track || !dotsEl) return;
+            var visible = Array.from(track.querySelectorAll(".project-card")).filter(function(c) { return c.style.display !== "none"; });
+            var perPage = window.innerWidth >= 1024 ? 3 : (window.innerWidth >= 640 ? 2 : 1);
+            var totalPages = Math.max(1, Math.ceil(visible.length / perPage));
+            _projPage = Math.max(0, Math.min(_projPage, totalPages - 1));
+            dotsEl.innerHTML = "";
+            for (var i = 0; i < totalPages; i++) {
+                var d = document.createElement("button");
+                d.type = "button";
+                d.className = "pager-dot" + (i === _projPage ? " is-active" : "");
+                d.setAttribute("aria-label", "Projects page " + (i + 1));
+                (function(idx) { d.onclick = function() { window.goProjectPage(idx); }; })(i);
+                dotsEl.appendChild(d);
+            }
+            if (labelEl) labelEl.textContent = (_projPage + 1) + " / " + totalPages;
+            var prevBtn = document.getElementById("proj-prev-btn");
+            var nextBtn = document.getElementById("proj-next-btn");
+            if (prevBtn) prevBtn.disabled = (_projPage === 0);
+            if (nextBtn) nextBtn.disabled = (_projPage >= totalPages - 1);
+        };
+        window.goProjectPage = function(idx) {
+            var track = document.getElementById("projects-track");
+            if (!track) return;
+            _projPage = idx;
+            var pageWidth = track.clientWidth * 0.92;
+            track.scrollTo({ left: idx * pageWidth, behavior: "smooth" });
+            // Smooth scroll-triggered reveal on all section titles
+            if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                var titleObs = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-visible");
+                        }
+                    });
+                }, { threshold: 0.25 });
+                document.querySelectorAll(".section-title").forEach(function(el) {
+                    el.classList.add("reveal-ready");
+                    titleObs.observe(el);
+                });
+            }
+            window.updateProjectPager();
+        };
+        window.stepProjects = function(delta) { window.goProjectPage(_projPage + delta); };
+
+        var AWS_3D_NODES = [
+            { title: "Cloudflare Zero-Trust Edge Perimeter", desc: "Enforces DDoS mitigation, WAF rulesets, rate limiting, browser integrity checks, and strict SSL before traffic touches AWS CloudFront.", badge: "TLS 1.3 · WAF Active" },
+            { title: "Amazon CloudFront (E1B34WDBG65GFG) + OAC", desc: "Global edge caching with ACM TLSv1.2+, Origin Access Control SigV4 signing, strict CSP headers, and instant cache invalidation on deploy.", badge: "Global Edge · OAC" },
+            { title: "Private Amazon S3 Origin (ap-south-1)", desc: "Bucket abhishek-portfolio-website with all 4 Public Access Block flags enabled, object versioning, and CloudFront-only IAM bucket policy.", badge: "Private · Versioned" },
+            { title: "Serverless FinOps Lambda + Cost Explorer", desc: "Scheduled Lambda (portfolio-billing-api) queries ce:GetCostAndUsage with least-privilege IAM and publishes edge-cached /billing-data.json (~$0 idle).", badge: "~$0.00 / day idle" }
+        ];
+        window.inspectAwsNode = function(idx, btn) {
+            document.querySelectorAll(".iso3d-tile").forEach(function(t) { t.classList.remove("is-selected"); });
+            if (btn) btn.classList.add("is-selected");
+            var n = AWS_3D_NODES[idx];
+            if (!n) return;
+            var t = document.getElementById("iso3d-insp-title");
+            var d = document.getElementById("iso3d-insp-desc");
+            var b = document.getElementById("iso3d-insp-badge");
+            if (t) t.textContent = n.title;
+            if (d) d.textContent = n.desc;
+            if (b) b.textContent = n.badge;
+        };
+        window.setArch3DMode = function(is3D, btn) {
+            btn.parentElement.querySelectorAll(".seg-btn").forEach(function(b) { b.classList.remove("is-active"); });
+            btn.classList.add("is-active");
+            var vp = document.getElementById("iso3d-viewport");
+            if (vp) vp.classList.toggle("is-flat", !is3D);
+        };
+
+        document.addEventListener("DOMContentLoaded", function() {
+            window.updateProjectPager();
+            window.addEventListener("resize", window.updateProjectPager);
+            document.querySelectorAll("#projects .filter-chip").forEach(function(chip) {
+                chip.addEventListener("click", function() { _projPage = 0; setTimeout(window.updateProjectPager, 60); });
+            });
+            var hlBox = document.getElementById("hairline-arch-box");
+            if (hlBox && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                hlBox.addEventListener("mousemove", function(e) {
+                    var r = hlBox.getBoundingClientRect();
+                    var rx = ((e.clientY - r.top) / r.height - 0.5) * -3.5;
+                    var ry = ((e.clientX - r.left) / r.width - 0.5) * 3.5;
+                    hlBox.style.transform = "perspective(1000px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+                });
+                hlBox.addEventListener("mouseleave", function() {
+                    hlBox.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+                });
+            }
+        });
+</script>
+</body>
 </html>
 
