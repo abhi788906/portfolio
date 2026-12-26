@@ -1,0 +1,91 @@
+<mxfile>
+  <diagram id="VP4H-n1THJG2PFHdMKEc" name="Page-1">
+    <mxGraphModel dx="1420" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="860" background="#0b1120">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <!-- Title Banner -->
+    <mxCell id="title" value="Abhishek Gupta Portfolio (abhishek.secada.in) — Production AWS + Cloudflare + DevSecOps Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;fontColor=#f8fafc;fontFamily=Helvetica;" vertex="1" parent="1">
+      
+    <mxGeometry x="30" y="18" width="1060" height="36" as="geometry" /></mxCell>
+    <mxCell id="subtitle" value="Terraform-Managed | Private S3 + CloudFront OAC | Cloudflare WAF | Scheduled FinOps Lambda (~$0 Idle) | 19-Point DevSecOps Gate" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#94a3b8;fontFamily=Helvetica;" vertex="1" parent="1">
+      
+    <mxGeometry x="30" y="50" width="1000" height="24" as="geometry" /></mxCell>
+
+    <!-- Swimlane 1: Edge & Security (Cloudflare) -->
+    <mxCell id="lane_edge" value="EDGE &amp; ZERO-TRUST PERIMETER (CLOUDFLARE)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fillColor=#111827;strokeColor=#f97316;strokeWidth=1.5;fontColor=#fdba74;fontStyle=1;fontSize=11;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="30" y="95" width="320" height="330" as="geometry"/>
+    </mxCell>
+    <mxCell id="user" value="Visitor / Recruiter&#xa;HTTPS (TLS 1.3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=1.5;fontColor=#f8fafc;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="75" y="145" width="230" height="62" as="geometry"/>
+    </mxCell>
+    <mxCell id="cf_waf" value="Cloudflare DNS &amp; WAF&#xa;abhishek.secada.in · Rate Limiting&#xa;Browser Integrity · Strict SSL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#f97316;strokeWidth=1.5;fontColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="75" y="255" width="230" height="78" as="geometry"/>
+    </mxCell>
+
+    <!-- Swimlane 2: AWS Delivery & Private Origin (ap-south-1) -->
+    <mxCell id="lane_aws" value="AWS DELIVERY &amp; PRIVATE ORIGIN (ap-south-1)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fillColor=#111827;strokeColor=#dc2626;strokeWidth=1.5;fontColor=#fca5a5;fontStyle=1;fontSize=11;dashed=1;" vertex="1" parent="1">
+      
+    <mxGeometry x="390" y="95" width="560" height="330" as="geometry" /></mxCell>
+    <mxCell id="cloudfront" value="Amazon CloudFront&#xa;Dist: E1B34WDBG65GFG&#xa;ACM TLSv1.2+ · Origin Access Control&#xa;CSP + Security Headers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#dc2626;strokeWidth=1.8;fontColor=#f8fafc;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="425" y="145" width="215" height="92" as="geometry"/>
+    </mxCell>
+    <mxCell id="s3_site" value="Private Amazon S3 Bucket&#xa;abhishek-portfolio-website&#xa;Public Access Blocked · Versioned&#xa;index.html · assets/ · billing-data.json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#10b981;strokeWidth=1.5;fontColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+      
+    <mxGeometry x="715" y="145" width="210" height="92" as="geometry" /></mxCell>
+    <mxCell id="acm" value="AWS ACM &amp; Route 53&#xa;TLS Certificate &amp; DNS Zone" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#64748b;strokeWidth=1.2;fontColor=#cbd5e1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="425" y="290" width="215" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="oac_policy" value="S3 Bucket Policy (OAC)&#xa;SigV4 CloudFront-Only Read" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#10b981;strokeWidth=1.2;fontColor=#a7f3d0;fontSize=11;" vertex="1" parent="1">
+      
+    <mxGeometry x="715" y="290" width="210" height="60" as="geometry" /></mxCell>
+
+    <!-- Swimlane 3: Live FinOps Telemetry Plane -->
+    <mxCell id="lane_finops" value="LIVE FINOPS TELEMETRY PLANE (SERVERLESS)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fillColor=#111827;strokeColor=#38bdf8;strokeWidth=1.5;fontColor=#7dd3fc;fontStyle=1;fontSize=11;dashed=1;" vertex="1" parent="1">
+      
+    <mxGeometry x="1050" y="95" width="420" height="330" as="geometry" /></mxCell>
+    <mxCell id="apigw" value="Amazon API Gateway / EventBridge&#xa;REST API (billing_api) &amp; 24h Schedule" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=1.5;fontColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+      
+    <mxGeometry x="1085" y="145" width="350" height="58" as="geometry" /></mxCell>
+    <mxCell id="lambda" value="AWS Lambda (portfolio-billing-api)&#xa;Least-Privilege IAM Role · Zero Secrets&#xa;Aggregates Daily, Monthly &amp; Service Spend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#f59e0b;strokeWidth=1.5;fontColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+      
+    <mxGeometry x="1085" y="235" width="350" height="72" as="geometry" /></mxCell>
+    <mxCell id="ce" value="AWS Cost Explorer API&#xa;ce:GetCostAndUsage (S3, CF, Lambda, APIGW)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#a855f7;strokeWidth=1.5;fontColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+      
+    <mxGeometry x="1085" y="335" width="350" height="58" as="geometry" /></mxCell>
+
+    <!-- Swimlane 4: IaC & DevSecOps Control Plane -->
+    <mxCell id="lane_devsecops" value="IAC &amp; DEVSECOPS CONTROL PLANE (GITHUB + TERRAFORM)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fillColor=#111827;strokeColor=#10b981;strokeWidth=1.5;fontColor=#6ee7b7;fontStyle=1;fontSize=11;dashed=1;" vertex="1" parent="1">
+      
+    <mxGeometry x="30" y="465" width="1440" height="175" as="geometry" /></mxCell>
+    <mxCell id="github" value="GitHub Repo &amp; PR Workflow&#xa;abhi788906/portfolio&#xa;Protected main + Feature Branches" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#94a3b8;strokeWidth=1.5;fontColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="65" y="515" width="260" height="82" as="geometry"/>
+    </mxCell>
+    <mxCell id="gate" value="19-Point DevSecOps Gate&#xa;scripts/devsecops_verify.sh&#xa;Secret Scan · CSP · noopener · Asset Audit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#dc2626;strokeWidth=1.8;fontColor=#f8fafc;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="385" y="515" width="280" height="82" as="geometry"/>
+    </mxCell>
+    <mxCell id="tf" value="Terraform IaC &amp; Remote State&#xa;S3: abhishek-portfolio-terraform-state&#xa;DynamoDB: terraform-state-lock" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#8b5cf6;strokeWidth=1.5;fontColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+      
+    <mxGeometry x="765" y="515" width="280" height="82" as="geometry" /></mxCell>
+    <mxCell id="deploy" value="Zero-Downtime Deploy&#xa;S3 Sync (--exclude billing-data.json)&#xa;CloudFront /* Invalidation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#10b981;strokeWidth=1.5;fontColor=#f8fafc;fontSize=11;" vertex="1" parent="1">
+      
+    <mxGeometry x="1165" y="515" width="270" height="82" as="geometry" /></mxCell>
+
+    <!-- Connectors -->
+    <mxCell id="e1" style="strokeColor=#38bdf8;strokeWidth=2;endArrow=classic;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="user" target="cf_waf" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="190" y="223" /><mxPoint x="190" y="239" /></Array></mxGeometry></mxCell>
+    <mxCell id="e2" value="Filtered HTTPS" style="strokeColor=#f97316;strokeWidth=2;endArrow=classic;fontColor=#fdba74;fontSize=10;labelBackgroundColor=#0b1120;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="cf_waf" target="cloudfront" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="365" y="294" /><mxPoint x="365" y="191" /></Array></mxGeometry></mxCell>
+    <mxCell id="e3" value="OAC SigV4" style="strokeColor=#dc2626;strokeWidth=2;endArrow=classic;fontColor=#fca5a5;fontSize=10;labelBackgroundColor=#0b1120;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="cloudfront" target="s3_site" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="665" y="191" /><mxPoint x="690" y="191" /></Array></mxGeometry></mxCell>
+    <mxCell id="e4" style="strokeColor=#64748b;strokeWidth=1.5;dashed=1;endArrow=classic;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="acm" target="cloudfront" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="532.5" y="272.33" /><mxPoint x="532.5" y="254.67" /></Array></mxGeometry></mxCell>
+    <mxCell id="e5" style="strokeColor=#10b981;strokeWidth=1.5;dashed=1;endArrow=classic;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="oac_policy" target="s3_site" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="820" y="272.33" /><mxPoint x="820" y="254.67" /></Array></mxGeometry></mxCell>
+    <mxCell id="e6" style="strokeColor=#38bdf8;strokeWidth=2;endArrow=classic;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="apigw" target="lambda" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1260" y="213.67" /><mxPoint x="1260" y="224.33" /></Array></mxGeometry></mxCell>
+    <mxCell id="e7" value="Query Spend" style="strokeColor=#a855f7;strokeWidth=2;endArrow=classic;fontColor=#d8b4fe;fontSize=10;labelBackgroundColor=#0b1120;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="lambda" target="ce" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1455" y="271" /><mxPoint x="1455" y="364" /></Array></mxGeometry></mxCell>
+    <mxCell id="e8" value="Write billing-data.json" style="strokeColor=#f59e0b;strokeWidth=2;endArrow=classic;fontColor=#fde68a;fontSize=10;labelBackgroundColor=#0b1120;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="lambda" target="s3_site" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="873" y="271" /></Array></mxGeometry></mxCell>
+    <mxCell id="e9" style="strokeColor=#94a3b8;strokeWidth=2;endArrow=classic;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="github" target="gate" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="345" y="556" /><mxPoint x="365" y="556" /></Array></mxGeometry></mxCell>
+    <mxCell id="e10" style="strokeColor=#dc2626;strokeWidth=2;endArrow=classic;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="gate" target="tf" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="698.33" y="556" /><mxPoint x="731.67" y="556" /></Array></mxGeometry></mxCell>
+    <mxCell id="e11" style="strokeColor=#8b5cf6;strokeWidth=2;endArrow=classic;labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="tf" target="deploy" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1085" y="556" /><mxPoint x="1125" y="556" /></Array></mxGeometry></mxCell>
+    <mxCell id="e12" value="Sync &amp; Invalidate" style="strokeColor=#10b981;strokeWidth=2;endArrow=classic;fontColor=#6ee7b7;fontSize=10;labelBackgroundColor=#0b1120;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="deploy" target="s3_site" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1065" y="536" /><mxPoint x="1065" y="191" /></Array></mxGeometry></mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>
