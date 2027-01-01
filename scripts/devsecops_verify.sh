@@ -39,6 +39,8 @@ check "deploy.sh protects live billing-data.json" grep -q -- '--exclude "billing
 
 check "Content-Security-Policy meta tag present" grep -q "Content-Security-Policy" "$ROOT/src/index.html"
 check "Zero target=_blank links missing noopener" bash -c "! grep -E '<a [^>]*target=._blank.[^>]*>' \"$ROOT/src/index.html\" | grep -vq noopener"
+check "Font Awesome CDN enforces SHA-512 SRI integrity" grep -q 'integrity="sha512-' "$ROOT/src/index.html"
+check "Single canonical link tag (no duplicate)" bash -c "[ \"\$(grep -c 'rel=\"canonical\"' '$ROOT/src/index.html')\" -eq 1 ]"
 
 # 4. Critical Assets Present
 check "Profile photo exists" test -f "$ROOT/assets/images/profile/PXL_20221201_174040178.jpg"
