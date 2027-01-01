@@ -342,7 +342,7 @@
     <p>The research is blunt. A 2022 meta-analysis in <em>Personnel Psychology</em> covering <strong>94 independent studies and 23,461 workers</strong> found zero evidence that electronic performance monitoring improves worker performance — and consistent evidence that it drives up stress.</p>
     <p>So for the <strong>AWS Amplify Your Ideas Competition</strong>, I built <a href="https://floorpulse.amplify.app" target="_blank" rel="noopener noreferrer"><strong>FloorPulse</strong></a> around a single engineering constraint:</p>
 
-    <blockquote>What if your workplace could help people find each other in seconds — while making employee surveillance mathematically impossible at the database layer?</blockquote>
+    <blockquote>What if your workplace could help people find each other in seconds — while enforcing zero-surveillance boundaries directly inside the PostgreSQL 17 database kernel?</blockquote>
 
     <p><em>Test the live 2-tab multiplayer demo right now at <a href="https://floorpulse.amplify.app" target="_blank" rel="noopener noreferrer">floorpulse.amplify.app</a> (zero signup needed via 1-Click Judge Mode) or inspect the MIT codebase on <a href="https://github.com/abhi788906/floorpulse" target="_blank" rel="noopener noreferrer">GitHub</a>.</em></p>
 
@@ -450,6 +450,8 @@ create policy "campus_live_messages_select"
       <img src="../assets/images/floorpulse/floorpulse-rls-arch.png" alt="FloorPulse AWS Amplify Gen 3 and PostgreSQL 17 RLS architecture inspector" loading="lazy" />
       <figcaption>Live AWS Amplify Gen 3 + Aurora PostgreSQL 17 RLS architecture inspector with interactive 401/42501 security drills.</figcaption>
     </figure>
+
+    <p><strong>Scope of Guarantee &amp; Residual Risks:</strong> PostgreSQL 17 RLS and <code>CHECK</code> constraints enforce strict database-layer isolation (blocking cross-user reads and rejecting off-campus coordinates in the active table). A SHA-256 <code>WIPE-...</code> receipt cryptographically confirms the database wipe transaction executed, while standard operational boundaries — such as network telemetry, CDN access logs, or cloud backup retention windows — remain governed by infrastructure retention policies (1-day Aurora backup retention cap).</p>
 
     <div class="cta-card">
       <h3>Try the 2-Tab Live Test in 30 Seconds</h3>

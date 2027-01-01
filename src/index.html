@@ -7303,15 +7303,15 @@
             display: block;
         }
         @media (max-width: 960px) {
-            .scrolly-runway { height: 280vh !important; }
+            .scrolly-runway { height: auto !important; }
             .scrolly-stage {
-                position: sticky !important;
-                top: 56px !important;
-                min-height: calc(100dvh - 56px) !important;
+                position: relative !important;
+                top: auto !important;
+                min-height: 0 !important;
                 height: auto !important;
-                padding: 18px 16px 16px !important;
-                gap: 14px;
-                justify-content: space-between;
+                padding: 28px 16px 24px !important;
+                gap: 16px;
+                justify-content: flex-start;
             }
             .scrolly-grid { grid-template-columns: 1fr; gap: 14px; }
             .scrolly-headline { font-size: 26px !important; margin-bottom: 8px !important; }
@@ -8145,11 +8145,11 @@
                     </div>
                     <div class="space-y-3 mb-5">
                         <div>
-                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Zero-Trust IAM &amp; Threat Modeling</span><span class="text-red-600 font-mono font-semibold tabular-nums">95%</span></div>
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Zero-Trust IAM &amp; Threat Modeling</span><span class="text-red-600 font-mono text-xs font-semibold">AWS Sec Specialty</span></div>
                             <div class="w-full bg-gray-200 rounded-full h-2"><div class="skill-progress h-2 rounded-full" style="width:95%;background:linear-gradient(90deg,#dc2626,#ef4444);"></div></div>
                         </div>
                         <div>
-                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Multi-Account Governance (Control Tower, CSPM/CNAPP)</span><span class="text-red-600 font-mono font-semibold tabular-nums">92%</span></div>
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Multi-Account Governance (Control Tower, CSPM/CNAPP)</span><span class="text-red-600 font-mono text-xs font-semibold">Production &middot; 5+ yrs</span></div>
                             <div class="w-full bg-gray-200 rounded-full h-2"><div class="skill-progress h-2 rounded-full" style="width:92%;background:linear-gradient(90deg,#dc2626,#ef4444);"></div></div>
                         </div>
                     </div>
@@ -8173,11 +8173,11 @@
                     </div>
                     <div class="space-y-3 mb-5">
                         <div>
-                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">AWS &amp; Microsoft Azure (AKS, EKS, Serverless)</span><span class="text-red-600 font-mono font-semibold tabular-nums">95%</span></div>
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">AWS &amp; Microsoft Azure (AKS, EKS, Serverless)</span><span class="text-red-600 font-mono text-xs font-semibold">AWS DevOps Pro</span></div>
                             <div class="w-full bg-gray-200 rounded-full h-2"><div class="skill-progress h-2 rounded-full" style="width:95%;background:linear-gradient(90deg,#dc2626,#ef4444);"></div></div>
                         </div>
                         <div>
-                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Kubernetes CRDs, Helmfile, RBAC &amp; Distroless</span><span class="text-red-600 font-mono font-semibold tabular-nums">92%</span></div>
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Kubernetes CRDs, Helmfile, RBAC &amp; Distroless</span><span class="text-red-600 font-mono text-xs font-semibold">CKA &middot; CKAD</span></div>
                             <div class="w-full bg-gray-200 rounded-full h-2"><div class="skill-progress h-2 rounded-full" style="width:92%;background:linear-gradient(90deg,#dc2626,#ef4444);"></div></div>
                         </div>
                     </div>
@@ -8201,11 +8201,11 @@
                     </div>
                     <div class="space-y-3 mb-5">
                         <div>
-                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Splunk on AKS, SmartStore &amp; Azure Workbooks</span><span class="text-red-600 font-mono font-semibold tabular-nums">94%</span></div>
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Splunk on AKS, SmartStore &amp; Azure Workbooks</span><span class="text-red-600 font-mono text-xs font-semibold">LSEG Production</span></div>
                             <div class="w-full bg-gray-200 rounded-full h-2"><div class="skill-progress h-2 rounded-full" style="width:94%;background:linear-gradient(90deg,#dc2626,#ef4444);"></div></div>
                         </div>
                         <div>
-                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Threat Detection &amp; AppSec (GuardDuty, Snyk, Semgrep)</span><span class="text-red-600 font-mono font-semibold tabular-nums">92%</span></div>
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Threat Detection &amp; AppSec (GuardDuty, Snyk, Semgrep)</span><span class="text-red-600 font-mono text-xs font-semibold">Ping &middot; Hotstar</span></div>
                             <div class="w-full bg-gray-200 rounded-full h-2"><div class="skill-progress h-2 rounded-full" style="width:92%;background:linear-gradient(90deg,#dc2626,#ef4444);"></div></div>
                         </div>
                     </div>
@@ -8229,11 +8229,11 @@
                     </div>
                     <div class="space-y-3 mb-5">
                         <div>
-                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Terraform, Terragrunt, CloudFormation &amp; AWS CDK</span><span class="text-red-600 font-mono font-semibold tabular-nums">95%</span></div>
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Terraform, Terragrunt, CloudFormation &amp; AWS CDK</span><span class="text-red-600 font-mono text-xs font-semibold">HashiCorp Certified</span></div>
                             <div class="w-full bg-gray-200 rounded-full h-2"><div class="skill-progress h-2 rounded-full" style="width:95%;background:linear-gradient(90deg,#dc2626,#ef4444);"></div></div>
                         </div>
                         <div>
-                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Python, Go, Bash &amp; GitLab / GitHub / Azure CI/CD</span><span class="text-red-600 font-mono font-semibold tabular-nums">90%</span></div>
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-700 font-medium">Python, Go, Bash &amp; GitLab / GitHub / Azure CI/CD</span><span class="text-red-600 font-mono text-xs font-semibold">Daily Driver</span></div>
                             <div class="w-full bg-gray-200 rounded-full h-2"><div class="skill-progress h-2 rounded-full" style="width:90%;background:linear-gradient(90deg,#dc2626,#ef4444);"></div></div>
                         </div>
                     </div>
@@ -9253,29 +9253,29 @@
                                     <div class="stat-icon">
                                         <i class="fas fa-server text-red-500"></i>
                                     </div>
-                                    <div class="stat-number" data-target="6">0</div>
+                                    <div class="stat-number" data-target="6">6</div>
                                     <div class="stat-label">AWS Services</div>
                                 </div>
                                 <div class="stat-card card-3d hover-card">
                                     <div class="stat-icon">
                                         <i class="fas fa-globe text-green-500"></i>
                                     </div>
-                                    <div class="stat-number" data-target="200">0</div>
+                                    <div class="stat-number" data-target="200">200+</div>
                                     <div class="stat-label">Global Edge Locations</div>
                                 </div>
                                 <div class="stat-card card-3d hover-card">
                                     <div class="stat-icon">
                                         <i class="fas fa-shield-alt text-purple-500"></i>
                                     </div>
-                                    <div class="stat-number" data-target="99">0</div>
-                                    <div class="stat-label">Uptime %</div>
+                                    <div class="stat-number" data-target="99">99.9%</div>
+                                    <div class="stat-label">Target Availability</div>
                                 </div>
                                 <div class="stat-card card-3d hover-card">
                                     <div class="stat-icon">
                                         <i class="fas fa-dollar-sign text-yellow-500"></i>
                                     </div>
-                                    <div class="stat-number" data-target="5">0</div>
-                                    <div class="stat-label">Monthly Cost ($)</div>
+                                    <div class="stat-number" data-target="5">&lt;$2</div>
+                                    <div class="stat-label">Typical Monthly Cost</div>
                                 </div>
                             </div>
                         </div>
@@ -9300,7 +9300,7 @@
                     <i class="fas fa-envelope text-red-600 text-2xl mr-3"></i>
                     <h2 class="text-4xl font-bold text-gray-900 section-title section-3d">Get In Touch</h2>
                 </div>
-                <p class="text-gray-600 text-lg">Ready to discuss your next DevOps challenge? Let's connect!</p>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Need to strengthen cloud security, reduce deployment risk, or improve Kubernetes reliability? Let's discuss the engineering problem.</p>
             </div>
             
             <div class="grid md:grid-cols-3 gap-8 mb-16">
@@ -9377,7 +9377,7 @@
                             <button type="submit" class="btn-primary contact-submit-btn px-8 py-3 rounded-lg font-semibold">
                                 <i class="fas fa-paper-plane mr-2"></i>Send Message
                             </button>
-                            <p class="text-sm text-gray-500 mt-3">Direct inbox &middot; Guaranteed reply within 24 hours</p>
+                            <p class="text-sm text-gray-500 mt-3">Direct inbox &middot; Typical response within 1 business day</p>
                         </div>
                     </form>
                 </div>
@@ -17380,6 +17380,10 @@ export S3_BUCKET_NAME=your-bucket-name</code>
             }
 
             window.jumpScrollyChapter = function (idx) {
+                if (window.innerWidth <= 960) {
+                    setScrollyChapter(idx, 1);
+                    return;
+                }
                 if (!runway) return;
                 const rect = runway.getBoundingClientRect();
                 const topAbs = window.scrollY + rect.top;
@@ -17414,7 +17418,7 @@ export S3_BUCKET_NAME=your-bucket-name</code>
                         pendingReveals.delete(toReveal[i]);
                     }
                 }
-                if (runwayRect && runwayRect.bottom > 0 && runwayRect.top < vh) {
+                if (window.innerWidth > 960 && runwayRect && runwayRect.bottom > 0 && runwayRect.top < vh) {
                     const progress = Math.min(0.9999, Math.max(0, -runwayRect.top / runwayScrollable));
                     const scaled = progress * totalChapters;
                     const idx = Math.min(totalChapters - 1, Math.floor(scaled));
