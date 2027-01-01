@@ -17,11 +17,10 @@
     <meta name="keywords" content="DevOps, AWS, Kubernetes, CI/CD, Terraform, Security Engineer">
     <meta name="author" content="Abhishek Gupta">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://abhishek.secada.in">
     <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
     <title>Abhishek Gupta — Cloud Security Architect & Senior DevSecOps Engineer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7472,6 +7471,63 @@
         @media (prefers-reduced-motion: reduce) {
             .contact-craft-card::before, .contact-submit-btn::after { display: none; }
         }
+        /* === P0 Audit Fixes: Dark Mode WCAG AA Contrast, 44px Touch Targets & Zero Floating Collision === */
+        [data-theme="dark"] .btn-outline,
+        .dark .btn-outline {
+            color: #f8fafc !important;
+            border-color: rgba(248, 250, 252, 0.45) !important;
+            background: rgba(15, 23, 42, 0.65) !important;
+        }
+        [data-theme="dark"] .btn-outline:hover,
+        .dark .btn-outline:hover {
+            background: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+        [data-theme="dark"] .btn-outline svg,
+        .dark .btn-outline svg {
+            stroke: currentColor !important;
+        }
+        [data-theme="dark"] .text-gray-500,
+        .dark .text-gray-500 {
+            color: #cbd5e1 !important;
+        }
+        .kpi-scope-sub {
+            margin-top: 2px;
+            font-size: 10.5px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            color: #64748b;
+        }
+        [data-theme="dark"] .kpi-scope-sub,
+        .dark .kpi-scope-sub {
+            color: #94a3b8;
+        }
+        @media (max-width: 768px) {
+            .scrolly-tab,
+            .bp-mode-btn,
+            .contact-chip,
+            .pager-btn,
+            .filter-chip,
+            .seg-btn,
+            .cks-modal-close {
+                min-height: 44px !important;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .scrolly-tab {
+                display: flex !important;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: center;
+                padding: 4px 0 !important;
+            }
+            /* Prevent floating widgets from overlapping content on short mobile viewports */
+            a[href^="tel:"].fixed,
+            #floating-phone-btn {
+                display: none !important;
+            }
+        }
     </style>
     </head>
 <body class="transition-transform duration-200" data-theme="light" style="background: var(--bg-primary); color: var(--text-primary);">
@@ -7609,7 +7665,7 @@
                 <h2 class="text-xl md:text-2xl font-semibold mb-2 text-red-600">
                     Cloud Security Architect &amp; Senior DevSecOps Engineer
                 </h2>
-                <p class="text-base md:text-lg text-gray-600 mb-4 max-w-3xl font-mono text-center mx-auto">
+                <p class="text-base md:text-lg text-gray-600 mb-4 max-w-3xl font-mono text-center mx-auto" style="min-height: 1.75rem;">
                     <span class="text-red-600">&gt;</span> <span id="typing-text"></span><span class="cursor text-red-600">|</span>
                 </p>
             </div>
@@ -7618,7 +7674,7 @@
             <div class="flex flex-col sm:flex-row justify-center items-center gap-3 slide-up">
                 <button onclick="downloadResume()" class="btn-primary px-7 py-2.5 rounded-lg font-semibold inline-flex items-center gap-2 text-sm">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
-                    Download Resume (2026)
+                    Download Resume
                 </button>
                 <button onclick="scrollToSection('contact')" class="btn-outline px-7 py-2.5 rounded-lg font-semibold inline-flex items-center gap-2 text-sm">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
@@ -7626,23 +7682,27 @@
                 </button>
             </div>
 
-            <!-- Verified Impact KPI Strip (tabular-nums) -->
+            <!-- Verified Impact KPI Strip (tabular-nums + Scope Anchors) -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-5 max-w-4xl mx-auto slide-up">
                 <div class="text-center bg-white rounded-xl shadow-sm p-3.5 border border-gray-200/80 enhanced-card">
                     <div class="text-2xl md:text-3xl font-bold text-red-600 mb-0.5 tabular-nums kpi-metric">6+</div>
                     <div class="text-gray-600 text-xs md:text-sm font-medium">Years Cloud &amp; SecOps</div>
+                    <div class="kpi-scope-sub">LSEG &middot; Ping &middot; Hotstar</div>
                 </div>
                 <div class="text-center bg-white rounded-xl shadow-sm p-3.5 border border-gray-200/80 enhanced-card">
                     <div class="text-2xl md:text-3xl font-bold text-red-600 mb-0.5 tabular-nums kpi-metric">99.9%</div>
                     <div class="text-gray-600 text-xs md:text-sm font-medium">Platform Availability</div>
+                    <div class="kpi-scope-sub">Regulated AKS &amp; EKS</div>
                 </div>
                 <div class="text-center bg-white rounded-xl shadow-sm p-3.5 border border-gray-200/80 enhanced-card">
                     <div class="text-2xl md:text-3xl font-bold text-red-600 mb-0.5 tabular-nums kpi-metric">65%</div>
                     <div class="text-gray-600 text-xs md:text-sm font-medium">Fewer Container CVEs</div>
+                    <div class="kpi-scope-sub">Snyk &middot; Distroless</div>
                 </div>
                 <div class="text-center bg-white rounded-xl shadow-sm p-3.5 border border-gray-200/80 enhanced-card">
                     <div class="text-2xl md:text-3xl font-bold text-red-600 mb-0.5 tabular-nums kpi-metric">8&times;</div>
                     <div class="text-gray-600 text-xs md:text-sm font-medium">Cloud &amp; K8s Certified</div>
+                    <div class="kpi-scope-sub">AWS Sec &middot; CKA &middot; CKAD</div>
                 </div>
             </div>
 
