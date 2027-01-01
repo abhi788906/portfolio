@@ -104,19 +104,10 @@
             scroll-behavior: smooth;
         }
 
-        /* Project cards horizontal scroll fixes */
+        /* Project cards horizontal scroll fixes (mobile-safe responsive width) */
         .project-card {
-            min-width: 384px; /* w-96 = 24rem = 384px */
-            max-width: 384px;
-        }
-
-        /* Ensure proper spacing between cards */
-        .flex.gap-8 > * {
-            margin-right: 2rem; /* 32px gap */
-        }
-
-        .flex.gap-8 > *:last-child {
-            margin-right: 0;
+            min-width: min(384px, calc(100vw - 48px));
+            max-width: min(384px, calc(100vw - 48px));
         }
 
         /* Dark mode fixes for project cards */
@@ -627,7 +618,7 @@
             color: white !important;
             padding: 0.5rem 1rem !important;
             border-radius: 0.5rem !important;
-            transition: all 0.3s ease !important;
+            transition: transform 0.3s ease !important, opacity 0.3s ease !important, background-color 0.3s ease !important, border-color 0.3s ease !important, color 0.3s ease !important, box-shadow 0.3s ease !important;
         }
 
         [data-theme="dark"] .project-card[data-tags*="learn"] button:hover i {
@@ -640,7 +631,7 @@
             color: white !important;
             padding: 0.5rem 1rem !important;
             border-radius: 0.5rem !important;
-            transition: all 0.3s ease !important;
+            transition: transform 0.3s ease !important, opacity 0.3s ease !important, background-color 0.3s ease !important, border-color 0.3s ease !important, color 0.3s ease !important, box-shadow 0.3s ease !important;
         }
 
         .project-card[data-tags*="learn"] button:hover i {
@@ -676,7 +667,7 @@
             color: white !important;
             padding: 0.5rem 1rem !important;
             border-radius: 0.5rem !important;
-            transition: all 0.3s ease !important;
+            transition: transform 0.3s ease !important, opacity 0.3s ease !important, background-color 0.3s ease !important, border-color 0.3s ease !important, color 0.3s ease !important, box-shadow 0.3s ease !important;
             transform: translateY(-2px) !important;
         }
 
@@ -712,7 +703,7 @@
             color: white !important;
             padding: 0.5rem 1rem !important;
             border-radius: 0.5rem !important;
-            transition: all 0.3s ease !important;
+            transition: transform 0.3s ease !important, opacity 0.3s ease !important, background-color 0.3s ease !important, border-color 0.3s ease !important, color 0.3s ease !important, box-shadow 0.3s ease !important;
             transform: translateY(-2px) !important;
         }
 
@@ -726,7 +717,7 @@
             color: white !important;
             padding: 0.5rem 1rem !important;
             border-radius: 0.5rem !important;
-            transition: all 0.3s ease !important;
+            transition: transform 0.3s ease !important, opacity 0.3s ease !important, background-color 0.3s ease !important, border-color 0.3s ease !important, color 0.3s ease !important, box-shadow 0.3s ease !important;
             transform: translateY(-2px) !important;
         }
 
@@ -740,7 +731,7 @@
             color: white !important;
             padding: 0.5rem 1rem !important;
             border-radius: 0.5rem !important;
-            transition: all 0.3s ease !important;
+            transition: transform 0.3s ease !important, opacity 0.3s ease !important, background-color 0.3s ease !important, border-color 0.3s ease !important, color 0.3s ease !important, box-shadow 0.3s ease !important;
             transform: translateY(-2px) !important;
         }
 
@@ -754,7 +745,7 @@
             color: white !important;
             padding: 0.5rem 1rem !important;
             border-radius: 0.5rem !important;
-            transition: all 0.3s ease !important;
+            transition: transform 0.3s ease !important, opacity 0.3s ease !important, background-color 0.3s ease !important, border-color 0.3s ease !important, color 0.3s ease !important, box-shadow 0.3s ease !important;
             transform: translateY(-2px) !important;
         }
 
@@ -768,7 +759,7 @@
             color: white !important;
             padding: 0.5rem 1rem !important;
             border-radius: 0.5rem !important;
-            transition: all 0.3s ease !important;
+            transition: transform 0.3s ease !important, opacity 0.3s ease !important, background-color 0.3s ease !important, border-color 0.3s ease !important, color 0.3s ease !important, box-shadow 0.3s ease !important;
             transform: translateY(-2px) !important;
         }
 
@@ -1358,7 +1349,7 @@
 
         /* Enhanced Micro-Interactions */
         .enhanced-card {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             transform: translateY(0);
         }
 
@@ -1371,7 +1362,7 @@
         .btn-primary, .btn-outline {
             position: relative;
             overflow: hidden;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .btn-primary:hover, .btn-outline:hover {
@@ -1383,7 +1374,7 @@
         .text-reveal {
             opacity: 0;
             transform: translateY(20px);
-            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), color 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .text-reveal.revealed {
@@ -1429,7 +1420,7 @@
         .card-3d {
             transform-style: preserve-3d;
             perspective: 1000px;
-            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), color 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
         }
 
@@ -1445,7 +1436,7 @@
         .profile-3d {
             transform-style: preserve-3d;
             perspective: 1200px;
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.8s cubic-bezier(0.4, 0, 0.2, 1), color 0.8s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.8s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .profile-3d:hover {
@@ -1459,7 +1450,7 @@
         .btn-3d {
             transform-style: preserve-3d;
             perspective: 800px;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
         }
 
@@ -1481,7 +1472,7 @@
         }
 
         .nav-3d .nav-link {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             transform-style: preserve-3d;
         }
 
@@ -1494,7 +1485,7 @@
         .section-3d {
             transform-style: preserve-3d;
             perspective: 1200px;
-            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), color 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .section-3d:hover {
@@ -1526,7 +1517,7 @@
         .project-3d {
             transform-style: preserve-3d;
             perspective: 1000px;
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.8s cubic-bezier(0.4, 0, 0.2, 1), color 0.8s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.8s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
         }
 
@@ -1541,7 +1532,7 @@
         .skill-3d {
             transform-style: preserve-3d;
             perspective: 800px;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .skill-3d:hover {
@@ -1556,7 +1547,7 @@
         }
 
         .modal-3d .modal-content {
-            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), color 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
             transform-style: preserve-3d;
         }
 
@@ -1568,7 +1559,7 @@
         .hover-card {
             position: relative;
             overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
         }
 
@@ -1621,7 +1612,7 @@
 
         /* Enhanced Sticky Navigation */
         .nav-sticky {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .nav-sticky.scrolled {
@@ -1675,7 +1666,7 @@
             overflow: hidden;
             background: linear-gradient(45deg, #dc2626, #ef4444);
             border: none;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .btn-advanced::before {
@@ -1701,7 +1692,7 @@
         /* Enhanced Text Hover Effect */
         .text-scramble {
             position: relative;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .text-scramble:hover {
@@ -1790,7 +1781,7 @@
 
         /* Hover Lift Effect */
         .hover-lift {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .hover-lift:hover {
@@ -1835,7 +1826,7 @@
         .scroll-fade-in {
             opacity: 0;
             transform: translateY(50px);
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.8s cubic-bezier(0.4, 0, 0.2, 1), color 0.8s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.8s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .scroll-fade-in.visible {
@@ -1850,7 +1841,7 @@
             background: linear-gradient(45deg, #dc2626, #b91c1c);
             border: 2px solid #dc2626;
             color: white;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .btn-cyber::before {
@@ -1907,7 +1898,7 @@
 
         .nav-item-cyber {
             position: relative;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .nav-item-cyber::after {
@@ -1918,7 +1909,7 @@
             width: 0;
             height: 2px;
             background: linear-gradient(90deg, #dc2626, #f97316);
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
             transform: translateX(-50%);
         }
 
@@ -2023,7 +2014,7 @@
 
         /* Professional Card Hover */
         .card-hover {
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .card-hover:hover {
@@ -2033,7 +2024,7 @@
 
         /* Project Card Specific Hover */
         .project-card {
-            transition: all 0.4s ease;
+            transition: transform 0.4s ease, opacity 0.4s ease, background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
             transform-style: preserve-3d;
             perspective: 1000px;
         }
@@ -2044,7 +2035,7 @@
         }
 
         .project-card button {
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
             padding: 8px 16px;
             border-radius: 8px;
         }
@@ -2094,7 +2085,7 @@
             background: var(--primary-red);
             color: white;
             border: 2px solid var(--primary-red);
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .btn-primary:hover {
@@ -2111,7 +2102,7 @@
             padding: 20px;
             border-radius: 12px;
             border: 1px solid #e2e8f0;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .arch-detail-card:hover {
@@ -2136,7 +2127,7 @@
             background: transparent;
             color: var(--primary-red);
             border: 2px solid var(--primary-red);
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .btn-outline:hover {
@@ -2149,13 +2140,19 @@
         .timeline-item::before {
             content: '';
             position: absolute;
-            left: -6px;
-            top: 0;
+            left: 19px;
+            top: 28px;
             width: 12px;
             height: 12px;
             background: var(--primary-red);
             border-radius: 50%;
             border: 3px solid white;
+            z-index: 2;
+        }
+        @media (max-width: 767px) {
+            .timeline-item::before {
+                display: none !important;
+            }
         }
 
         /* Advanced Effects & Animations */
@@ -2221,7 +2218,7 @@
 
         /* Enhanced Card Effects */
         .enhanced-card {
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
             overflow: hidden;
         }
@@ -2287,7 +2284,7 @@
                 padding: 1rem;
                 margin: 0.25rem 0;
                 border-radius: 12px;
-                transition: all 0.3s ease;
+                transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
             }
             
             .mobile-nav-item:active {
@@ -2452,7 +2449,7 @@
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(220, 38, 38, 0.1);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important, opacity 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important, background-color 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important, border-color 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important, color 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important, box-shadow 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
             transform: translateY(0) scale(1);
         }
 
@@ -2779,7 +2776,7 @@
             color: var(--text-secondary);
             padding: 0.375rem 0.75rem;
             border-radius: 9999px;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
             font-weight: 600;
             font-size: 0.85rem;
         }
@@ -2847,7 +2844,7 @@
         #live-cost-button,
         #scroll-to-top,
         #call-button {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             will-change: transform, right, bottom, font-size, padding;
             min-width: 48px;
             min-height: 48px;
@@ -2861,21 +2858,21 @@
             width: auto;
             height: auto;
             padding: 12px 16px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
         #scroll-to-top {
             width: 48px;
             height: 48px;
             padding: 12px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
         #call-button {
             width: 48px;
             height: 48px;
             padding: 12px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
         /* Enhanced hover effects - make buttons bigger like cards */
@@ -2942,7 +2939,7 @@
         @media (max-resolution: 1dppx) {
             #live-cost-button,
             #scroll-to-top {
-                transition: all 0.2s ease-out;
+                transition: transform 0.2s ease-out, opacity 0.2s ease-out, background-color 0.2s ease-out, border-color 0.2s ease-out, color 0.2s ease-out, box-shadow 0.2s ease-out;
             }
         }
 
@@ -2962,7 +2959,7 @@
         }
 
         body {
-            overflow-x: hidden;
+            overflow-x: clip;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
@@ -3005,7 +3002,7 @@
 
         /* Smooth section transitions */
         .section-transition {
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         /* Active navigation state */
@@ -3027,7 +3024,7 @@
                 0 0 0 1px rgba(220, 38, 38, 0.05);
             position: relative;
             overflow: hidden;
-            transition: all 0.4s ease;
+            transition: transform 0.4s ease, opacity 0.4s ease, background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
         }
 
         [data-theme="dark"] .architecture-container {
@@ -3454,7 +3451,7 @@
             animation: pulse 2s infinite;
             position: relative;
             z-index: 5;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .flow-arrow::before {
@@ -3467,7 +3464,7 @@
             background: linear-gradient(90deg, transparent, #dc2626, transparent);
             transform: translateY(-50%);
             z-index: -1;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .flow-arrow:hover {
@@ -3510,7 +3507,7 @@
             border-radius: 16px;
             padding: 2rem;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
             cursor: pointer;
             border: 1px solid #e5e7eb;
             position: relative;
@@ -3596,7 +3593,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .cks-card:hover .learn-more {
@@ -3680,7 +3677,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .cks-modal-close:hover {
@@ -4099,7 +4096,7 @@
             border: 1px solid #e5e7eb;
             border-radius: 12px;
             padding: 1.5rem;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .cks-domain-card:hover {
@@ -4206,7 +4203,7 @@
             border-radius: 12px;
             padding: 1.5rem;
             text-align: center;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .cks-tool-card:hover {
@@ -4246,7 +4243,7 @@
         /* Interactive Scenario Styles */
         .interactive-scenario {
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
             border: 2px solid transparent;
             background: white;
             border-radius: 12px;
@@ -4316,7 +4313,7 @@
             border-radius: 12px;
             padding: 1.5rem;
             margin: 1rem 0;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .scenario-step-container.active {
@@ -4392,7 +4389,7 @@
             font-weight: 500;
             color: #6b7280;
             border-bottom: 2px solid transparent;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .approach-tab.active {
@@ -4521,7 +4518,7 @@
             font-size: 0.875rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
             margin: 0.5rem 0;
         }
 
@@ -4648,7 +4645,7 @@
             border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
             margin: 1rem 0;
         }
 
@@ -4676,7 +4673,7 @@
             border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
             display: flex;
             align-items: center;
         }
@@ -4771,7 +4768,7 @@
             align-items: center;
             gap: 0.5rem;
             box-shadow: 0 4px 12px rgba(220, 38, 38, 0.1);
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         [data-theme="dark"] .terraform-label {
@@ -4818,7 +4815,7 @@
             border-radius: 15px;
             padding: 1.5rem;
             text-align: center;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
             position: relative;
             min-width: 140px;
@@ -4914,7 +4911,7 @@
             text-align: left;
             opacity: 0;
             transform: translateY(5px);
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
             margin-top: 0.5rem;
             background: rgba(249, 250, 251, 0.95);
             padding: 0.5rem;
@@ -5006,7 +5003,7 @@
             padding: 0.75rem 1.5rem;
             color: #374151;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -5070,7 +5067,7 @@
             border-radius: 15px;
             padding: 2rem;
             text-align: center;
-            transition: all 0.4s ease;
+            transition: transform 0.4s ease, opacity 0.4s ease, background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
 
@@ -5264,7 +5261,7 @@
                 margin: 0 !important;
                 width: 100% !important;
                 max-width: 100vw !important;
-                overflow-x: hidden !important;
+                overflow-x: clip !important;
             }
 
             /* Mobile fixes for hero section */
@@ -5415,18 +5412,10 @@
                 max-width: 100% !important;
             }
 
-            /* Mobile fixes for all grids */
-            .grid {
+            /* Mobile fixes for responsive multi-column grids (preserve explicit grid-cols-2 / grid-cols-3) */
+            .grid:not(.grid-cols-2):not(.grid-cols-3):not(.grid-cols-4) {
                 grid-template-columns: 1fr !important;
                 gap: 1rem !important;
-            }
-
-            .grid.md\\:grid-cols-2 {
-                grid-template-columns: 1fr !important;
-            }
-
-            .grid.lg\\:grid-cols-3 {
-                grid-template-columns: 1fr !important;
             }
 
             /* Mobile fixes for all flex containers */
@@ -5604,7 +5593,7 @@
 
             /* Mobile fixes for body scrolling */
             body {
-                overflow-x: hidden !important;
+                overflow-x: clip !important;
                 -webkit-overflow-scrolling: touch !important;
             }
 
@@ -5787,16 +5776,15 @@
         html {
             scroll-behavior: smooth !important;
             -webkit-overflow-scrolling: touch !important;
-            overflow-x: hidden !important;
+            overflow-x: clip !important;
         }
 
         body {
-            overflow-x: hidden !important;
+            overflow-x: clip !important;
             -webkit-overflow-scrolling: touch !important;
-            scroll-behavior: smooth !important;
             position: relative !important;
             width: 100% !important;
-            max-width: 100vw !important;
+            max-width: 100% !important;
         }
 
         /* Disable problematic animations on mobile */
@@ -5870,7 +5858,7 @@
             #slider-thumb,
             .w-11.h-6,
             .w-5.h-5 {
-                transition: all 0.3s ease-in-out !important;
+                transition: transform 0.3s ease-in-out !important, opacity 0.3s ease-in-out !important, background-color 0.3s ease-in-out !important, border-color 0.3s ease-in-out !important, color 0.3s ease-in-out !important, box-shadow 0.3s ease-in-out !important;
             }
 
             /* Prevent other transform animations that might cause shaking */
@@ -5901,7 +5889,7 @@
             .viewport {
                 width: 100% !important;
                 max-width: 100vw !important;
-                overflow-x: hidden !important;
+                overflow-x: clip !important;
             }
         }
 
@@ -5931,7 +5919,7 @@
             #slider-thumb,
             .w-11.h-6,
             .w-5.h-5 {
-                transition: all 0.3s ease-in-out !important;
+                transition: transform 0.3s ease-in-out !important, opacity 0.3s ease-in-out !important, background-color 0.3s ease-in-out !important, border-color 0.3s ease-in-out !important, color 0.3s ease-in-out !important, box-shadow 0.3s ease-in-out !important;
             }
 
             /* Disable other animations and transforms */
@@ -5949,13 +5937,13 @@
 
             /* Fix any remaining scroll issues */
             body {
-                overflow-x: hidden !important;
+                overflow-x: clip !important;
                 overflow-y: auto !important;
                 -webkit-overflow-scrolling: touch !important;
             }
 
             html {
-                overflow-x: hidden !important;
+                overflow-x: clip !important;
                 overflow-y: auto !important;
             }
         }
@@ -5977,7 +5965,7 @@
         }
 
         /* === Astryx x Kowalski x Hairline x Unslop Craft Layer === */
-        html, body { overflow-x: hidden; max-width: 100vw; }
+        html, body { overflow-x: clip !important; max-width: 100%; }
         #main-content { padding-top: 8.5rem !important; }
         .lseg-role-pill {
             background: #fef2f2; color: #991b1b; border: 1px solid #fecaca;
@@ -6422,6 +6410,1068 @@
                 transition-duration: 0.01ms !important;
             }
         }
+        /* === Scroll Choreography, Official Icon Badges & Mobile Experience Fix === */
+        .tsp-scroll-rail {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2.5px;
+            z-index: 90;
+            pointer-events: none;
+            background: transparent;
+        }
+        .tsp-scroll-rail-fill {
+            width: 100%;
+            height: 100%;
+            transform-origin: left center;
+            transform: scaleX(0);
+            background: linear-gradient(90deg, #dc2626 0%, #f97316 55%, #38bdf8 100%);
+            box-shadow: 0 0 10px rgba(220, 38, 38, 0.45);
+            will-change: transform;
+        }
+        .tsp-reveal {
+            opacity: 0;
+            transform: perspective(1100px) translateY(24px) rotateX(6deg) scale(0.97);
+            transform-origin: center top;
+            transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .tsp-reveal.is-visible {
+            opacity: 1;
+            transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1);
+        }
+        @media (max-width: 767px) {
+            .tsp-reveal {
+                transform: translateY(14px);
+                transition: opacity 380ms ease, transform 380ms ease;
+            }
+            .tsp-reveal.is-visible {
+                transform: translateY(0);
+            }
+        }
+        .tilt-zoom-card {
+            transform-style: preserve-3d;
+            transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+            will-change: transform;
+        }
+        .tilt-zoom-card:hover {
+            box-shadow: 0 20px 38px rgba(15, 23, 42, 0.12);
+        }
+        [data-theme="dark"] .tilt-zoom-card:hover,
+        .dark .tilt-zoom-card:hover {
+            box-shadow: 0 22px 42px rgba(0, 0, 0, 0.5);
+        }
+        .iso3d-icon-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+        [data-theme="dark"] .iso3d-icon-badge,
+        .dark .iso3d-icon-badge {
+            background: rgba(15, 23, 42, 0.85);
+            border-color: rgba(148, 163, 184, 0.2);
+        }
+        .tsp-logo-strip {
+            margin: 0.75rem auto 0;
+            max-width: 64rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem 1.5rem;
+            padding: 0.35rem 1rem;
+            opacity: 0.9;
+        }
+        .tsp-logo-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #475569;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+        }
+        [data-theme="dark"] .tsp-logo-item,
+        .dark .tsp-logo-item {
+            color: #94a3b8;
+        }
+        .tsp-logo-item:hover {
+            transform: translateY(-2px);
+            color: #0f172a;
+        }
+        [data-theme="dark"] .tsp-logo-item:hover,
+        .dark .tsp-logo-item:hover {
+            color: #f8fafc;
+        }
+        /* Mobile Experience Bullet & Card Overlap Fix */
+        #experience .exp-bullets {
+            list-style: none !important;
+            padding-left: 0 !important;
+            margin-left: 0 !important;
+        }
+        #experience .exp-bullets li {
+            display: flex !important;
+            align-items: flex-start !important;
+            gap: 0.625rem !important;
+            position: relative;
+            line-height: 1.6 !important;
+            margin-bottom: 0.65rem;
+        }
+        #experience .exp-bullets li > span:first-child {
+            flex-shrink: 0;
+            width: 0.75rem;
+            line-height: 1.6;
+            margin-top: 0;
+        }
+        #experience .exp-bullets li > span:last-child {
+            flex: 1 1 0%;
+            min-width: 0;
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+        @media (max-width: 767px) {
+            #experience .timeline-item > div {
+                margin-left: 0 !important;
+                padding: 1.25rem !important;
+            }
+            #experience h3 {
+                font-size: 1.18rem !important;
+                line-height: 1.32 !important;
+            }
+            #experience .exp-bullets li {
+                font-size: 0.875rem !important;
+                line-height: 1.58 !important;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .tsp-reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            .tsp-packet {
+                display: none !important;
+            }
+        }
+        /* === Theme-Adaptive Blueprint Architecture Canvas (Daylight Blueprint + Obsidian Dark + Live Simulator) === */
+        .bp-stage {
+            background: radial-gradient(circle at 20% 0%, rgba(220, 38, 38, 0.06), transparent 48%),
+                        radial-gradient(circle at 82% 100%, rgba(14, 165, 233, 0.06), transparent 50%),
+                        #f3f1eb;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            border-radius: 16px;
+            padding: 20px 22px 20px;
+            color: #1e293b;
+            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        [data-theme="dark"] .bp-stage,
+        .dark .bp-stage {
+            background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.12), transparent 48%),
+                        radial-gradient(circle at 82% 100%, rgba(139, 92, 246, 0.12), transparent 50%),
+                        #090e1a;
+            border-color: rgba(148, 163, 184, 0.22);
+            color: #e2e8f0;
+            box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+        }
+        .bp-stage::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+            background-size: 28px 28px;
+            pointer-events: none;
+        }
+        [data-theme="dark"] .bp-stage::before,
+        .dark .bp-stage::before {
+            background-image: linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+        }
+        .bp-toolbar {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.09);
+        }
+        [data-theme="dark"] .bp-toolbar,
+        .dark .bp-toolbar {
+            border-bottom-color: rgba(148, 163, 184, 0.16);
+        }
+        .bp-live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: #15803d;
+            background: rgba(22, 163, 74, 0.11);
+            border: 1px solid rgba(22, 163, 74, 0.25);
+            padding: 4px 10px;
+            border-radius: 9999px;
+        }
+        [data-theme="dark"] .bp-live-pill,
+        .dark .bp-live-pill {
+            color: #4ade80;
+            background: rgba(34, 197, 94, 0.12);
+            border-color: rgba(74, 222, 128, 0.3);
+        }
+        .bp-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+            animation: bpPulse 1.4s ease-in-out infinite;
+        }
+        @keyframes bpPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
+        }
+        .bp-mode-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .bp-mode-btn {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 8px;
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            background: rgba(255, 255, 255, 0.85);
+            color: #334155;
+            cursor: pointer;
+            transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+        }
+        [data-theme="dark"] .bp-mode-btn,
+        .dark .bp-mode-btn {
+            border-color: rgba(148, 163, 184, 0.24);
+            background: rgba(15, 23, 42, 0.82);
+            color: #cbd5e1;
+        }
+        .bp-mode-btn.is-running {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: #ffffff;
+        }
+        [data-theme="dark"] .bp-mode-btn.is-running,
+        .dark .bp-mode-btn.is-running {
+            background: #0284c7;
+            border-color: #38bdf8;
+            color: #ffffff;
+        }
+        .bp-lanes {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+        @media (max-width: 960px) {
+            .bp-lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 560px) {
+            .bp-lanes { grid-template-columns: 1fr; }
+        }
+        .bp-lane-title {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 10.5px;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        [data-theme="dark"] .bp-lane-title,
+        .dark .bp-lane-title { color: #94a3b8; }
+        .bp-col {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .bp-node {
+            position: relative;
+            width: 100%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            border-radius: 12px;
+            padding: 14px 12px 13px;
+            cursor: pointer;
+            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+        }
+        [data-theme="dark"] .bp-node,
+        .dark .bp-node {
+            background: rgba(15, 23, 42, 0.82);
+            border-color: rgba(148, 163, 184, 0.2);
+        }
+        .bp-node:hover {
+            transform: translateY(-2px);
+            border-color: rgba(220, 38, 38, 0.55);
+        }
+        [data-theme="dark"] .bp-node:hover,
+        .dark .bp-node:hover {
+            border-color: rgba(56, 189, 248, 0.6);
+            background: rgba(19, 30, 52, 0.94);
+        }
+        .bp-node.is-active {
+            border-color: #dc2626;
+            background: #ffffff;
+            box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.25), 0 10px 24px rgba(220, 38, 38, 0.12);
+        }
+        [data-theme="dark"] .bp-node.is-active,
+        .dark .bp-node.is-active {
+            border-color: #38bdf8;
+            background: rgba(20, 34, 62, 0.96);
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 10px 26px rgba(56, 189, 248, 0.18);
+        }
+        .bp-node.is-passed {
+            border-color: rgba(22, 163, 74, 0.55);
+        }
+        .bp-status-chip {
+            position: absolute;
+            top: 7px;
+            right: 8px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 1.5px 6px;
+            border-radius: 9999px;
+            opacity: 0;
+            background: rgba(22, 163, 74, 0.14);
+            color: #15803d;
+            transition: opacity 160ms ease;
+        }
+        [data-theme="dark"] .bp-status-chip,
+        .dark .bp-status-chip {
+            background: rgba(34, 197, 94, 0.18);
+            color: #4ade80;
+        }
+        .bp-node.is-active .bp-status-chip,
+        .bp-node.is-passed .bp-status-chip {
+            opacity: 1;
+        }
+        .bp-num {
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+        .bp-node.is-active .bp-num { color: #dc2626; }
+        [data-theme="dark"] .bp-node.is-active .bp-num,
+        .dark .bp-node.is-active .bp-num { color: #38bdf8; }
+        .bp-icons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 6px 0 10px;
+        }
+        .bp-sq {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .bp-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.25;
+        }
+        [data-theme="dark"] .bp-title,
+        .dark .bp-title { color: #f8fafc; }
+        .bp-sub {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 10.5px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+        [data-theme="dark"] .bp-sub,
+        .dark .bp-sub { color: #94a3b8; }
+        .bp-link-tag {
+            text-align: center;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 10px;
+            color: #64748b;
+            letter-spacing: 0.04em;
+            margin: -6px 0;
+        }
+        .bp-deliverable {
+            position: relative;
+            z-index: 2;
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        [data-theme="dark"] .bp-deliverable,
+        .dark .bp-deliverable {
+            background: rgba(15, 23, 42, 0.88);
+            border-color: rgba(148, 163, 184, 0.22);
+        }
+        .bp-del-eyebrow {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 10.5px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #dc2626;
+        }
+        [data-theme="dark"] .bp-del-eyebrow,
+        .dark .bp-del-eyebrow { color: #38bdf8; }
+        .bp-del-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 2px;
+        }
+        [data-theme="dark"] .bp-del-title,
+        .dark .bp-del-title { color: #f8fafc; }
+        .bp-del-desc {
+            font-size: 12.5px;
+            color: #475569;
+            margin-top: 2px;
+            max-width: 680px;
+        }
+        [data-theme="dark"] .bp-del-desc,
+        .dark .bp-del-desc { color: #94a3b8; }
+        .bp-del-pill {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 9999px;
+            background: rgba(220, 38, 38, 0.1);
+            color: #b91c1c;
+            border: 1px solid rgba(220, 38, 38, 0.24);
+            white-space: nowrap;
+        }
+        [data-theme="dark"] .bp-del-pill,
+        .dark .bp-del-pill {
+            background: rgba(56, 189, 248, 0.14);
+            color: #7dd3fc;
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+        .bp-console {
+            position: relative;
+            z-index: 2;
+            margin-top: 10px;
+            padding: 9px 14px;
+            border-radius: 9px;
+            background: #eae7df !important;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            color: #0f172a !important;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11.5px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 12px;
+            word-break: break-word;
+        }
+        .bp-console span,
+        #architecture-modal #bp-console-line { color: #1e293b !important; }
+        .bp-console #bp-console-step,
+        #architecture-modal #bp-console-step { color: #15803d !important; font-weight: 700; }
+        [data-theme="dark"] .bp-console,
+        .dark .bp-console {
+            background: #0f172a !important;
+            border-color: rgba(148, 163, 184, 0.22);
+            color: #f8fafc !important;
+        }
+        [data-theme="dark"] #architecture-modal #bp-console-line,
+        .dark #architecture-modal #bp-console-line { color: #f8fafc !important; }
+        [data-theme="dark"] #architecture-modal #bp-console-step,
+        .dark #architecture-modal #bp-console-step { color: #4ade80 !important; }
+        .bp-footer {
+            position: relative;
+            z-index: 2;
+            margin-top: 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11px;
+            color: #64748b;
+            text-align: center;
+        }
+        [data-theme="dark"] #architecture-modal > div,
+        [data-theme="dark"] #architecture-modal .sticky {
+            background: #0d1322 !important;
+            border-color: rgba(148, 163, 184, 0.2) !important;
+        }
+        [data-theme="dark"] #architecture-modal .bg-gradient-to-br {
+            background: linear-gradient(145deg, #0b1120, #111827, #0b1120) !important;
+            border-color: rgba(148, 163, 184, 0.2) !important;
+        }
+        [data-theme="dark"] #architecture-modal h2,
+        [data-theme="dark"] #architecture-modal h3 {
+            color: #f8fafc !important;
+            -webkit-text-fill-color: #f8fafc !important;
+        }
+        [data-theme="dark"] #architecture-modal p {
+            color: #cbd5e1 !important;
+        }
+        /* === Sticky Scrollytelling Showcase (Light Daylight Native + Obsidian Dark Native) === */
+        .scrolly-section {
+            position: relative;
+            z-index: 2;
+            background: radial-gradient(circle at 75% 45%, rgba(220, 38, 38, 0.06), transparent 52%),
+                        radial-gradient(circle at 18% 80%, rgba(14, 165, 233, 0.06), transparent 46%),
+                        #f3f1eb;
+            color: #1e293b;
+            border-top: 1px solid rgba(15, 23, 42, 0.1);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+        }
+        [data-theme="dark"] .scrolly-section,
+        .dark .scrolly-section {
+            background: radial-gradient(circle at 75% 45%, rgba(37, 99, 235, 0.22), transparent 52%),
+                        radial-gradient(circle at 18% 80%, rgba(220, 38, 38, 0.12), transparent 46%),
+                        #060a14;
+            color: #e2e8f0;
+            border-top-color: rgba(148, 163, 184, 0.14);
+            border-bottom-color: rgba(148, 163, 184, 0.14);
+        }
+        .scrolly-runway {
+            position: relative;
+            height: 340vh;
+        }
+        .scrolly-stage {
+            position: sticky;
+            top: 64px;
+            height: calc(100vh - 64px);
+            min-height: 620px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 28px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .scrolly-top-eyebrow {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+        [data-theme="dark"] .scrolly-top-eyebrow,
+        .dark .scrolly-top-eyebrow { color: #cbd5e1; }
+        .scrolly-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
+            gap: 40px;
+            align-items: center;
+            flex: 1;
+            min-height: 0;
+        }
+        .scrolly-story {
+            position: relative;
+            min-height: 300px;
+        }
+        .scrolly-slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(18px);
+            pointer-events: none;
+            transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .scrolly-slide.is-active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .scrolly-kicker {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #dc2626;
+            margin-bottom: 8px;
+        }
+        [data-theme="dark"] .scrolly-kicker,
+        .dark .scrolly-kicker { color: #38bdf8; }
+        .scrolly-headline {
+            font-size: clamp(28px, 3.4vw, 44px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.08;
+            color: #0f172a;
+            margin: 0 0 14px;
+        }
+        [data-theme="dark"] .scrolly-headline,
+        .dark .scrolly-headline { color: #f8fafc; }
+        .scrolly-desc {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #475569;
+            margin: 0 0 22px;
+            max-width: 460px;
+        }
+        [data-theme="dark"] .scrolly-desc,
+        .dark .scrolly-desc { color: #cbd5e1; }
+        .scrolly-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            margin-bottom: 24px;
+        }
+        .scrolly-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        [data-theme="dark"] .scrolly-badge,
+        .dark .scrolly-badge { color: #e2e8f0; }
+        .scrolly-badge-sq {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .scrolly-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+            text-decoration: none;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.35);
+            transition: border-color 180ms ease, color 180ms ease;
+        }
+        [data-theme="dark"] .scrolly-cta,
+        .dark .scrolly-cta {
+            color: #f8fafc;
+            border-bottom-color: rgba(148, 163, 184, 0.45);
+        }
+        .scrolly-cta:hover {
+            color: #dc2626;
+            border-bottom-color: #dc2626;
+        }
+        [data-theme="dark"] .scrolly-cta:hover,
+        .dark .scrolly-cta:hover {
+            color: #38bdf8;
+            border-bottom-color: #38bdf8;
+        }
+        /* MacBook Pro Hardware (Always Realistic Space Black Bezel + Illuminated Obsidian Display) */
+        .scrolly-laptop {
+            position: relative;
+        }
+        .scrolly-bezel {
+            background: linear-gradient(180deg, #161b26 0%, #0b0f19 100%);
+            border: 2px solid rgba(148, 163, 184, 0.28);
+            border-radius: 18px 18px 8px 8px;
+            padding: 14px 14px 16px;
+            box-shadow: 0 32px 72px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+            position: relative;
+        }
+        [data-theme="dark"] .scrolly-bezel,
+        .dark .scrolly-bezel {
+            box-shadow: 0 34px 76px rgba(0, 0, 0, 0.68), 0 0 60px rgba(56, 189, 248, 0.12);
+        }
+        .scrolly-notch {
+            width: 68px;
+            height: 9px;
+            background: #04070e;
+            border-radius: 0 0 6px 6px;
+            margin: -14px auto 10px;
+        }
+        .scrolly-screen-wrap {
+            position: relative;
+            min-height: 340px;
+            border-radius: 10px;
+            background: radial-gradient(circle at 22% 0%, rgba(56, 189, 248, 0.12), transparent 50%),
+                        radial-gradient(circle at 84% 100%, rgba(139, 92, 246, 0.12), transparent 52%),
+                        #070b14;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            overflow: hidden;
+        }
+        .scrolly-screen {
+            position: absolute;
+            inset: 0;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            opacity: 0;
+            transform: scale(0.985);
+            pointer-events: none;
+            transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+            background-image: linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .scrolly-screen.is-active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+        .scrolly-base {
+            height: 12px;
+            margin: 0 -20px;
+            background: linear-gradient(180deg, #3f4a5c 0%, #1e293b 55%, #0b101b 100%);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.22);
+        }
+        /* Live Animated MacBook Cockpit (Always Illuminated Obsidian Screen) */
+        .mb-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 10.5px;
+            color: #cbd5e1;
+        }
+        .mb-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            color: #4ade80;
+        }
+        .mb-pipe {
+            display: grid;
+            grid-template-columns: 1fr 36px 1fr 36px 1fr;
+            align-items: center;
+            gap: 4px;
+            margin: 14px 0;
+        }
+        .mb-node {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 10px;
+            padding: 12px 10px;
+            text-align: center;
+            transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+        }
+        .mb-node.is-pulse {
+            transform: translateY(-2px);
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 8px 20px rgba(56, 189, 248, 0.2);
+        }
+        .mb-node-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-top: 7px;
+            line-height: 1.2;
+        }
+        .mb-node-sub {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 9.5px;
+            color: #cbd5e1;
+            margin-top: 3px;
+        }
+        .mb-wire {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mb-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .mb-metric {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 8px;
+            padding: 7px 9px;
+            text-align: center;
+        }
+        .mb-metric-val {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #f8fafc;
+            font-variant-numeric: tabular-nums;
+        }
+        .mb-metric-lbl {
+            font-size: 9.5px;
+            color: #cbd5e1;
+            margin-top: 1px;
+        }
+        .mb-term {
+            background: #0f172a !important;
+            color: #f1f5f9 !important;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 8px;
+            padding: 9px 11px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 10.5px;
+            line-height: 1.45;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .mb-term span { color: #f1f5f9 !important; }
+        .mb-term .mb-term-ok {
+            color: #4ade80 !important;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        @media (max-width: 640px) {
+            .mb-pipe { grid-template-columns: 1fr; gap: 8px; }
+            .mb-wire { display: none; }
+        }
+        /* Bottom Chapter Progress Tabs */
+        .scrolly-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            padding-top: 12px;
+        }
+        .scrolly-tab {
+            background: none;
+            border: none;
+            padding: 0;
+            text-align: left;
+            cursor: pointer;
+            color: #64748b;
+            transition: color 180ms ease;
+        }
+        [data-theme="dark"] .scrolly-tab,
+        .dark .scrolly-tab { color: #94a3b8; }
+        .scrolly-tab.is-active { color: #0f172a; }
+        [data-theme="dark"] .scrolly-tab.is-active,
+        .dark .scrolly-tab.is-active { color: #f8fafc; }
+        .scrolly-tab-track {
+            width: 100%;
+            height: 2.5px;
+            background: rgba(148, 163, 184, 0.22);
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .scrolly-tab-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #ef4444);
+            transition: width 120ms linear;
+        }
+        .scrolly-tab-label {
+            font-size: 13px;
+            font-weight: 600;
+            display: block;
+        }
+        @media (max-width: 960px) {
+            .scrolly-runway { height: 280vh !important; }
+            .scrolly-stage {
+                position: sticky !important;
+                top: 56px !important;
+                min-height: calc(100dvh - 56px) !important;
+                height: auto !important;
+                padding: 18px 16px 16px !important;
+                gap: 14px;
+                justify-content: space-between;
+            }
+            .scrolly-grid { grid-template-columns: 1fr; gap: 14px; }
+            .scrolly-headline { font-size: 26px !important; margin-bottom: 8px !important; }
+            .scrolly-desc { font-size: 13.5px !important; line-height: 1.48 !important; margin-bottom: 12px !important; }
+            .scrolly-badges { gap: 8px 10px !important; margin-bottom: 12px !important; }
+            .scrolly-story { min-height: 0 !important; }
+            .scrolly-slide {
+                position: relative !important;
+                inset: auto !important;
+                display: none !important;
+                transform: none !important;
+            }
+            .scrolly-slide.is-active {
+                display: flex !important;
+                opacity: 1 !important;
+            }
+            .scrolly-screen-wrap {
+                min-height: 0 !important;
+                height: auto !important;
+            }
+            .scrolly-screen {
+                position: relative !important;
+                inset: auto !important;
+                display: none !important;
+                transform: none !important;
+                gap: 10px;
+                padding: 12px !important;
+            }
+            .scrolly-screen.is-active {
+                display: flex !important;
+                opacity: 1 !important;
+            }
+            .scrolly-bezel { padding: 9px 9px 11px; }
+            .scrolly-notch { width: 52px; height: 7px; margin: -9px auto 7px; }
+            .scrolly-base { margin: 0 -4px !important; height: 8px; }
+            .scrolly-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; padding-top: 6px; }
+            .mb-pipe { margin: 8px 0 !important; }
+            .mb-node { padding: 8px 6px !important; }
+            .mb-term { flex-wrap: wrap; word-break: break-word; font-size: 9.5px !important; }
+            .contact-craft-card { padding: 1.25rem !important; }
+            #architecture-modal > div { max-height: 92dvh !important; border-radius: 14px !important; }
+            #architecture-modal .p-6, #architecture-modal .p-8 { padding: 14px !important; }
+            .cks-modal-content { width: calc(100% - 16px) !important; max-width: 100% !important; margin: 12px auto !important; }
+        }
+        /* === Cursor-Tracking Luminous Contact Card === */
+        .contact-craft-card {
+            position: relative;
+            border-radius: 16px;
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+            overflow: hidden;
+            transition: border-color 220ms ease, box-shadow 220ms ease;
+        }
+        [data-theme="dark"] .contact-craft-card,
+        .dark .contact-craft-card {
+            background: #0d1322;
+            border-color: rgba(148, 163, 184, 0.2);
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+        }
+        .contact-craft-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(220, 38, 38, 0.11), transparent 62%);
+            transition: opacity 280ms ease;
+        }
+        [data-theme="dark"] .contact-craft-card::before,
+        .dark .contact-craft-card::before {
+            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.15), transparent 62%);
+        }
+        .contact-craft-card:hover::before { opacity: 1; }
+        .contact-craft-inner { position: relative; z-index: 2; }
+        .contact-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.06);
+            color: #475569;
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+        }
+        [data-theme="dark"] .contact-status-pill,
+        .dark .contact-status-pill {
+            background: rgba(148, 163, 184, 0.12);
+            color: #cbd5e1;
+            border-color: rgba(148, 163, 184, 0.22);
+        }
+        .contact-status-pill.is-ready {
+            background: rgba(22, 163, 74, 0.12);
+            color: #15803d;
+            border-color: rgba(22, 163, 74, 0.3);
+        }
+        [data-theme="dark"] .contact-status-pill.is-ready,
+        .dark .contact-status-pill.is-ready {
+            background: rgba(34, 197, 94, 0.16);
+            color: #4ade80;
+            border-color: rgba(74, 222, 128, 0.35);
+        }
+        .contact-chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+        }
+        .contact-chip {
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 6px 13px;
+            border-radius: 9999px;
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            background: rgba(248, 250, 252, 0.9);
+            color: #334155;
+            cursor: pointer;
+            transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+        }
+        [data-theme="dark"] .contact-chip,
+        .dark .contact-chip {
+            background: rgba(30, 41, 59, 0.8);
+            border-color: rgba(148, 163, 184, 0.22);
+            color: #cbd5e1;
+        }
+        .contact-chip:hover { transform: translateY(-1px); border-color: #dc2626; }
+        .contact-chip.is-selected {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: #ffffff;
+        }
+        .contact-submit-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+        }
+        .contact-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(220, 38, 38, 0.32);
+        }
+        .contact-submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            transition: left 520ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .contact-submit-btn:hover::after { left: 130%; }
+        @media (prefers-reduced-motion: reduce) {
+            .contact-craft-card::before, .contact-submit-btn::after { display: none; }
+        }
     </style>
     </head>
 <body class="transition-transform duration-200" data-theme="light" style="background: var(--bg-primary); color: var(--text-primary);">
@@ -6526,8 +7576,8 @@
         </div>
     </div>
 
-    <!-- Hero Section -->
-    <section id="main-content" class="pt-32 md:pt-36 pb-20 px-4 bg-gradient-to-br from-gray-50 to-red-50 relative overflow-hidden" style="transition: padding-top 0.3s ease;">
+    <!-- Hero Section (Fits 100% Above the Fold in One Single Viewport) -->
+    <section id="main-content" class="pt-20 md:pt-24 pb-10 px-4 bg-gradient-to-br from-gray-50 to-red-50 relative overflow-hidden" style="transition: padding-top 0.3s ease;">
         <div class="scroll-progress-cyber"></div>
         <div class="particle-container"></div>
         <div class="particle" style="top: 12%; left: 10%; animation-delay: 0s;"></div>
@@ -6537,120 +7587,164 @@
         <div class="particle" style="top: 42%; left: 82%; animation-delay: 4s;"></div>
         <div class="max-w-7xl mx-auto text-center">
             <!-- Profile Image -->
-            <div class="mb-6 fade-in profile-image-container">
-                <div class="w-36 h-36 mx-auto mb-6 relative parallax-profile profile-3d">
+            <div class="mb-3 fade-in profile-image-container">
+                <div class="w-24 h-24 md:w-28 md:h-28 mx-auto mb-3 relative parallax-profile profile-3d">
                     <div class="w-full h-full rounded-full bg-gradient-to-r from-red-600 to-red-700 p-1 shadow-lg">
                         <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
                             <img src="assets/images/profile/PXL_20221201_174040178.jpg?v=2026" alt="Abhishek Gupta — Cloud Security Architect & Senior DevSecOps Engineer" class="w-full h-full rounded-full object-cover" style="object-position: center 18%; transform: scale(1.08);" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" onload="this.nextElementSibling.style.display='none';">
-                            <div class="w-28 h-28 rounded-full bg-red-100 flex items-center justify-center text-red-600 font-bold text-2xl" style="display: none;">AG</div>
+                            <div class="w-24 h-24 rounded-full bg-red-100 flex items-center justify-center text-red-600 font-bold text-2xl" style="display: none;">AG</div>
                         </div>
                     </div>
                 </div>
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-semibold lseg-role-pill mb-3">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-semibold lseg-role-pill mb-1">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     Senior DevSecOps Engineer @ LSEG (London Stock Exchange Group) · Bengaluru
                 </div>
             </div>
 
             <div class="slide-up">
-                <h1 class="hero-title text-5xl md:text-7xl font-bold mb-4 text-gray-900">
+                <h1 class="hero-title text-4xl md:text-6xl font-bold mb-2 text-gray-900">
                     Abhishek Gupta
                 </h1>
-                <h2 class="text-2xl md:text-3xl font-semibold mb-5 text-red-600">
+                <h2 class="text-xl md:text-2xl font-semibold mb-2 text-red-600">
                     Cloud Security Architect &amp; Senior DevSecOps Engineer
                 </h2>
-                <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-3xl font-mono text-center mx-auto">
+                <p class="text-base md:text-lg text-gray-600 mb-4 max-w-3xl font-mono text-center mx-auto">
                     <span class="text-red-600">&gt;</span> <span id="typing-text"></span><span class="cursor text-red-600">|</span>
                 </p>
             </div>
 
             <!-- Action Buttons -->
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 slide-up">
-                <button onclick="downloadResume()" class="btn-primary px-8 py-3 rounded-lg font-semibold inline-flex items-center gap-2">
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-3 slide-up">
+                <button onclick="downloadResume()" class="btn-primary px-7 py-2.5 rounded-lg font-semibold inline-flex items-center gap-2 text-sm">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
                     Download Resume (2026)
                 </button>
-                <button onclick="scrollToSection('contact')" class="btn-outline px-8 py-3 rounded-lg font-semibold inline-flex items-center gap-2">
+                <button onclick="scrollToSection('contact')" class="btn-outline px-7 py-2.5 rounded-lg font-semibold inline-flex items-center gap-2 text-sm">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                     Get In Touch
                 </button>
             </div>
 
             <!-- Verified Impact KPI Strip (tabular-nums) -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mt-12 max-w-4xl mx-auto slide-up">
-                <div class="text-center bg-white rounded-xl shadow-sm p-6 border border-gray-200/80 enhanced-card">
-                    <div class="text-3xl font-bold text-red-600 mb-1 tabular-nums kpi-metric">6+</div>
-                    <div class="text-gray-600 text-sm font-medium">Years Cloud &amp; SecOps</div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-5 max-w-4xl mx-auto slide-up">
+                <div class="text-center bg-white rounded-xl shadow-sm p-3.5 border border-gray-200/80 enhanced-card">
+                    <div class="text-2xl md:text-3xl font-bold text-red-600 mb-0.5 tabular-nums kpi-metric">6+</div>
+                    <div class="text-gray-600 text-xs md:text-sm font-medium">Years Cloud &amp; SecOps</div>
                 </div>
-                <div class="text-center bg-white rounded-xl shadow-sm p-6 border border-gray-200/80 enhanced-card">
-                    <div class="text-3xl font-bold text-red-600 mb-1 tabular-nums kpi-metric">99.9%</div>
-                    <div class="text-gray-600 text-sm font-medium">Platform Availability</div>
+                <div class="text-center bg-white rounded-xl shadow-sm p-3.5 border border-gray-200/80 enhanced-card">
+                    <div class="text-2xl md:text-3xl font-bold text-red-600 mb-0.5 tabular-nums kpi-metric">99.9%</div>
+                    <div class="text-gray-600 text-xs md:text-sm font-medium">Platform Availability</div>
                 </div>
-                <div class="text-center bg-white rounded-xl shadow-sm p-6 border border-gray-200/80 enhanced-card">
-                    <div class="text-3xl font-bold text-red-600 mb-1 tabular-nums kpi-metric">65%</div>
-                    <div class="text-gray-600 text-sm font-medium">Fewer Container CVEs</div>
+                <div class="text-center bg-white rounded-xl shadow-sm p-3.5 border border-gray-200/80 enhanced-card">
+                    <div class="text-2xl md:text-3xl font-bold text-red-600 mb-0.5 tabular-nums kpi-metric">65%</div>
+                    <div class="text-gray-600 text-xs md:text-sm font-medium">Fewer Container CVEs</div>
                 </div>
-                <div class="text-center bg-white rounded-xl shadow-sm p-6 border border-gray-200/80 enhanced-card">
-                    <div class="text-3xl font-bold text-red-600 mb-1 tabular-nums kpi-metric">8&times;</div>
-                    <div class="text-gray-600 text-sm font-medium">Cloud &amp; K8s Certified</div>
+                <div class="text-center bg-white rounded-xl shadow-sm p-3.5 border border-gray-200/80 enhanced-card">
+                    <div class="text-2xl md:text-3xl font-bold text-red-600 mb-0.5 tabular-nums kpi-metric">8&times;</div>
+                    <div class="text-gray-600 text-xs md:text-sm font-medium">Cloud &amp; K8s Certified</div>
                 </div>
             </div>
 
             <!-- Hairline 1px Interactive Architecture Figure (lucasmarkes/hairline) -->
-            <div class="max-w-5xl mx-auto mt-10 slide-up">
+            <div class="max-w-5xl mx-auto mt-5 slide-up">
                 <div class="hairline-arch-shell" id="hairline-arch-box">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-mono tracking-wider uppercase hl-eyebrow">
                         <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-red-500"></span>INTERACTIVE HAIRLINE ARCHITECTURE &middot; CLICK OR HOVER ANY LAYER</span>
                         <span class="hl-badge-right">AWS &middot; Azure &middot; Zero-Trust</span>
                     </div>
-                    <svg viewBox="0 0 920 170" class="w-full h-auto" role="img" aria-label="Zero-Trust Cloud Security and Observability Architecture">
+                    <svg viewBox="0 0 920 176" class="w-full h-auto" role="img" aria-label="Zero-Trust Cloud Security and Observability Architecture with Official Cloud Icons">
                         <defs>
                             <pattern id="hl-grid" width="24" height="24" patternUnits="userSpaceOnUse">
                                 <path d="M 24 0 L 0 0 0 24" fill="none" class="hl-grid-line" stroke-width="1"/>
                             </pattern>
+                            <filter id="tsp-glow" x="-40%" y="-40%" width="180%" height="180%">
+                                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                            </filter>
                         </defs>
-                        <rect width="920" height="170" fill="url(#hl-grid)" rx="12"/>
-                        <!-- Signal paths -->
-                        <path d="M 205 85 C 235 85, 240 52, 268 52" fill="none" stroke="rgba(220,38,38,0.65)" stroke-width="1.3" class="hairline-signal"/>
-                        <path d="M 458 52 C 488 52, 492 110, 520 110" fill="none" stroke="rgba(220,38,38,0.65)" stroke-width="1.3" class="hairline-signal"/>
-                        <path d="M 710 110 C 736 110, 740 62, 760 62" fill="none" stroke="rgba(220,38,38,0.75)" stroke-width="1.4" class="hairline-signal"/>
-                        <path d="M 205 102 Q 460 158 760 78" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1" stroke-dasharray="4 6"/>
+                        <rect width="920" height="176" fill="url(#hl-grid)" rx="12"/>
 
-                        <!-- Node 1: IaC & Supply Chain -->
+                        <!-- Luminous Data-Flow Paths -->
+                        <path id="tsp-flow-1" d="M 205 88 C 235 88, 240 54, 268 54" fill="none" stroke="rgba(220,38,38,0.62)" stroke-width="1.4" class="hairline-signal"/>
+                        <path id="tsp-flow-2" d="M 458 54 C 488 54, 492 112, 520 112" fill="none" stroke="rgba(220,38,38,0.62)" stroke-width="1.4" class="hairline-signal"/>
+                        <path id="tsp-flow-3" d="M 710 112 C 734 112, 738 64, 756 64" fill="none" stroke="rgba(220,38,38,0.72)" stroke-width="1.5" class="hairline-signal"/>
+                        <path id="tsp-flow-4" d="M 205 106 Q 460 164 756 80" fill="none" stroke="rgba(148,163,184,0.32)" stroke-width="1" stroke-dasharray="4 6"/>
+
+                        <!-- Animated Luminous Signal Packets -->
+                        <circle class="tsp-packet" r="3.2" fill="#ef4444" filter="url(#tsp-glow)">
+                            <animateMotion dur="2.6s" repeatCount="indefinite" path="M 205 88 C 235 88, 240 54, 268 54"/>
+                        </circle>
+                        <circle class="tsp-packet" r="3.2" fill="#38bdf8" filter="url(#tsp-glow)">
+                            <animateMotion dur="3.1s" repeatCount="indefinite" begin="0.6s" path="M 458 54 C 488 54, 492 112, 520 112"/>
+                        </circle>
+                        <circle class="tsp-packet" r="3.2" fill="#22c55e" filter="url(#tsp-glow)">
+                            <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.1s" path="M 710 112 C 734 112, 738 64, 756 64"/>
+                        </circle>
+
+                        <!-- Node 1: Terraform Official Mark (IaC & CI/CD Gates) -->
                         <g class="hairline-node is-active" data-stage="0" onclick="selectHairlineStage(0)" onmouseenter="selectHairlineStage(0)">
-                            <rect class="node-box" x="18" y="48" width="187" height="74" rx="10"  stroke-width="1"/>
-                            <circle cx="34" cy="70" r="3.5" fill="#ef4444"/>
-                            <text x="46" y="74" class="hl-title" font-size="13" font-weight="700" font-family="Outfit, sans-serif">IaC &amp; CI/CD Gates</text>
-                            <text x="34" y="98" class="hl-sub" font-size="10" font-family="JetBrains Mono, monospace">Terraform &middot; Helm &middot; SBOM</text>
+                            <rect class="node-box" x="18" y="48" width="187" height="78" rx="10" stroke-width="1"/>
+                            <g transform="translate(29, 60) scale(0.95)">
+                                <polygon points="8,1 15,5 15,13 8,9" fill="#7B42BC"/>
+                                <polygon points="16,5.6 23,1.6 23,9.6 16,13.6" fill="#5C4EE5"/>
+                                <polygon points="0,5 7,9 7,17 0,13" fill="#7B42BC"/>
+                                <polygon points="8,10.5 15,14.5 15,22.5 8,18.5" fill="#7B42BC"/>
+                            </g>
+                            <text x="58" y="74" class="hl-title" font-size="12.5" font-weight="700" font-family="Outfit, sans-serif">IaC &amp; CI/CD Gates</text>
+                            <text x="30" y="106" class="hl-sub" font-size="10" font-family="JetBrains Mono, monospace">Terraform &middot; Helm &middot; SBOM</text>
                         </g>
 
-                        <!-- Node 2: Zero-Trust IAM -->
+                        <!-- Node 2: AWS Security Shield Official Mark (Zero-Trust & IAM) -->
                         <g class="hairline-node" data-stage="1" onclick="selectHairlineStage(1)" onmouseenter="selectHairlineStage(1)">
-                            <rect class="node-box" x="268" y="16" width="190" height="74" rx="10"  stroke-width="1"/>
-                            <circle cx="284" cy="38" r="3.5" fill="#94a3b8"/>
-                            <text x="296" y="42" class="hl-title" font-size="13" font-weight="700" font-family="Outfit, sans-serif">Zero-Trust &amp; IAM</text>
-                            <text x="284" y="66" class="hl-sub" font-size="10" font-family="JetBrains Mono, monospace">IAM &middot; Snyk &middot; Wiz CSPM</text>
+                            <rect class="node-box" x="268" y="16" width="190" height="78" rx="10" stroke-width="1"/>
+                            <g transform="translate(279, 28)">
+                                <path d="M11 1L2 5v6c0 5.5 3.8 10.6 9 12 5.2-1.4 9-6.5 9-12V5l-9-4z" fill="#DD344C" fill-opacity="0.16" stroke="#DD344C" stroke-width="1.6"/>
+                                <path d="M8 11.5l2.2 2.2 4.3-4.6" fill="none" stroke="#FF9900" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                            <text x="308" y="42" class="hl-title" font-size="12.5" font-weight="700" font-family="Outfit, sans-serif">Zero-Trust &amp; IAM</text>
+                            <text x="280" y="74" class="hl-sub" font-size="10" font-family="JetBrains Mono, monospace">AWS IAM &middot; Snyk &middot; Wiz</text>
                         </g>
 
-                        <!-- Node 3: Hybrid Kubernetes -->
+                        <!-- Node 3: Kubernetes Official Helm Wheel (AKS / EKS Runtime) -->
                         <g class="hairline-node" data-stage="2" onclick="selectHairlineStage(2)" onmouseenter="selectHairlineStage(2)">
-                            <rect class="node-box" x="520" y="72" width="190" height="74" rx="10"  stroke-width="1"/>
-                            <circle cx="536" cy="94" r="3.5" fill="#94a3b8"/>
-                            <text x="548" y="98" class="hl-title" font-size="13" font-weight="700" font-family="Outfit, sans-serif">AKS / EKS Runtime</text>
-                            <text x="536" y="122" class="hl-sub" font-size="10" font-family="JetBrains Mono, monospace">CRDs &middot; Distroless &middot; RBAC</text>
+                            <rect class="node-box" x="520" y="72" width="190" height="78" rx="10" stroke-width="1"/>
+                            <g transform="translate(531, 84)">
+                                <polygon points="11,1 20,5.5 22,15 16,22 6,22 0,15 2,5.5" fill="#326CE5"/>
+                                <circle cx="11" cy="12" r="4.5" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+                                <line x1="11" y1="5" x2="11" y2="19" stroke="#ffffff" stroke-width="1.3"/>
+                                <line x1="5" y1="9" x2="17" y2="15" stroke="#ffffff" stroke-width="1.3"/>
+                                <line x1="17" y1="9" x2="5" y2="15" stroke="#ffffff" stroke-width="1.3"/>
+                            </g>
+                            <text x="560" y="98" class="hl-title" font-size="12.5" font-weight="700" font-family="Outfit, sans-serif">AKS / EKS Runtime</text>
+                            <text x="532" y="130" class="hl-sub" font-size="10" font-family="JetBrains Mono, monospace">CRDs &middot; Distroless &middot; RBAC</text>
                         </g>
 
-                        <!-- Node 4: Splunk & FinOps -->
+                        <!-- Node 4: Splunk Official Mark (Splunk & FinOps) -->
                         <g class="hairline-node" data-stage="3" onclick="selectHairlineStage(3)" onmouseenter="selectHairlineStage(3)">
-                            <rect class="node-box" x="760" y="24" width="144" height="74" rx="10"  stroke-width="1"/>
-                            <circle cx="776" cy="46" r="3.5" fill="#ef4444"/>
-                            <text x="788" y="50" class="hl-title" font-size="13" font-weight="700" font-family="Outfit, sans-serif">Splunk &amp; FinOps</text>
-                            <text x="776" y="74" class="hl-sub" font-size="10" font-family="JetBrains Mono, monospace">SmartStore &middot; -45%</text>
+                            <rect class="node-box" x="756" y="24" width="148" height="78" rx="10" stroke-width="1"/>
+                            <g transform="translate(766, 36)">
+                                <rect x="0" y="0" width="22" height="22" rx="5" fill="#65A637" fill-opacity="0.16" stroke="#65A637" stroke-width="1.4"/>
+                                <path d="M7 6.5L15 11L7 15.5" fill="none" stroke="#65A637" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                            <text x="795" y="50" class="hl-title" font-size="12.5" font-weight="700" font-family="Outfit, sans-serif">Splunk FinOps</text>
+                            <text x="768" y="82" class="hl-sub" font-size="10" font-family="JetBrains Mono, monospace">SmartStore &middot; -45%</text>
                         </g>
                     </svg>
                     <p id="hairline-arch-caption" class="mt-3 text-xs sm:text-sm font-normal">
                         <strong>IaC &amp; CI/CD Gates:</strong> Codified Terraform, Helmfile, Snyk, Semgrep, and SBOM policy gates blocking 80% of violations pre-production and cutting rollout effort by 70%.
                     </p>
+                </div>
+
+                <!-- Production Stack Trust Strip (Official Vector Icons) -->
+                <div class="tsp-logo-strip" aria-label="Core production platforms">
+                    <span class="tsp-logo-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 16c4.5 3.2 11.5 3.2 16 0" stroke="#FF9900" stroke-width="2.2" stroke-linecap="round"/><path d="M18.5 14.5l2.2 1.3-.9 2.3" stroke="#FF9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="3" y="13" font-size="10" font-weight="800" fill="currentColor" font-family="sans-serif">AWS</text></svg>AWS</span>
+                    <span class="tsp-logo-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13.5 3L5 19h5.2l2.3-4.6L16 19h4L13.5 3z" fill="#0078D4"/></svg>Azure AKS</span>
+                    <span class="tsp-logo-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polygon points="12,2 21,6.5 23,16 17,22 7,22 1,16 3,6.5" fill="#326CE5"/><circle cx="12" cy="12.5" r="4" stroke="#fff" stroke-width="1.6"/></svg>Kubernetes</span>
+                    <span class="tsp-logo-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polygon points="9,2 15,5.5 15,12.5 9,9" fill="#7B42BC"/><polygon points="16,6 22,2.5 22,9.5 16,13" fill="#5C4EE5"/><polygon points="2,5.5 8,9 8,16 2,12.5" fill="#7B42BC"/><polygon points="9,10.5 15,14 15,21 9,17.5" fill="#7B42BC"/></svg>Terraform</span>
+                    <span class="tsp-logo-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#65A637" fill-opacity="0.18"/><path d="M8 7l9 5-9 5" stroke="#65A637" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Splunk</span>
+                    <span class="tsp-logo-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 17h11a4 4 0 00.6-7.95A5.5 5.5 0 007.4 7.8 3.8 3.8 0 006.5 17z" fill="#F38020"/></svg>Cloudflare</span>
+                    <span class="tsp-logo-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 21L3.5 12.5 6 4l3 7h6l3-7 2.5 8.5L12 21z" fill="#FC6D26"/></svg>GitLab CI</span>
                 </div>
             </div>
         </div>
@@ -7275,14 +8369,256 @@
         </div>
     </section>
 
+    <!-- Sticky Scrollytelling Showcase ("Systems I Took to Production") -->
+    <section id="production-showcase" class="scrolly-section" aria-label="Systems taken to production">
+        <div class="scrolly-runway" id="scrolly-runway">
+            <div class="scrolly-stage">
+                <div class="flex items-center justify-between gap-4">
+                    <span class="scrolly-top-eyebrow">Selected Production Systems &middot; Scroll or Select a System</span>
+                    <span class="scrolly-top-eyebrow hidden sm:inline" id="scrolly-counter">01 / 04</span>
+                </div>
+
+                <div class="scrolly-grid">
+                    <!-- Left Column: Pinned Editorial Story -->
+                    <div class="scrolly-story">
+                        <!-- Slide 0: FloorPulse -->
+                        <div class="scrolly-slide is-active" data-scrolly-slide="0">
+                            <div class="scrolly-kicker">AWS Amplify Gen 3 &middot; PostgreSQL 17 RLS</div>
+                            <h2 class="scrolly-headline">FloorPulse</h2>
+                            <p class="scrolly-desc">A multiplayer 3-floor hybrid office map where zero-surveillance is enforced inside the PostgreSQL 17 kernel — leaving campus returns a cryptographic SHA-256 wipe receipt, running at $0/month.</p>
+                            <div class="scrolly-badges">
+                                <span class="scrolly-badge"><span class="scrolly-badge-sq" style="background:#FF9900;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 18H3L12 3z" fill="#fff"/></svg></span>AWS Amplify Gen 3</span>
+                                <span class="scrolly-badge"><span class="scrolly-badge-sq" style="background:#336791;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="7" rx="7" ry="3" stroke="#fff" stroke-width="2"/><path d="M5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3V7" stroke="#fff" stroke-width="2"/></svg></span>PostgreSQL 17 RLS</span>
+                                <span class="scrolly-badge"><span class="scrolly-badge-sq" style="background:#0EA5E9;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="#fff"/><ellipse cx="12" cy="12" rx="9" ry="3.8" stroke="#fff" stroke-width="1.6"/></svg></span>React 19</span>
+                            </div>
+                            <div class="flex flex-wrap gap-5">
+                                <a class="scrolly-cta" href="https://floorpulse.amplify.app" target="_blank" rel="noopener noreferrer">Open Live Demo &rarr;</a>
+                                <a class="scrolly-cta" href="blogs/floorpulse-amplify-gen3-rls.html">Read Architecture Blog &rarr;</a>
+                            </div>
+                        </div>
+
+                        <!-- Slide 1: Enterprise Splunk on AKS -->
+                        <div class="scrolly-slide" data-scrolly-slide="1">
+                            <div class="scrolly-kicker">LSEG &middot; Cloud Security &amp; Observability</div>
+                            <h2 class="scrolly-headline">Splunk on AKS</h2>
+                            <p class="scrolly-desc">Architected production Splunk on Azure AKS with custom CRDs and Blob SmartStore, cutting hot-tier storage spend by 45% and rollout effort by 70% at 99.9% availability.</p>
+                            <div class="scrolly-badges">
+                                <span class="scrolly-badge"><span class="scrolly-badge-sq" style="background:#326CE5;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="12,2 21,6.5 23,16 17,22 7,22 1,16 3,6.5" fill="#fff"/></svg></span>Azure AKS</span>
+                                <span class="scrolly-badge"><span class="scrolly-badge-sq" style="background:#65A637;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 6l10 6-10 6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Splunk SmartStore</span>
+                                <span class="scrolly-badge"><span class="scrolly-badge-sq" style="background:#7B42BC;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="9,2 15,5.5 15,12.5 9,9" fill="#fff"/><polygon points="16,6 22,2.5 22,9.5 16,13" fill="#ddd6fe"/><polygon points="9,10.5 15,14 15,21 9,17.5" fill="#fff"/></svg></span>Terraform &amp; Helmfile</span>
+                            </div>
+                            <a class="scrolly-cta" href="#experience">Explore LSEG Impact &rarr;</a>
+                        </div>
+
+                        <!-- Slide 2: VidQE Engine -->
+                        <div class="scrolly-slide" data-scrolly-slide="2">
+                            <div class="scrolly-kicker">Zero-Trust Media Platform &middot; Serverless</div>
+                            <h2 class="scrolly-headline">VidQE Engine</h2>
+                            <p class="scrolly-desc">End-to-end encrypted video ingestion, presigned multipart uploads, and signed webhook delivery engineered for zero-trust media teams with strict CSP &amp; WAF hardening.</p>
+                            <div class="scrolly-badges">
+                                <span class="scrolly-badge"><span class="scrolly-badge-sq" style="background:#3F8624;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="7" rx="7" ry="3" stroke="#fff" stroke-width="2"/><path d="M5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3V7" stroke="#fff" stroke-width="2"/></svg></span>Amazon S3</span>
+                                <span class="scrolly-badge"><span class="scrolly-badge-sq" style="background:#8C4FFF;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#fff" stroke-width="2"/><line x1="4" y1="12" x2="20" y2="12" stroke="#fff" stroke-width="1.8"/></svg></span>CloudFront</span>
+                                <span class="scrolly-badge"><span class="scrolly-badge-sq" style="background:#DD344C;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5v6c0 5.1 3.4 9.8 8 11 4.6-1.2 8-5.9 8-11v-6L12 2z" stroke="#fff" stroke-width="2"/></svg></span>Zero-Trust Crypto</span>
+                            </div>
+                            <a class="scrolly-cta" href="https://vidqe.secada.in/" target="_blank" rel="noopener noreferrer">Open VidQE Live &rarr;</a>
+                        </div>
+
+                        <!-- Slide 3: Portfolio FinOps -->
+                        <div class="scrolly-slide" data-scrolly-slide="3">
+                            <div class="scrolly-kicker">Terraform IaC &middot; 19-Check DevSecOps Gate</div>
+                            <h2 class="scrolly-headline">Portfolio &amp; FinOps</h2>
+                            <p class="scrolly-desc">This very site: Cloudflare WAF perimeter, CloudFront SigV4 OAC, private S3 origin, and a 24h scheduled Lambda Cost Explorer cache — verified by 19 automated security checks before every deploy.</p>
+                            <div class="scrolly-badges">
+                                <span class="scrolly-badge"><span class="scrolly-badge-sq" style="background:#F38020;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6.5 17h11a4 4 0 00.6-7.95A5.5 5.5 0 007.4 7.8 3.8 3.8 0 006.5 17z" fill="#fff"/></svg></span>Cloudflare WAF</span>
+                                <span class="scrolly-badge"><span class="scrolly-badge-sq" style="background:#FF9900;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 5h3.2l5.8 14h-2.8l-1.9-4.8L8.4 19H5.6l4.4-7.8L8.4 7.4H7V5z" fill="#fff"/></svg></span>AWS Lambda</span>
+                                <span class="scrolly-badge"><span class="scrolly-badge-sq" style="background:#7B42BC;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="9,2 15,5.5 15,12.5 9,9" fill="#fff"/><polygon points="9,10.5 15,14 15,21 9,17.5" fill="#fff"/></svg></span>Terraform</span>
+                            </div>
+                            <a class="scrolly-cta" href="https://github.com/abhi788906/portfolio" target="_blank" rel="noopener noreferrer">Inspect Terraform Repo &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Pinned MacBook Pro Frame with Cross-Fading Obsidian Blueprints -->
+                    <div class="scrolly-laptop">
+                        <div class="scrolly-bezel">
+                            <div class="scrolly-notch"></div>
+                            <div class="scrolly-screen-wrap">
+                                <!-- Screen 0: FloorPulse Live Cockpit -->
+                                <div class="scrolly-screen is-active" data-scrolly-screen="0">
+                                    <div class="mb-top">
+                                        <span class="mb-live"><span class="bp-live-dot"></span>LIVE &middot; floorpulse.amplify.app</span>
+                                        <span>us-east-1 &middot; 1 ACU Cap</span>
+                                    </div>
+                                    <div class="mb-pipe" data-mb-pipe="0">
+                                        <div class="mb-node is-pulse" data-mb-step="0">
+                                            <span class="bp-sq" style="background:#FF9900;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 18H3L12 3z" fill="#fff"/></svg></span>
+                                            <div class="mb-node-title">Amplify React 19</div>
+                                            <div class="mb-node-sub">60KB &middot; 180m Geofence</div>
+                                        </div>
+                                        <div class="mb-wire"><svg width="34" height="16" viewBox="0 0 34 16"><line x1="0" y1="8" x2="30" y2="8" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/><circle class="tsp-packet" r="2.8" fill="#ef4444"><animateMotion dur="1.4s" repeatCount="indefinite" path="M 0 8 L 32 8"/></circle></svg></div>
+                                        <div class="mb-node" data-mb-step="1">
+                                            <span class="bp-sq" style="background:#DD344C;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5v6c0 5.1 3.4 9.8 8 11 4.6-1.2 8-5.9 8-11v-6L12 2z" stroke="#fff" stroke-width="2"/></svg></span>
+                                            <div class="mb-node-title">Better Auth</div>
+                                            <div class="mb-node-sub">JWT &middot; Judge Mode</div>
+                                        </div>
+                                        <div class="mb-wire"><svg width="34" height="16" viewBox="0 0 34 16"><line x1="0" y1="8" x2="30" y2="8" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/><circle class="tsp-packet" r="2.8" fill="#22c55e"><animateMotion dur="1.4s" begin="0.45s" repeatCount="indefinite" path="M 0 8 L 32 8"/></circle></svg></div>
+                                        <div class="mb-node" data-mb-step="2">
+                                            <span class="bp-sq" style="background:#336791;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="7" rx="7" ry="3" stroke="#fff" stroke-width="2"/><path d="M5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3V7" stroke="#fff" stroke-width="2"/></svg></span>
+                                            <div class="mb-node-title">Aurora PG 17</div>
+                                            <div class="mb-node-sub">11/11 RLS &middot; SHA-256</div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="mb-metrics">
+                                            <div class="mb-metric"><div class="mb-metric-val">73 / 73</div><div class="mb-metric-lbl">Vitest Passing</div></div>
+                                            <div class="mb-metric"><div class="mb-metric-val">0 Bytes</div><div class="mb-metric-lbl">Off-Campus Data</div></div>
+                                            <div class="mb-metric"><div class="mb-metric-val">$0.00/mo</div><div class="mb-metric-lbl">Amplify Gen 3</div></div>
+                                        </div>
+                                        <div class="mb-term"><span id="mb-log-0">[RLS] Cross-user blind_kpi_hashes read &rarr; 42501 BLOCKED</span><span class="mb-term-ok">PASS</span></div>
+                                    </div>
+                                </div>
+
+                                <!-- Screen 1: Splunk on AKS Live Cockpit -->
+                                <div class="scrolly-screen" data-scrolly-screen="1">
+                                    <div class="mb-top">
+                                        <span class="mb-live"><span class="bp-live-dot"></span>LIVE &middot; Azure AKS Production</span>
+                                        <span>99.9% SLA &middot; Zero-Downtime</span>
+                                    </div>
+                                    <div class="mb-pipe" data-mb-pipe="1">
+                                        <div class="mb-node is-pulse" data-mb-step="0">
+                                            <span class="bp-sq" style="background:#7B42BC;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polygon points="9,2 15,5.5 15,12.5 9,9" fill="#fff"/><polygon points="9,10.5 15,14 15,21 9,17.5" fill="#fff"/></svg></span>
+                                            <div class="mb-node-title">Terraform + Helm</div>
+                                            <div class="mb-node-sub">GitLab CI &middot; -70% Toil</div>
+                                        </div>
+                                        <div class="mb-wire"><svg width="34" height="16" viewBox="0 0 34 16"><line x1="0" y1="8" x2="30" y2="8" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/><circle class="tsp-packet" r="2.8" fill="#38bdf8"><animateMotion dur="1.4s" repeatCount="indefinite" path="M 0 8 L 32 8"/></circle></svg></div>
+                                        <div class="mb-node" data-mb-step="1">
+                                            <span class="bp-sq" style="background:#326CE5;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polygon points="12,2 21,6.5 23,16 17,22 7,22 1,16 3,6.5" fill="#fff"/></svg></span>
+                                            <div class="mb-node-title">Azure AKS CRDs</div>
+                                            <div class="mb-node-sub">HA Indexers &middot; SSO</div>
+                                        </div>
+                                        <div class="mb-wire"><svg width="34" height="16" viewBox="0 0 34 16"><line x1="0" y1="8" x2="30" y2="8" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/><circle class="tsp-packet" r="2.8" fill="#22c55e"><animateMotion dur="1.4s" begin="0.45s" repeatCount="indefinite" path="M 0 8 L 32 8"/></circle></svg></div>
+                                        <div class="mb-node" data-mb-step="2">
+                                            <span class="bp-sq" style="background:#65A637;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 6l10 6-10 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                            <div class="mb-node-title">SmartStore Blob</div>
+                                            <div class="mb-node-sub">-45% Hot Storage</div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="mb-metrics">
+                                            <div class="mb-metric"><div class="mb-metric-val">-45%</div><div class="mb-metric-lbl">Storage Spend</div></div>
+                                            <div class="mb-metric"><div class="mb-metric-val">-50%</div><div class="mb-metric-lbl">Detection Latency</div></div>
+                                            <div class="mb-metric"><div class="mb-metric-val">99.9%</div><div class="mb-metric-lbl">Platform Uptime</div></div>
+                                        </div>
+                                        <div class="mb-term"><span id="mb-log-1">[AKS] Splunk CRD rolling upgrade &rarr; 0 dropped telemetry packets</span><span class="mb-term-ok">HEALTHY</span></div>
+                                    </div>
+                                </div>
+
+                                <!-- Screen 2: VidQE Engine Live Cockpit -->
+                                <div class="scrolly-screen" data-scrolly-screen="2">
+                                    <div class="mb-top">
+                                        <span class="mb-live"><span class="bp-live-dot"></span>LIVE &middot; vidqe.secada.in</span>
+                                        <span>Zero-Trust Media Pipeline</span>
+                                    </div>
+                                    <div class="mb-pipe" data-mb-pipe="2">
+                                        <div class="mb-node is-pulse" data-mb-step="0">
+                                            <span class="bp-sq" style="background:#8C4FFF;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#fff" stroke-width="2"/><line x1="4" y1="12" x2="20" y2="12" stroke="#fff" stroke-width="1.8"/></svg></span>
+                                            <div class="mb-node-title">Edge WAF + CSP</div>
+                                            <div class="mb-node-sub">Signed Cookies</div>
+                                        </div>
+                                        <div class="mb-wire"><svg width="34" height="16" viewBox="0 0 34 16"><line x1="0" y1="8" x2="30" y2="8" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/><circle class="tsp-packet" r="2.8" fill="#f59e0b"><animateMotion dur="1.4s" repeatCount="indefinite" path="M 0 8 L 32 8"/></circle></svg></div>
+                                        <div class="mb-node" data-mb-step="1">
+                                            <span class="bp-sq" style="background:#3F8624;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="7" rx="7" ry="3" stroke="#fff" stroke-width="2"/><path d="M5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3V7" stroke="#fff" stroke-width="2"/></svg></span>
+                                            <div class="mb-node-title">S3 KMS Vault</div>
+                                            <div class="mb-node-sub">Presigned Multipart</div>
+                                        </div>
+                                        <div class="mb-wire"><svg width="34" height="16" viewBox="0 0 34 16"><line x1="0" y1="8" x2="30" y2="8" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/><circle class="tsp-packet" r="2.8" fill="#ef4444"><animateMotion dur="1.4s" begin="0.45s" repeatCount="indefinite" path="M 0 8 L 32 8"/></circle></svg></div>
+                                        <div class="mb-node" data-mb-step="2">
+                                            <span class="bp-sq" style="background:#DD344C;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="#fff" stroke-width="2"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#fff" stroke-width="2"/></svg></span>
+                                            <div class="mb-node-title">HMAC Webhooks</div>
+                                            <div class="mb-node-sub">X-VidQE-Signature</div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="mb-metrics">
+                                            <div class="mb-metric"><div class="mb-metric-val">AES-256</div><div class="mb-metric-lbl">KMS Encryption</div></div>
+                                            <div class="mb-metric"><div class="mb-metric-val">HMAC</div><div class="mb-metric-lbl">Signed Events</div></div>
+                                            <div class="mb-metric"><div class="mb-metric-val">18ms</div><div class="mb-metric-lbl">Edge Delivery</div></div>
+                                        </div>
+                                        <div class="mb-term"><span id="mb-log-2">[INGEST] Multipart chunk #14 &rarr; S3 KMS encrypted &amp; signed</span><span class="mb-term-ok">200 OK</span></div>
+                                    </div>
+                                </div>
+
+                                <!-- Screen 3: AWS Portfolio FinOps Live Cockpit -->
+                                <div class="scrolly-screen" data-scrolly-screen="3">
+                                    <div class="mb-top">
+                                        <span class="mb-live"><span class="bp-live-dot"></span>LIVE &middot; abhishek.secada.in</span>
+                                        <span>Terraform IaC &middot; 19/19 Gate</span>
+                                    </div>
+                                    <div class="mb-pipe" data-mb-pipe="3">
+                                        <div class="mb-node is-pulse" data-mb-step="0">
+                                            <span class="bp-sq" style="background:#F38020;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 17h11a4 4 0 00.6-7.95A5.5 5.5 0 007.4 7.8 3.8 3.8 0 006.5 17z" fill="#fff"/></svg></span>
+                                            <div class="mb-node-title">Cloudflare WAF</div>
+                                            <div class="mb-node-sub">TLS 1.3 &middot; DDoS</div>
+                                        </div>
+                                        <div class="mb-wire"><svg width="34" height="16" viewBox="0 0 34 16"><line x1="0" y1="8" x2="30" y2="8" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/><circle class="tsp-packet" r="2.8" fill="#8C4FFF"><animateMotion dur="1.4s" repeatCount="indefinite" path="M 0 8 L 32 8"/></circle></svg></div>
+                                        <div class="mb-node" data-mb-step="1">
+                                            <span class="bp-sq" style="background:#8C4FFF;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#fff" stroke-width="2"/><line x1="4" y1="12" x2="20" y2="12" stroke="#fff" stroke-width="1.8"/></svg></span>
+                                            <div class="mb-node-title">CloudFront OAC</div>
+                                            <div class="mb-node-sub">SigV4 &middot; Private S3</div>
+                                        </div>
+                                        <div class="mb-wire"><svg width="34" height="16" viewBox="0 0 34 16"><line x1="0" y1="8" x2="30" y2="8" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/><circle class="tsp-packet" r="2.8" fill="#FF9900"><animateMotion dur="1.4s" begin="0.45s" repeatCount="indefinite" path="M 0 8 L 32 8"/></circle></svg></div>
+                                        <div class="mb-node" data-mb-step="2">
+                                            <span class="bp-sq" style="background:#FF9900;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 5h3.2l5.8 14h-2.8l-1.9-4.8L8.4 19H5.6l4.4-7.8L8.4 7.4H7V5z" fill="#fff"/></svg></span>
+                                            <div class="mb-node-title">24h FinOps API</div>
+                                            <div class="mb-node-sub">billing-data.json</div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="mb-metrics">
+                                            <div class="mb-metric"><div class="mb-metric-val">19 / 19</div><div class="mb-metric-lbl">DevSecOps Gate</div></div>
+                                            <div class="mb-metric"><div class="mb-metric-val">0 ACL</div><div class="mb-metric-lbl">Private S3 Origin</div></div>
+                                            <div class="mb-metric"><div class="mb-metric-val">~$0/mo</div><div class="mb-metric-lbl">24h Cached API</div></div>
+                                        </div>
+                                        <div class="mb-term"><span id="mb-log-3">[DEPLOY] s3 sync --exclude billing-data.json &rarr; CloudFront /*</span><span class="mb-term-ok">SYNCED</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="scrolly-base"></div>
+                    </div>
+                </div>
+
+                <!-- Bottom Chapter Progress Tabs (Scroll-Linked + Clickable) -->
+                <div class="scrolly-tabs" role="tablist" aria-label="Production showcase chapters">
+                    <button type="button" class="scrolly-tab is-active" data-scrolly-tab="0" onclick="jumpScrollyChapter(0)">
+                        <div class="scrolly-tab-track"><div class="scrolly-tab-fill" id="scrolly-fill-0" style="width:100%;"></div></div>
+                        <span class="scrolly-tab-label">01 &middot; FloorPulse</span>
+                    </button>
+                    <button type="button" class="scrolly-tab" data-scrolly-tab="1" onclick="jumpScrollyChapter(1)">
+                        <div class="scrolly-tab-track"><div class="scrolly-tab-fill" id="scrolly-fill-1"></div></div>
+                        <span class="scrolly-tab-label">02 &middot; Splunk on AKS</span>
+                    </button>
+                    <button type="button" class="scrolly-tab" data-scrolly-tab="2" onclick="jumpScrollyChapter(2)">
+                        <div class="scrolly-tab-track"><div class="scrolly-tab-fill" id="scrolly-fill-2"></div></div>
+                        <span class="scrolly-tab-label">03 &middot; VidQE Engine</span>
+                    </button>
+                    <button type="button" class="scrolly-tab" data-scrolly-tab="3" onclick="jumpScrollyChapter(3)">
+                        <div class="scrolly-tab-track"><div class="scrolly-tab-fill" id="scrolly-fill-3"></div></div>
+                        <span class="scrolly-tab-label">04 &middot; AWS FinOps</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Projects Section -->
     <section id="projects" class="py-20 px-4 bg-gray-50">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-16">
                 <div class="flex items-center justify-center mb-4">
                     <i class="fas fa-project-diagram text-red-600 text-2xl mr-3"></i>
-                    <h2 class="text-4xl font-bold text-gray-900 section-title section-3d">Featured Projects</h2>
+                    <h2 class="text-4xl font-bold text-gray-900 section-title section-3d">All Projects &amp; Labs</h2>
                 </div>
+                <p class="text-gray-600 text-base max-w-2xl mx-auto">Filter across AWS, Azure, Kubernetes, Security, CI/CD, and hands-on engineering labs.</p>
                 <div class="mt-6 flex flex-wrap justify-center gap-3">
                     <button class="filter-chip active" data-filter="all">All</button>
                     <button class="filter-chip" data-filter="aws">AWS</button>
@@ -7724,216 +9060,130 @@
                             </div>
                         </div>
 
-                                <!-- Interactive 3D Isometric Production AWS Architecture Stage -->
-                                <div class="mb-8">
-                                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                                        <div class="text-left">
-                                            <div class="text-xs font-mono uppercase tracking-wider text-red-600 font-semibold">Live Production AWS + Cloudflare Topology</div>
-                                            <div class="text-sm text-gray-600">Click any 3D service block to inspect Terraform resources, security controls &amp; cost</div>
-                                        </div>
-                                        <div class="flex items-center gap-2">
-                                            <div class="seg-bar">
-                                                <button type="button" class="seg-btn is-active" onclick="setArch3DMode(true, this)">3D Isometric</button>
-                                                <button type="button" class="seg-btn" onclick="setArch3DMode(false, this)">Flat 2D</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div id="iso3d-viewport" class="iso3d-viewport">
-                                        <div class="iso3d-plane">
-                                            <button type="button" class="iso3d-tile is-selected" onclick="inspectAwsNode(0, this)">
-                                                <span class="iso3d-layer-tag">01 &middot; Edge WAF</span>
-                                                <div class="font-bold text-gray-900 text-base mb-1">Cloudflare Perimeter</div>
-                                                <div class="text-xs text-gray-600 leading-relaxed mb-3">DNS (abhishek.secada.in), WAF Ruleset, Rate Limiting &amp; Strict TLS 1.3.</div>
-                                                <div class="text-[11px] font-mono text-red-600">cloudflare.tf &middot; 10 res</div>
-                                            </button>
-                                            <button type="button" class="iso3d-tile" onclick="inspectAwsNode(1, this)">
-                                                <span class="iso3d-layer-tag">02 &middot; Global CDN</span>
-                                                <div class="font-bold text-gray-900 text-base mb-1">CloudFront + OAC</div>
-                                                <div class="text-xs text-gray-600 leading-relaxed mb-3">Distribution E1B34WDBG65GFG, ACM TLSv1.2+, SigV4 OAC &amp; strict CSP.</div>
-                                                <div class="text-[11px] font-mono text-red-600">main.tf &middot; Edge Cached</div>
-                                            </button>
-                                            <button type="button" class="iso3d-tile" onclick="inspectAwsNode(2, this)">
-                                                <span class="iso3d-layer-tag">03 &middot; Private Origin</span>
-                                                <div class="font-bold text-gray-900 text-base mb-1">Private S3 Vault</div>
-                                                <div class="text-xs text-gray-600 leading-relaxed mb-3">abhishek-portfolio-website (ap-south-1), Public Access Blocked &amp; Versioned.</div>
-                                                <div class="text-[11px] font-mono text-red-600">main.tf &middot; Zero Public ACL</div>
-                                            </button>
-                                            <button type="button" class="iso3d-tile" onclick="inspectAwsNode(3, this)">
-                                                <span class="iso3d-layer-tag">04 &middot; FinOps API</span>
-                                                <div class="font-bold text-gray-900 text-base mb-1">Lambda Cost Explorer</div>
-                                                <div class="text-xs text-gray-600 leading-relaxed mb-3">Scheduled Lambda writes /billing-data.json from AWS Cost Explorer (~$0 idle).</div>
-                                                <div class="text-[11px] font-mono text-red-600">billing-api.tf &middot; 9 res</div>
-                                            </button>
-                                        </div>
-                                        <div id="iso3d-inspector" class="iso3d-inspector">
-                                            <div>
-                                                <div id="iso3d-insp-title" class="font-bold text-gray-900 text-sm">Cloudflare Zero-Trust Edge Perimeter</div>
-                                                <div id="iso3d-insp-desc" class="text-xs text-gray-600 mt-0.5">Enforces DDoS mitigation, WAF rulesets, rate limiting, browser integrity checks, and strict SSL before traffic ever touches AWS CloudFront.</div>
-                                            </div>
-                                            <span id="iso3d-insp-badge" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-red-50 text-red-700 whitespace-nowrap">TLS 1.3 &middot; WAF Active</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                        <!-- Architecture Diagram Container -->
-                        <div class="architecture-container relative">
-                            <!-- AWS Style Background Grid -->
-                            <div class="aws-grid-overlay"></div>
-                            <div class="architecture-diagram-wrapper">
-                                <!-- Clean Architecture Diagram -->
-                                                            <div class="architecture-diagram" id="architecture-diagram">
-                                    <!-- Flow Labels -->
-                                    <div class="flow-labels">
-                                        <div class="flow-label user-flow">User Request Flow</div>
-                                        <div class="flow-label data-flow">Data Flow</div>
-                                        <div class="flow-label infra-flow">Infrastructure Management</div>
-                                    </div>
-
-                                    <!-- User Request Flow (Top Row) -->
-                                    <div class="arch-row user-flow-row">
-                                        <div class="arch-service user-service" data-service="user">
-                                            <div class="service-icon">
-                                                <i class="fas fa-user"></i>
-                                            </div>
-                                            <div class="service-label">User</div>
-                                        </div>
-                                        <div class="flow-arrow">→</div>
-                                        <div class="arch-service cloudflare-service" data-service="cloudflare">
-                                            <div class="service-icon">
-                                                <i class="fab fa-cloudflare"></i>
-                                            </div>
-                                            <div class="service-label">Cloudflare</div>
-                                            <div class="service-details">
-                                                <div class="detail-item">• DDoS Protection</div>
-                                                <div class="detail-item">• Global CDN</div>
-                                            </div>
-                                        </div>
-                                        <div class="flow-arrow">→</div>
-                                        <div class="arch-service cloudfront-service" data-service="cloudfront">
-                                            <div class="service-icon">
-                                                <i class="fas fa-cloud"></i>
-                                            </div>
-                                            <div class="service-label">CloudFront</div>
-                                            <div class="service-details">
-                                                <div class="detail-item">• Global Distribution</div>
-                                                <div class="detail-item">• Edge Caching</div>
-                                            </div>
-                                        </div>
-                                        <div class="flow-arrow">→</div>
-                                        <div class="arch-service s3-service" data-service="s3">
-                                            <div class="service-icon">
-                                                <i class="fas fa-database"></i>
-                                            </div>
-                                            <div class="service-label">S3 Website</div>
-                                            <div class="service-details">
-                                                <div class="detail-item">• Static Files</div>
-                                                <div class="detail-item">• HTML/CSS/JS</div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Data Flow (Middle Row) -->
-                                    <div class="arch-row data-flow-row">
-                                        <div class="arch-service website-service" data-service="website">
-                                            <div class="service-icon">
-                                                <i class="fas fa-globe"></i>
-                                            </div>
-                                            <div class="service-label">Website</div>
-                                        </div>
-                                        <div class="flow-arrow">→</div>
-                                        <div class="arch-service apigateway-service" data-service="apigateway">
-                                            <div class="service-icon">
-                                                <i class="fas fa-plug"></i>
-                                            </div>
-                                            <div class="service-label">API Gateway</div>
-                                            <div class="service-details">
-                                                <div class="detail-item">• REST API</div>
-                                                <div class="detail-item">• Rate Limiting</div>
-                                            </div>
-                                        </div>
-                                        <div class="flow-arrow">→</div>
-                                        <div class="arch-service lambda-service" data-service="lambda">
-                                            <div class="service-icon">
-                                                <i class="fas fa-code"></i>
-                                            </div>
-                                            <div class="service-label">Lambda</div>
-                                            <div class="service-details">
-                                                <div class="detail-item">• Billing API</div>
-                                                <div class="detail-item">• Cost Data</div>
-                                            </div>
-                                        </div>
-                                        <div class="flow-arrow">→</div>
-                                        <div class="arch-service costexplorer-service" data-service="costexplorer">
-                                            <div class="service-icon">
-                                                <i class="fas fa-chart-line"></i>
-                                            </div>
-                                            <div class="service-label">Cost Explorer</div>
-                                            <div class="service-details">
-                                                <div class="detail-item">• Real-time Costs</div>
-                                                <div class="detail-item">• Service Breakdown</div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Terraform Wrapper (Background Layer) -->
-                                    <div class="terraform-wrapper" data-service="terraform">
-                                        <div class="terraform-border">
-                                            <div class="terraform-label">
-                                                <img src="assets/images/icons/terraform-framework.png" alt="Terraform" class="terraform-logo">
-                                                <span>Terraform Infrastructure as Code</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Infrastructure Management (Bottom Row) -->
-                                    <div class="arch-row infra-flow-row">
-                                        <div class="arch-service terraform-service" data-service="terraform">
-                                            <div class="service-icon">
-                                                <img src="assets/images/icons/terraform-framework.png" alt="Terraform" class="terraform-logo">
-                                            </div>
-                                            <div class="service-label">Terraform</div>
-                                            <div class="service-details">
-                                                <div class="detail-item">• Infrastructure as Code</div>
-                                                <div class="detail-item">• Automated Deployments</div>
-                                                <div class="detail-item">• State Management</div>
-                                                <div class="detail-item">• Version Control</div>
-                                            </div>
-                                        </div>
-                                        <div class="flow-arrow">→</div>
-                                        <div class="arch-service aws-services" data-service="aws">
-                                            <div class="service-icon">
-                                                <i class="fab fa-aws"></i>
-                                            </div>
-                                            <div class="service-label">AWS Services</div>
-                                            <div class="service-details">
-                                                <div class="detail-item">• CloudFront Distribution</div>
-                                                <div class="detail-item">• S3 Bucket & Website</div>
-                                                <div class="detail-item">• Lambda Function</div>
-                                                <div class="detail-item">• API Gateway</div>
-                                                <div class="detail-item">• IAM Roles & Policies</div>
-                                            </div>
-                                        </div>
-                                    </div>
+                        <!-- Theme-Adaptive Live Operating Blueprint Architecture Canvas -->
+                        <div class="bp-stage" id="architecture-diagram">
+                            <!-- Live Operating Mode Toolbar -->
+                            <div class="bp-toolbar">
+                                <span class="bp-live-pill"><span class="bp-live-dot"></span><span id="bp-live-status">LIVE SIMULATION &middot; USER REQUEST FLOW</span></span>
+                                <div class="bp-mode-group" role="group" aria-label="Live architecture flow simulator">
+                                    <button type="button" class="bp-mode-btn is-running" data-bp-mode="request" onclick="runBlueprintFlow('request', this)">&#9654; Live Request</button>
+                                    <button type="button" class="bp-mode-btn" data-bp-mode="deploy" onclick="runBlueprintFlow('deploy', this)">&#9889; Run Deploy Pipeline</button>
+                                    <button type="button" class="bp-mode-btn" data-bp-mode="finops" onclick="runBlueprintFlow('finops', this)">$ Sync 24h FinOps</button>
                                 </div>
                             </div>
 
-                            <!-- Architecture Controls -->
-                            <div class="architecture-controls">
-                                <div class="control-group">
-                                    <button class="control-btn active" data-view="overview">
-                                        <i class="fas fa-eye"></i>
-                                        <span>Overview</span>
+                            <div class="bp-lanes">
+                                <!-- Lane 1: EDGE & IDENTITY -->
+                                <div class="bp-col">
+                                    <div class="bp-lane-title">Edge &amp; Perimeter</div>
+                                    <button type="button" class="bp-node is-active" data-bp-idx="0" onclick="selectBlueprintNode(0, this, true)">
+                                        <span class="bp-num">01</span><span class="bp-status-chip">TLS 1.3</span>
+                                        <div class="bp-icons">
+                                            <span class="bp-sq" style="background:#F38020;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.5 17h11a4 4 0 00.6-7.95A5.5 5.5 0 007.4 7.8 3.8 3.8 0 006.5 17z" fill="#fff"/></svg></span>
+                                            <span class="bp-sq" style="background:#DD344C;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5v6c0 5.1 3.4 9.8 8 11 4.6-1.2 8-5.9 8-11v-6L12 2z" stroke="#fff" stroke-width="2"/></svg></span>
+                                        </div>
+                                        <div class="bp-title">Cloudflare Edge</div>
+                                        <div class="bp-sub">TLS 1.3 &middot; WAF &middot; DDoS</div>
                                     </button>
-                                    <button class="control-btn" data-view="detailed">
-                                        <i class="fas fa-search-plus"></i>
-                                        <span>Detailed</span>
+                                    <div class="bp-link-tag">&darr; strict HTTPS</div>
+                                    <button type="button" class="bp-node" data-bp-idx="1" onclick="selectBlueprintNode(1, this, true)">
+                                        <span class="bp-num">02</span><span class="bp-status-chip">HIT 14ms</span>
+                                        <div class="bp-icons">
+                                            <span class="bp-sq" style="background:#8C4FFF;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#fff" stroke-width="1.9"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5" stroke="#fff" stroke-width="1.5"/><line x1="3.5" y1="12" x2="20.5" y2="12" stroke="#fff" stroke-width="1.5"/></svg></span>
+                                            <span class="bp-sq" style="background:#E11D48;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="#fff" stroke-width="1.9"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#fff" stroke-width="1.9"/></svg></span>
+                                        </div>
+                                        <div class="bp-title">CloudFront + OAC</div>
+                                        <div class="bp-sub">SigV4 &middot; ACM &middot; CSP</div>
                                     </button>
-                                    <button class="control-btn" data-view="flow">
-                                        <i class="fas fa-project-diagram"></i>
-                                        <span>Data Flow</span>
+                                </div>
+
+                                <!-- Lane 2: ORIGIN & COMPUTE -->
+                                <div class="bp-col">
+                                    <div class="bp-lane-title">Origin &amp; Compute</div>
+                                    <button type="button" class="bp-node" data-bp-idx="2" onclick="selectBlueprintNode(2, this, true)">
+                                        <span class="bp-num">03</span><span class="bp-status-chip">200 OK</span>
+                                        <div class="bp-icons">
+                                            <span class="bp-sq" style="background:#3F8624;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 7c0-1.7 3.1-3 7-3s7 1.3 7 3v10c0 1.7-3.1 3-7 3s-7-1.3-7-3V7z" stroke="#fff" stroke-width="1.9"/><ellipse cx="12" cy="7" rx="7" ry="3" stroke="#fff" stroke-width="1.8"/></svg></span>
+                                            <span class="bp-sq" style="background:#C2410C;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+                                        </div>
+                                        <div class="bp-title">Private S3 Vault</div>
+                                        <div class="bp-sub">ap-south-1 &middot; 0 Public ACL</div>
+                                    </button>
+                                    <div class="bp-link-tag">&darr; 24h billing sync</div>
+                                    <button type="button" class="bp-node" data-bp-idx="3" onclick="selectBlueprintNode(3, this, true)">
+                                        <span class="bp-num">04</span><span class="bp-status-chip">CRON 24h</span>
+                                        <div class="bp-icons">
+                                            <span class="bp-sq" style="background:#FF9900;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 5h3.2l5.8 14h-2.8l-1.9-4.8L8.4 19H5.6l4.4-7.8L8.4 7.4H7V5z" fill="#fff"/></svg></span>
+                                            <span class="bp-sq" style="background:#E7157B;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 5l-4 14" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                        </div>
+                                        <div class="bp-title">AWS Lambda API</div>
+                                        <div class="bp-sub">EventBridge &middot; ~$0 idle</div>
+                                    </button>
+                                </div>
+
+                                <!-- Lane 3: DATA & TELEMETRY -->
+                                <div class="bp-col">
+                                    <div class="bp-lane-title">Data &amp; Telemetry</div>
+                                    <button type="button" class="bp-node" data-bp-idx="4" onclick="selectBlueprintNode(4, this, true)">
+                                        <span class="bp-num">05</span><span class="bp-status-chip">JSON OK</span>
+                                        <div class="bp-icons">
+                                            <span class="bp-sq" style="background:#0EA5E9;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 18V6M4 18h16M8 14l3-4 3 2 4-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                            <span class="bp-sq" style="background:#10B981;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.5 4.5 3 4.5 1.5 4.5 3.5-2 3-4.5 3-4.5-1.3-4.5-3" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+                                        </div>
+                                        <div class="bp-title">AWS Cost Explorer</div>
+                                        <div class="bp-sub">billing-data.json cache</div>
+                                    </button>
+                                    <div class="bp-link-tag">&darr; least-privilege IAM</div>
+                                    <button type="button" class="bp-node" data-bp-idx="5" onclick="selectBlueprintNode(5, this, true)">
+                                        <span class="bp-num">06</span><span class="bp-status-chip">19/19 PASS</span>
+                                        <div class="bp-icons">
+                                            <span class="bp-sq" style="background:#65A637;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 7l9 5-9 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                            <span class="bp-sq" style="background:#DC2626;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                        </div>
+                                        <div class="bp-title">DevSecOps Gate</div>
+                                        <div class="bp-sub">19 checks &middot; CSP &middot; Secrets</div>
+                                    </button>
+                                </div>
+
+                                <!-- Lane 4: CI/CD & IAC -->
+                                <div class="bp-col">
+                                    <div class="bp-lane-title">CI/CD &amp; Supply Chain</div>
+                                    <button type="button" class="bp-node" data-bp-idx="6" onclick="selectBlueprintNode(6, this, true)">
+                                        <span class="bp-num">07</span><span class="bp-status-chip">0 DRIFT</span>
+                                        <div class="bp-icons">
+                                            <span class="bp-sq" style="background:#7B42BC;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><polygon points="9,2 15,5.5 15,12.5 9,9" fill="#fff"/><polygon points="16,6 22,2.5 22,9.5 16,13" fill="#ddd6fe"/><polygon points="2,5.5 8,9 8,16 2,12.5" fill="#fff"/><polygon points="9,10.5 15,14 15,21 9,17.5" fill="#fff"/></svg></span>
+                                            <span class="bp-sq" style="background:#4F46E5;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke="#fff" stroke-width="1.9"/></svg></span>
+                                        </div>
+                                        <div class="bp-title">Terraform IaC</div>
+                                        <div class="bp-sub">AWS + Cloudflare modules</div>
+                                    </button>
+                                    <div class="bp-link-tag">&darr; S3 sync + invalidate</div>
+                                    <button type="button" class="bp-node" data-bp-idx="7" onclick="selectBlueprintNode(7, this, true)">
+                                        <span class="bp-num">08</span><span class="bp-status-chip">SYNCED</span>
+                                        <div class="bp-icons">
+                                            <span class="bp-sq" style="background:#1E293B;border:1px solid rgba(255,255,255,0.22);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 015 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0012 2z" fill="#fff"/></svg></span>
+                                            <span class="bp-sq" style="background:#0284C7;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                        </div>
+                                        <div class="bp-title">Deploy Pipeline</div>
+                                        <div class="bp-sub">deploy.sh &middot; Zero-wipe</div>
                                     </button>
                                 </div>
                             </div>
+
+                            <!-- Live Deliverable Inspector Bar -->
+                            <div class="bp-deliverable" id="bp-deliverable">
+                                <div>
+                                    <div class="bp-del-eyebrow" id="bp-del-eyebrow">DELIVERABLE 01 &middot; TLS 1.3 &middot; WAF &middot; RATE LIMIT</div>
+                                    <div class="bp-del-title" id="bp-del-title">Cloudflare Edge Perimeter</div>
+                                    <div class="bp-del-desc" id="bp-del-desc">Terminates TLS 1.3 at the edge, blocks DDoS &amp; bot traffic via WAF rulesets, and proxies abhishek.secada.in to CloudFront with zero origin IP exposure.</div>
+                                </div>
+                                <span class="bp-del-pill" id="bp-del-pill">cloudflare.tf &middot; 10 res</span>
+                            </div>
+                            <div class="bp-console" aria-live="polite">
+                                <span id="bp-console-line">[LIVE] GET https://abhishek.secada.in/ &rarr; Cloudflare WAF (TLS 1.3) &rarr; PASS</span>
+                                <span style="white-space:nowrap;" id="bp-console-step">STEP 1/3</span>
+                            </div>
+                            <div class="bp-footer">Foundation: Terraform IaC &middot; AWS CloudFront SigV4 OAC &middot; Private S3 Origin &middot; 19-Check DevSecOps Gate</div>
                         </div>
 
                         <!-- Architecture Stats -->
@@ -8019,43 +9269,58 @@
                 </a>
             </div>
 
-            <!-- Contact Form -->
-            <div class="bg-white p-8 md:p-12 rounded-lg shadow-sm max-w-4xl mx-auto">
-                <h3 class="text-2xl font-bold text-gray-900 mb-8 text-center">Send a Message</h3>
-                <form class="space-y-6" onsubmit="sendMessage(event)">
-                    <div class="grid md:grid-cols-2 gap-6">
+            <!-- Contact Form (Cursor-Tracking Luminous Spotlight Card) -->
+            <div class="contact-craft-card p-8 md:p-12 max-w-4xl mx-auto" id="contact-craft-card">
+                <div class="contact-craft-inner">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                         <div>
-                            <label class="block text-gray-700 font-semibold mb-2">Name</label>
-                            <input type="text" id="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors duration-200">
+                            <h3 class="text-2xl font-bold text-gray-900">Send a Message</h3>
+                            <p class="text-sm text-gray-500 mt-0.5">Pick a 1-click starter or write your own — direct to my inbox.</p>
+                        </div>
+                        <span class="contact-status-pill" id="contact-status-pill"><span class="bp-live-dot"></span><span id="contact-status-text">ONLINE &middot; &lt; 24H REPLY</span></span>
+                    </div>
+
+                    <div class="contact-chip-row" role="group" aria-label="Quick message starters">
+                        <button type="button" class="contact-chip" data-c-preset="hiring" onclick="fillContactStarter('hiring', this)">Hiring: Senior DevSecOps / SRE</button>
+                        <button type="button" class="contact-chip" data-c-preset="security" onclick="fillContactStarter('security', this)">Cloud Security / K8s Review</button>
+                        <button type="button" class="contact-chip" data-c-preset="collab" onclick="fillContactStarter('collab', this)">Collaboration / Speaking</button>
+                    </div>
+
+                    <form class="space-y-6" onsubmit="sendMessage(event)" oninput="updateContactReadiness()">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-semibold mb-2">Name</label>
+                                <input type="text" id="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors duration-200">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-semibold mb-2">Email</label>
+                                <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors duration-200">
+                            </div>
                         </div>
                         <div>
-                            <label class="block text-gray-700 font-semibold mb-2">Email</label>
-                            <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors duration-200">
+                            <label for="subject" class="block text-gray-700 font-semibold mb-2">Subject</label>
+                            <select id="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors duration-200">
+                                <option value="">Select a topic</option>
+                                <option value="Infrastructure Design">Infrastructure Design</option>
+                                <option value="CI/CD Implementation">CI/CD Implementation</option>
+                                <option value="Monitoring & Observability">Monitoring & Observability</option>
+                                <option value="Cloud Migration">Cloud Migration</option>
+                                <option value="DevOps Consultation">DevOps Consultation</option>
+                                <option value="Other">Other</option>
+                            </select>
                         </div>
-                    </div>
-                    <div>
-                        <label class="block text-gray-700 font-semibold mb-2">Subject</label>
-                        <select id="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors duration-200">
-                            <option value="">Select a topic</option>
-                            <option value="Infrastructure Design">Infrastructure Design</option>
-                            <option value="CI/CD Implementation">CI/CD Implementation</option>
-                            <option value="Monitoring & Observability">Monitoring & Observability</option>
-                            <option value="Cloud Migration">Cloud Migration</option>
-                            <option value="DevOps Consultation">DevOps Consultation</option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-gray-700 font-semibold mb-2">Message</label>
-                        <textarea id="message" rows="6" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors duration-200 resize-none" placeholder="Tell me about your project, infrastructure needs, or how I can help you achieve your DevOps goals. Include details about your current setup, challenges, and desired outcomes."></textarea>
-                    </div>
-                    <div class="text-center">
-                        <button type="submit" class="btn-primary px-8 py-3 rounded-lg font-semibold">
-                            <i class="fas fa-envelope mr-2"></i>Send Message
-                        </button>
-                        <p class="text-sm text-gray-500 mt-3">I typically respond within 24 hours</p>
-                    </div>
-                </form>
+                        <div>
+                            <label for="message" class="block text-gray-700 font-semibold mb-2">Message</label>
+                            <textarea id="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 transition-colors duration-200 resize-none" placeholder="Tell me about your project, infrastructure needs, or how I can help you achieve your DevOps goals."></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn-primary contact-submit-btn px-8 py-3 rounded-lg font-semibold">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                            <p class="text-sm text-gray-500 mt-3">Direct inbox &middot; Guaranteed reply within 24 hours</p>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </section>
@@ -9143,7 +10408,7 @@ Timestamp: ${new Date().toLocaleString()}`;
                 }
             }
             
-            window.addEventListener('scroll', requestTick);
+            window.addEventListener('scroll', requestTick, { passive: true });
             updateActiveSection(); // Initial call
         }
 
@@ -9213,10 +10478,24 @@ Timestamp: ${new Date().toLocaleString()}`;
             });
         });
 
-        // Medium Blog Previews
+        // Featured Local + Medium Blog Previews
+        const FEATURED_LOCAL_BLOGS = [
+            {
+                title: 'I Tried to Hack My Own Privacy-First Office App — And Broke It in 10 Minutes',
+                link: 'blogs/floorpulse-amplify-gen3-rls.html',
+                image: 'assets/images/floorpulse/floorpulse-cover.png',
+                badge: 'Featured · AWS Amplify Gen 3',
+                external: false,
+                excerpt: 'How I built FloorPulse, a multiplayer 3-floor hybrid office map on AWS Amplify Gen 3, and enforced zero-surveillance inside the PostgreSQL 17 kernel — for $0/month.'
+            }
+        ];
+
         function initBlogPreviews() {
             const container = document.getElementById('blog-previews');
             if (!container) return;
+
+            // Render featured local post immediately so visitors never see empty skeletons
+            renderBlogPreviews(FEATURED_LOCAL_BLOGS);
 
             const rssUrl = 'https://medium.com/feed/@abhi133182';
             const apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
@@ -9226,9 +10505,10 @@ Timestamp: ${new Date().toLocaleString()}`;
                 .then(data => {
                     if (!data || !data.items) throw new Error('No items');
 
-                    const posts = data.items
-                        .filter(item => item && item.link)
-                        .slice(0, 3)
+                    const localTitles = new Set(FEATURED_LOCAL_BLOGS.map(p => p.title.toLowerCase()));
+                    const mediumPosts = data.items
+                        .filter(item => item && item.link && !localTitles.has((item.title || '').toLowerCase()))
+                        .slice(0, 2)
                         .map(item => {
                             const content = item.content || '';
                             const imgMatch = content.match(/<img[^>]+src=\"([^\">]+)\"/i);
@@ -9241,19 +10521,18 @@ Timestamp: ${new Date().toLocaleString()}`;
                                 title: item.title || 'Untitled',
                                 link: item.link,
                                 image,
+                                badge: 'Medium',
+                                external: true,
                                 pubDate: item.pubDate ? new Date(item.pubDate) : null,
                                 excerpt
                             };
                         });
 
-                    renderBlogPreviews(posts);
+                    renderBlogPreviews([...FEATURED_LOCAL_BLOGS, ...mediumPosts]);
                 })
                 .catch(() => {
-                    container.innerHTML = `
-                        <div class="col-span-full text-center text-gray-600">
-                            Unable to load previews right now. <a href="https://medium.com/@abhi133182" target="_blank" rel="noopener" class="text-red-600 font-semibold">Visit my Medium profile</a>.
-                        </div>
-                    `;
+                    // Keep featured local blog visible even if Medium RSS is unavailable
+                    renderBlogPreviews(FEATURED_LOCAL_BLOGS);
                 });
         }
 
@@ -9261,15 +10540,20 @@ Timestamp: ${new Date().toLocaleString()}`;
             const container = document.getElementById('blog-previews');
             if (!container) return;
 
-            const html = posts.map(post => `
-                <a href="${post.link}" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-lg shadow-sm enhanced-card enhanced-card-modern block hover-lift">
+            const html = posts.map(post => {
+                const targetAttr = post.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+                const badgeHtml = post.badge ? `<span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-red-100 text-red-700 mb-3">${post.badge}</span>` : '';
+                return `
+                <a href="${post.link}"${targetAttr} class="bg-white p-6 rounded-lg shadow-sm enhanced-card enhanced-card-modern block hover-lift">
                     <div class="w-full h-40 rounded-md mb-4 overflow-hidden bg-gray-100 flex items-center justify-center">
-                        ${post.image ? `<img src="${post.image}" alt="${post.title}" class="w-full h-full object-cover">` : `<div class=\"w-full h-full bg-gradient-to-br from-red-50 to-red-100\"></div>`}
+                        ${post.image ? `<img src="${post.image}" alt="${post.title}" class="w-full h-full object-cover">` : `<div class="w-full h-full bg-gradient-to-br from-red-50 to-red-100"></div>`}
                     </div>
+                    ${badgeHtml}
                     <h4 class="text-lg font-semibold text-gray-900 mb-2">${post.title}</h4>
                     <p class="text-gray-600 text-sm">${post.excerpt}</p>
                 </a>
-            `).join('');
+                `;
+            }).join('');
 
             container.innerHTML = html;
         }
@@ -9665,10 +10949,10 @@ Timestamp: ${new Date().toLocaleString()}`;
         // Advanced Features Initialization
         function initializeAdvancedFeatures() {
             // Scroll Progress Indicator
-            window.addEventListener('scroll', updateScrollProgress);
+            window.addEventListener('scroll', updateScrollProgress, { passive: true });
             
             // Enhanced Sticky Navigation
-            window.addEventListener('scroll', updateStickyNavigation);
+            window.addEventListener('scroll', updateStickyNavigation, { passive: true });
             
             // 3D Effects
             initialize3DCards();
@@ -15960,6 +17244,337 @@ export S3_BUCKET_NAME=your-bucket-name</code>
             }
         });
 </script>
+    <!-- Luminous Scroll Progress Rail -->
+    <div class="tsp-scroll-rail" aria-hidden="true"><div class="tsp-scroll-rail-fill" id="tsp-scroll-rail-fill"></div></div>
+
+    <script>
+        (function () {
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const fill = document.getElementById('tsp-scroll-rail-fill');
+            const runway = document.getElementById('scrolly-runway');
+            const counterEl = document.getElementById('scrolly-counter');
+
+            // Pre-cache DOM references once (O(1) direct indexing — zero querySelectorAll in hot loops)
+            const totalChapters = 4;
+            const scrollySlides = Array.from(document.querySelectorAll('[data-scrolly-slide]'));
+            const scrollyScreens = Array.from(document.querySelectorAll('[data-scrolly-screen]'));
+            const scrollyTabs = Array.from(document.querySelectorAll('[data-scrolly-tab]'));
+            const scrollyFills = [0, 1, 2, 3].map(function (i) { return document.getElementById('scrolly-fill-' + i); });
+            const mbPipes = [0, 1, 2, 3].map(function (c) {
+                const pipe = document.querySelector('[data-mb-pipe="' + c + '"]');
+                return pipe ? Array.from(pipe.querySelectorAll('.mb-node')) : [];
+            });
+            const mbLogEls = [0, 1, 2, 3].map(function (c) { return document.getElementById('mb-log-' + c); });
+            const bpNodes = Array.from(document.querySelectorAll('#architecture-diagram .bp-node'));
+            const archModal = document.getElementById('architecture-modal');
+            const pendingReveals = new Set();
+
+            // 1. Staggered Smooth Scroll Reveals (Set-backed O(k) cleanup, never stuck hidden)
+            if (!reduced && 'IntersectionObserver' in window) {
+                const targets = Array.from(document.querySelectorAll('section:not(#main-content) .enhanced-card, section:not(#main-content) .timeline-item, section:not(#main-content) .section-title'));
+                const isNarrow = window.innerWidth <= 767;
+                const vhInit = window.innerHeight || 800;
+                targets.forEach(function (el, idx) {
+                    if (el.getBoundingClientRect().top < vhInit + 60) return;
+                    el.classList.add('tsp-reveal');
+                    el.style.transitionDelay = isNarrow ? '0ms' : ((idx % 4) * 35) + 'ms';
+                    pendingReveals.add(el);
+                });
+                const io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            pendingReveals.delete(entry.target);
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.01, rootMargin: '80px 0px 120px 0px' });
+                pendingReveals.forEach(function (el) { io.observe(el); });
+            }
+
+            // 2. Sticky Scrollytelling O(1) Chapter Updater
+            let activeChapter = -1;
+            const lastFillW = [-1, -1, -1, -1];
+            function setScrollyChapter(idx, chapterProgress) {
+                if (idx !== activeChapter) {
+                    if (activeChapter >= 0) {
+                        if (scrollySlides[activeChapter]) scrollySlides[activeChapter].classList.remove('is-active');
+                        if (scrollyScreens[activeChapter]) scrollyScreens[activeChapter].classList.remove('is-active');
+                        if (scrollyTabs[activeChapter]) scrollyTabs[activeChapter].classList.remove('is-active');
+                    }
+                    activeChapter = idx;
+                    if (scrollySlides[idx]) scrollySlides[idx].classList.add('is-active');
+                    if (scrollyScreens[idx]) scrollyScreens[idx].classList.add('is-active');
+                    if (scrollyTabs[idx]) scrollyTabs[idx].classList.add('is-active');
+                    if (counterEl) counterEl.textContent = '0' + (idx + 1) + ' / 0' + totalChapters;
+                }
+                for (let i = 0; i < totalChapters; i++) {
+                    const bar = scrollyFills[i];
+                    if (!bar) continue;
+                    const w = i < idx ? 100 : (i > idx ? 0 : Math.max(8, Math.min(100, Math.round(chapterProgress * 100))));
+                    if (w !== lastFillW[i]) {
+                        lastFillW[i] = w;
+                        bar.style.width = w + '%';
+                    }
+                }
+            }
+
+            window.jumpScrollyChapter = function (idx) {
+                if (!runway) return;
+                const rect = runway.getBoundingClientRect();
+                const topAbs = window.scrollY + rect.top;
+                const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
+                const targetY = topAbs + (idx / totalChapters) * scrollable + 20;
+                window.scrollTo({ top: targetY, behavior: 'smooth' });
+            };
+
+            // 3. Single Coalesced 60fps Passive Scroll Loop (Read Phase -> Write Phase, Zero Layout Thrashing)
+            let scrollTicking = false;
+            function onUnifiedScroll() {
+                scrollTicking = false;
+                // READ PHASE
+                const scrollY = window.scrollY;
+                const vh = window.innerHeight || 800;
+                const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+                const railPct = Math.min(1, Math.max(0, scrollY / maxScroll));
+                const runwayRect = runway ? runway.getBoundingClientRect() : null;
+                const runwayScrollable = runway ? Math.max(1, runway.offsetHeight - vh) : 1;
+                const toReveal = [];
+                if (pendingReveals.size > 0) {
+                    pendingReveals.forEach(function (el) {
+                        if (el.getBoundingClientRect().top < vh + 100) toReveal.push(el);
+                    });
+                }
+
+                // WRITE PHASE
+                if (fill) fill.style.transform = 'scaleX(' + railPct.toFixed(4) + ')';
+                if (toReveal.length) {
+                    for (let i = 0; i < toReveal.length; i++) {
+                        toReveal[i].classList.add('is-visible');
+                        pendingReveals.delete(toReveal[i]);
+                    }
+                }
+                if (runwayRect && runwayRect.bottom > 0 && runwayRect.top < vh) {
+                    const progress = Math.min(0.9999, Math.max(0, -runwayRect.top / runwayScrollable));
+                    const scaled = progress * totalChapters;
+                    const idx = Math.min(totalChapters - 1, Math.floor(scaled));
+                    setScrollyChapter(idx, scaled - idx);
+                }
+            }
+            window.addEventListener('scroll', function () {
+                if (!scrollTicking) {
+                    window.requestAnimationFrame(onUnifiedScroll);
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+            setScrollyChapter(0, 0.25);
+            onUnifiedScroll();
+
+            // 4. Interactive Blueprint Deliverable Inspector (Visibility-Gated: 0% CPU when modal is closed)
+            const BP_NODES = [
+                { ey: 'DELIVERABLE 01 · TLS 1.3 · WAF · RATE LIMIT', t: 'Cloudflare Edge Perimeter', d: 'Terminates TLS 1.3 at the edge, blocks DDoS & bot traffic via WAF rulesets, and proxies abhishek.secada.in to CloudFront with zero origin IP exposure.', p: 'cloudflare.tf · 10 res' },
+                { ey: 'DELIVERABLE 02 · GLOBAL CDN · SIGV4 OAC', t: 'Amazon CloudFront + ACM', d: 'Serves cached static bundles across 200+ edge PoPs with SigV4 Origin Access Control (OAC), strict Content-Security-Policy, and automated cache invalidation.', p: 'main.tf · Edge Cached' },
+                { ey: 'DELIVERABLE 03 · PRIVATE ORIGIN · ENCRYPTED', t: 'Private S3 Static Vault', d: 'Hosts index.html, blogs/*.html, and optimized assets in ap-south-1 with Block Public Access enabled, versioning on, and bucket policy restricted strictly to CloudFront OAC.', p: 'main.tf · 0 Public ACL' },
+                { ey: 'DELIVERABLE 04 · SERVERLESS FINOPS COMPUTE', t: 'AWS Lambda Scheduled FinOps API', d: 'EventBridge triggers a least-privilege Lambda once every 24h to query Cost Explorer and write a compact JSON snapshot — keeping API runtime cost near $0.00/mo.', p: 'billing-api.tf · 9 res' },
+                { ey: 'DELIVERABLE 05 · CACHED COST TELEMETRY', t: 'AWS Cost Explorer → S3 Snapshot', d: 'Decouples live browser visits from AWS Cost Explorer API calls by serving /billing-data.json directly from S3/CloudFront.', p: '24h Snapshot · ~$0/mo' },
+                { ey: 'DELIVERABLE 06 · AUTOMATED SECURITY GUARDRAILS', t: '19-Check Pre-Deploy DevSecOps Gate', d: 'Blocks deploys on any exposed Cloudflare token, AKIA key, private key, missing CSP header, or target=_blank link without rel=noopener.', p: 'devsecops_verify.sh' },
+                { ey: 'DELIVERABLE 07 · INFRASTRUCTURE AS CODE', t: 'Terraform Multi-Provider IaC', d: 'Codifies AWS S3, CloudFront OAC, Lambda, IAM, and Cloudflare DNS/WAF in declarative, version-controlled Terraform modules.', p: 'terraform/ · Reproducible' },
+                { ey: 'DELIVERABLE 08 · ZERO-WIPE DEPLOY PIPELINE', t: 'Automated S3 Sync + CloudFront Invalidation', d: 'Syncs src/index.html, src/blogs/*.html, and assets/ while explicitly excluding live billing-data.json and enforcing no-cache headers on HTML.', p: 'scripts/deploy.sh' }
+            ];
+            const bpEy = document.getElementById('bp-del-eyebrow');
+            const bpTitle = document.getElementById('bp-del-title');
+            const bpDesc = document.getElementById('bp-del-desc');
+            const bpPill = document.getElementById('bp-del-pill');
+            const bpLogEl = document.getElementById('bp-console-line');
+            const bpStepEl = document.getElementById('bp-console-step');
+            const bpStatusEl = document.getElementById('bp-live-status');
+            let bpTimer = null;
+
+            window.selectBlueprintNode = function (idx, el, manual) {
+                if (manual && bpTimer) { clearInterval(bpTimer); bpTimer = null; }
+                const item = BP_NODES[idx];
+                if (!item) return;
+                for (let i = 0; i < bpNodes.length; i++) bpNodes[i].classList.remove('is-active');
+                const target = el || bpNodes[idx];
+                if (target) target.classList.add('is-active');
+                if (bpEy) bpEy.textContent = item.ey;
+                if (bpTitle) bpTitle.textContent = item.t;
+                if (bpDesc) bpDesc.textContent = item.d;
+                if (bpPill) bpPill.textContent = item.p;
+            };
+
+            const BP_FLOWS = {
+                request: {
+                    label: 'LIVE SIMULATION · USER REQUEST FLOW',
+                    steps: [
+                        { idx: 0, log: '[REQ] GET https://abhishek.secada.in/ -> Cloudflare WAF (TLS 1.3, Bot Score 99) -> PASS' },
+                        { idx: 1, log: '[CDN] CloudFront Edge PoP (BLR) -> SigV4 OAC signed -> Cache HIT (14ms)' },
+                        { idx: 2, log: '[S3]  Private S3 Origin (ap-south-1) -> index.html + blogs/*.html served (0 Public ACL)' }
+                    ]
+                },
+                deploy: {
+                    label: 'LIVE DEPLOY PIPELINE · ZERO-WIPE RELEASE',
+                    steps: [
+                        { idx: 6, log: '[IAC] terraform plan -> 19 resources verified, 0 infrastructure drift' },
+                        { idx: 5, log: '[SEC] bash scripts/devsecops_verify.sh -> 19/19 PASS (CSP, 0 secrets, noopener OK)' },
+                        { idx: 7, log: '[SYNC] aws s3 sync --delete --exclude billing-data.json -> src/ + blogs/ uploaded' },
+                        { idx: 1, log: '[CDN] aws cloudfront create-invalidation --paths "/*" -> Edge cache refreshed (200 OK)' }
+                    ]
+                },
+                finops: {
+                    label: 'LIVE FINOPS TELEMETRY · 24H CACHE SYNC',
+                    steps: [
+                        { idx: 3, log: '[CRON] EventBridge (rate 24h) -> AWS Lambda FinOps worker invoked (~$0 idle)' },
+                        { idx: 4, log: '[CE]  AWS Cost Explorer API -> MTD service breakdown aggregated cleanly' },
+                        { idx: 2, log: '[S3]  PUT s3://abhishek-portfolio-website/billing-data.json -> Live widget updated' }
+                    ]
+                }
+            };
+
+            window.runBlueprintFlow = function (mode) {
+                const flow = BP_FLOWS[mode];
+                if (!flow) return;
+                if (bpTimer) { clearInterval(bpTimer); bpTimer = null; }
+                document.querySelectorAll('.bp-mode-btn').forEach(function (b) {
+                    b.classList.toggle('is-running', b.getAttribute('data-bp-mode') === mode);
+                });
+                if (bpStatusEl) bpStatusEl.textContent = flow.label;
+
+                let stepIdx = 0;
+                function tick(force) {
+                    if (!force && (document.hidden || (archModal && archModal.classList.contains('hidden')))) return;
+                    if (stepIdx === 0) {
+                        for (let i = 0; i < bpNodes.length; i++) bpNodes[i].classList.remove('is-passed');
+                    }
+                    const cur = flow.steps[stepIdx];
+                    selectBlueprintNode(cur.idx, null, false);
+                    for (let j = 0; j < stepIdx; j++) {
+                        const prev = bpNodes[flow.steps[j].idx];
+                        if (prev) prev.classList.add('is-passed');
+                    }
+                    if (bpLogEl) bpLogEl.textContent = cur.log;
+                    if (bpStepEl) bpStepEl.textContent = 'STEP ' + (stepIdx + 1) + '/' + flow.steps.length;
+                    stepIdx = (stepIdx + 1) % flow.steps.length;
+                }
+                tick(true);
+                if (!reduced) bpTimer = setInterval(function () { tick(false); }, 1800);
+            };
+            runBlueprintFlow('request');
+
+            // 5. Live Cockpit Node Pulse (Viewport-Gated via IntersectionObserver: 0% CPU when off-screen)
+            const MB_LOGS = [
+                [
+                    '[RLS] Cross-user blind_kpi_hashes read -> 42501 BLOCKED (0 rows)',
+                    '[WIPE] public.wipe_my_presence() -> desk_x=NULL, receipt=WIPE-9f3a...',
+                    '[MAP] Floor 4 Earshot Whisper -> isolated to sender & recipient'
+                ],
+                [
+                    '[AKS] Splunk CRD rolling upgrade -> 0 dropped telemetry packets',
+                    '[FINOPS] SmartStore hot->warm offload -> -45% storage spend',
+                    '[SECOPS] Azure Workbooks live alert -> MTTD cut by 50%'
+                ],
+                [
+                    '[INGEST] Presigned multipart chunk #14 -> AES-256-KMS encrypted',
+                    '[HOOK] X-VidQE-Signature verified -> Studio review unlocked',
+                    '[EDGE] CloudFront signed cookie -> 200 OK (18ms global PoP)'
+                ],
+                [
+                    '[SEC] devsecops_verify.sh -> 19/19 PASS (0 secrets, CSP OK)',
+                    '[DEPLOY] s3 sync --exclude billing-data.json -> CloudFront /*',
+                    '[FINOPS] billing-data.json 24h snapshot -> ~$0.00/mo idle API'
+                ]
+            ];
+            let scrollyVisible = true;
+            const showcaseSec = document.getElementById('production-showcase');
+            if (showcaseSec && 'IntersectionObserver' in window) {
+                new IntersectionObserver(function (entries) {
+                    scrollyVisible = entries[0].isIntersecting;
+                }, { threshold: 0.01 }).observe(showcaseSec);
+            }
+            let mbTick = 0;
+            if (!reduced) {
+                setInterval(function () {
+                    if (document.hidden || !scrollyVisible) return;
+                    mbTick = (mbTick + 1) % 3;
+                    const c = activeChapter >= 0 ? activeChapter : 0;
+                    const nodes = mbPipes[c];
+                    for (let i = 0; i < nodes.length; i++) nodes[i].classList.toggle('is-pulse', i === mbTick);
+                    if (mbLogEls[c]) mbLogEls[c].textContent = MB_LOGS[c][mbTick];
+                }, 1750);
+            }
+
+            // 6. Cursor-Tracking Contact Spotlight + Smart Starters + Readiness Pill (rAF-throttled)
+            const contactCard = document.getElementById('contact-craft-card');
+            if (contactCard && !reduced) {
+                let cRaf = false, cx = 0, cy = 0;
+                contactCard.addEventListener('pointermove', function (e) {
+                    const r = contactCard.getBoundingClientRect();
+                    cx = e.clientX - r.left;
+                    cy = e.clientY - r.top;
+                    if (!cRaf) {
+                        cRaf = true;
+                        window.requestAnimationFrame(function () {
+                            cRaf = false;
+                            contactCard.style.setProperty('--mx', cx + 'px');
+                            contactCard.style.setProperty('--my', cy + 'px');
+                        });
+                    }
+                }, { passive: true });
+            }
+            const C_STARTERS = {
+                hiring: { subj: 'DevOps Consultation', msg: "Hi Abhishek — we're hiring for a Senior DevSecOps / Cloud Security Architect role and would love to discuss our AWS & Kubernetes roadmap with you." },
+                security: { subj: 'Infrastructure Design', msg: "Hi Abhishek — we'd like to review our AWS/Kubernetes security posture, CI/CD supply-chain gates, and container CVE reduction strategy." },
+                collab: { subj: 'Other', msg: "Hi Abhishek — saw your work on FloorPulse and VidQE and would love to connect about an engineering collaboration or speaking opportunity." }
+            };
+            window.fillContactStarter = function (key, btn) {
+                const st = C_STARTERS[key];
+                if (!st) return;
+                document.querySelectorAll('.contact-chip').forEach(function (c) { c.classList.remove('is-selected'); });
+                if (btn) btn.classList.add('is-selected');
+                const subj = document.getElementById('subject');
+                const msg = document.getElementById('message');
+                if (subj) subj.value = st.subj;
+                if (msg) msg.value = st.msg;
+                updateContactReadiness();
+            };
+            window.updateContactReadiness = function () {
+                const n = (document.getElementById('name')?.value || '').trim();
+                const em = (document.getElementById('email')?.value || '').trim();
+                const m = (document.getElementById('message')?.value || '').trim();
+                const count = (n ? 1 : 0) + (em.includes('@') ? 1 : 0) + (m.length > 5 ? 1 : 0);
+                const pill = document.getElementById('contact-status-pill');
+                const txt = document.getElementById('contact-status-text');
+                if (!pill || !txt) return;
+                if (count === 3) {
+                    pill.classList.add('is-ready');
+                    txt.textContent = 'READY TO DISPATCH (3/3)';
+                } else if (count > 0) {
+                    pill.classList.remove('is-ready');
+                    txt.textContent = 'COMPOSING · ' + count + '/3 FIELDS';
+                } else {
+                    pill.classList.remove('is-ready');
+                    txt.textContent = 'ONLINE · < 24H REPLY';
+                }
+            };
+
+            // 7. Interactive 3D Perspective Tilt + Zoom Lift on Desktop Pointer Devices Only
+            const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            if (canHover && !reduced) {
+                document.querySelectorAll('#contact .grid a, #blogs #blog-previews a').forEach(function (card) {
+                    card.classList.add('tilt-zoom-card');
+                    card.addEventListener('pointermove', function (e) {
+                        const r = card.getBoundingClientRect();
+                        const rx = (((e.clientY - r.top) / r.height) - 0.5) * -9;
+                        const ry = (((e.clientX - r.left) / r.width) - 0.5) * 9;
+                        card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(1.03)';
+                    }, { passive: true });
+                    card.addEventListener('pointerleave', function () {
+                        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
+                    }, { passive: true });
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
 

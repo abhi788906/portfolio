@@ -99,6 +99,9 @@ deploy_website() {
     
     # Copy files to temp directory maintaining structure
     cp ../src/index.html "$temp_dir/"
+    if [ -d "../src/blogs" ]; then
+        cp -r ../src/blogs "$temp_dir/"
+    fi
     if [ -d "../assets" ]; then
         cp -r ../assets "$temp_dir/"
     fi
@@ -127,6 +130,17 @@ deploy_website() {
         --content-type "text/html" \
         --cache-control "no-cache" \
         --metadata-directive REPLACE
+
+    if [ -d "../src/blogs" ]; then
+        for blog_file in ../src/blogs/*.html; do
+            [ -f "$blog_file" ] || continue
+            blog_base="$(basename "$blog_file")"
+            aws s3 cp "s3://$bucket_name/blogs/$blog_base" "s3://$bucket_name/blogs/$blog_base" \
+                --content-type "text/html; charset=utf-8" \
+                --cache-control "no-cache" \
+                --metadata-directive REPLACE
+        done
+    fi
     
     # Set content types for CSS and JS files if they exist
     if [ -d "../assets" ]; then
