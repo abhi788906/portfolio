@@ -47,18 +47,18 @@
             --nav-bg: rgba(255, 255, 255, 0.95);
         }
 
-        /* Dark theme colors */
+        /* Dark theme colors — deep obsidian studio palette */
         [data-theme="dark"] {
-            --bg-primary: #111827;
-            --bg-secondary: #1f2937;
-            --text-primary: #ffffff;
-            --text-secondary: #e5e7eb;
-            --border-color: #374151;
-            --card-bg: #1f2937;
-            --nav-bg: rgba(17, 24, 39, 0.95);
-            --card-border: rgba(255, 255, 255, 0.1);
-            --section-bg: #1f2937;
-            --skill-bg: #374151;
+            --bg-primary: #070b14;
+            --bg-secondary: #0c1220;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --border-color: rgba(148, 163, 184, 0.16);
+            --card-bg: #0f172a;
+            --nav-bg: rgba(7, 11, 20, 0.88);
+            --card-border: rgba(148, 163, 184, 0.14);
+            --section-bg: #0a101d;
+            --skill-bg: #1e293b;
         }
 
         body {
@@ -2555,7 +2555,13 @@
         }
 
         [data-theme="dark"] .bg-gradient-to-br.from-gray-50.to-red-50 {
-            background: linear-gradient(to bottom right, var(--section-bg), #1f2937) !important;
+            background:
+                radial-gradient(ellipse 68% 46% at 50% 0%, rgba(220, 38, 38, 0.16), transparent 64%),
+                radial-gradient(circle at 84% 26%, rgba(56, 189, 248, 0.13), transparent 46%),
+                radial-gradient(circle at 14% 78%, rgba(99, 102, 241, 0.12), transparent 48%),
+                radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+                linear-gradient(180deg, #060a14 0%, #090f1d 60%, #070b14 100%) !important;
+            background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 100% 100% !important;
         }
 
         [data-theme="dark"] .shadow-sm {
@@ -2591,7 +2597,7 @@
         }
 
         [data-theme="dark"] .bg-gradient-to-br.from-red-50.to-red-100 {
-            background: linear-gradient(to bottom right, #1f2937, #374151) !important;
+            background: linear-gradient(135deg, #0f172a, #172033) !important;
         }
 
         [data-theme="dark"] .bg-gray-900 {
