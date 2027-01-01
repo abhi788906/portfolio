@@ -7303,15 +7303,15 @@
             display: block;
         }
         @media (max-width: 960px) {
-            .scrolly-runway { height: 280vh !important; }
+            .scrolly-runway { height: auto !important; }
             .scrolly-stage {
-                position: sticky !important;
-                top: 56px !important;
-                min-height: calc(100dvh - 56px) !important;
+                position: relative !important;
+                top: auto !important;
+                min-height: 0 !important;
                 height: auto !important;
-                padding: 18px 16px 16px !important;
-                gap: 14px;
-                justify-content: space-between;
+                padding: 28px 16px 24px !important;
+                gap: 16px;
+                justify-content: flex-start;
             }
             .scrolly-grid { grid-template-columns: 1fr; gap: 14px; }
             .scrolly-headline { font-size: 26px !important; margin-bottom: 8px !important; }
@@ -17380,6 +17380,10 @@ export S3_BUCKET_NAME=your-bucket-name</code>
             }
 
             window.jumpScrollyChapter = function (idx) {
+                if (window.innerWidth <= 960) {
+                    setScrollyChapter(idx, 1);
+                    return;
+                }
                 if (!runway) return;
                 const rect = runway.getBoundingClientRect();
                 const topAbs = window.scrollY + rect.top;
@@ -17414,7 +17418,7 @@ export S3_BUCKET_NAME=your-bucket-name</code>
                         pendingReveals.delete(toReveal[i]);
                     }
                 }
-                if (runwayRect && runwayRect.bottom > 0 && runwayRect.top < vh) {
+                if (window.innerWidth > 960 && runwayRect && runwayRect.bottom > 0 && runwayRect.top < vh) {
                     const progress = Math.min(0.9999, Math.max(0, -runwayRect.top / runwayScrollable));
                     const scaled = progress * totalChapters;
                     const idx = Math.min(totalChapters - 1, Math.floor(scaled));
