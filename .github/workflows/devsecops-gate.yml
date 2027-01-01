@@ -1,0 +1,21 @@
+name: DevSecOps Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: 21-Check DevSecOps Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run fail-closed DevSecOps verification
+        run: bash scripts/devsecops_verify.sh
