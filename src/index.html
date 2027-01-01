@@ -9213,10 +9213,24 @@ Timestamp: ${new Date().toLocaleString()}`;
             });
         });
 
-        // Medium Blog Previews
+        // Featured Local + Medium Blog Previews
+        const FEATURED_LOCAL_BLOGS = [
+            {
+                title: 'I Tried to Hack My Own Privacy-First Office App — And Broke It in 10 Minutes',
+                link: 'blogs/floorpulse-amplify-gen3-rls.html',
+                image: 'assets/images/floorpulse/floorpulse-cover.png',
+                badge: 'Featured · AWS Amplify Gen 3',
+                external: false,
+                excerpt: 'How I built FloorPulse, a multiplayer 3-floor hybrid office map on AWS Amplify Gen 3, and enforced zero-surveillance inside the PostgreSQL 17 kernel — for $0/month.'
+            }
+        ];
+
         function initBlogPreviews() {
             const container = document.getElementById('blog-previews');
             if (!container) return;
+
+            // Render featured local post immediately so visitors never see empty skeletons
+            renderBlogPreviews(FEATURED_LOCAL_BLOGS);
 
             const rssUrl = 'https://medium.com/feed/@abhi133182';
             const apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
@@ -9226,9 +9240,10 @@ Timestamp: ${new Date().toLocaleString()}`;
                 .then(data => {
                     if (!data || !data.items) throw new Error('No items');
 
-                    const posts = data.items
-                        .filter(item => item && item.link)
-                        .slice(0, 3)
+                    const localTitles = new Set(FEATURED_LOCAL_BLOGS.map(p => p.title.toLowerCase()));
+                    const mediumPosts = data.items
+                        .filter(item => item && item.link && !localTitles.has((item.title || '').toLowerCase()))
+                        .slice(0, 2)
                         .map(item => {
                             const content = item.content || '';
                             const imgMatch = content.match(/<img[^>]+src=\"([^\">]+)\"/i);
@@ -9241,19 +9256,18 @@ Timestamp: ${new Date().toLocaleString()}`;
                                 title: item.title || 'Untitled',
                                 link: item.link,
                                 image,
+                                badge: 'Medium',
+                                external: true,
                                 pubDate: item.pubDate ? new Date(item.pubDate) : null,
                                 excerpt
                             };
                         });
 
-                    renderBlogPreviews(posts);
+                    renderBlogPreviews([...FEATURED_LOCAL_BLOGS, ...mediumPosts]);
                 })
                 .catch(() => {
-                    container.innerHTML = `
-                        <div class="col-span-full text-center text-gray-600">
-                            Unable to load previews right now. <a href="https://medium.com/@abhi133182" target="_blank" rel="noopener" class="text-red-600 font-semibold">Visit my Medium profile</a>.
-                        </div>
-                    `;
+                    // Keep featured local blog visible even if Medium RSS is unavailable
+                    renderBlogPreviews(FEATURED_LOCAL_BLOGS);
                 });
         }
 
@@ -9261,15 +9275,20 @@ Timestamp: ${new Date().toLocaleString()}`;
             const container = document.getElementById('blog-previews');
             if (!container) return;
 
-            const html = posts.map(post => `
-                <a href="${post.link}" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-lg shadow-sm enhanced-card enhanced-card-modern block hover-lift">
+            const html = posts.map(post => {
+                const targetAttr = post.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+                const badgeHtml = post.badge ? `<span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-red-100 text-red-700 mb-3">${post.badge}</span>` : '';
+                return `
+                <a href="${post.link}"${targetAttr} class="bg-white p-6 rounded-lg shadow-sm enhanced-card enhanced-card-modern block hover-lift">
                     <div class="w-full h-40 rounded-md mb-4 overflow-hidden bg-gray-100 flex items-center justify-center">
-                        ${post.image ? `<img src="${post.image}" alt="${post.title}" class="w-full h-full object-cover">` : `<div class=\"w-full h-full bg-gradient-to-br from-red-50 to-red-100\"></div>`}
+                        ${post.image ? `<img src="${post.image}" alt="${post.title}" class="w-full h-full object-cover">` : `<div class="w-full h-full bg-gradient-to-br from-red-50 to-red-100"></div>`}
                     </div>
+                    ${badgeHtml}
                     <h4 class="text-lg font-semibold text-gray-900 mb-2">${post.title}</h4>
                     <p class="text-gray-600 text-sm">${post.excerpt}</p>
                 </a>
-            `).join('');
+                `;
+            }).join('');
 
             container.innerHTML = html;
         }
