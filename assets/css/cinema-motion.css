@@ -1,0 +1,396 @@
+/* ==========================================================================
+   Portfolio Cinema Motion Engine (25 Vetted Repos · GPU-Composited · 0% Idle)
+   Full-Page Fluid Wake · 3D Specular Cards · Exploded Teardown · Light+Dark
+   ========================================================================== */
+
+:root {
+  --cm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cm-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --cm-spot: rgba(220, 38, 38, 0.11);
+  --cm-spot-border: rgba(220, 38, 38, 0.35);
+  --cm-beam-a: #dc2626;
+  --cm-beam-b: #0284c7;
+  --cm-pin-bg: rgba(248, 250, 252, 0.96);
+  --cm-pin-border: rgba(15, 23, 42, 0.14);
+  --cm-pin-text: #0f172a;
+}
+
+[data-theme="dark"] {
+  --cm-spot: rgba(239, 68, 68, 0.18);
+  --cm-spot-border: rgba(248, 113, 113, 0.45);
+  --cm-beam-a: #ef4444;
+  --cm-beam-b: #38bdf8;
+  --cm-pin-bg: rgba(15, 23, 42, 0.88);
+  --cm-pin-border: rgba(148, 163, 184, 0.25);
+  --cm-pin-text: #e2e8f0;
+}
+
+/* 0. Responsive Above-the-Fold Fit: Desktop (1200px+), Tablet (768-1199px), Mobile (<768px) */
+@media (max-height: 860px) and (min-width: 1200px) {
+  #main-content {
+    padding-top: 4.5rem !important;
+    padding-bottom: 1rem !important;
+  }
+  #main-content .profile-image-container {
+    margin-bottom: 0.4rem !important;
+  }
+  #main-content .parallax-profile {
+    width: 5.25rem !important;
+    height: 5.25rem !important;
+    margin-bottom: 0.4rem !important;
+  }
+  #main-content h1.hero-title {
+    font-size: 2.5rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 0.2rem !important;
+  }
+  #main-content h2 {
+    font-size: 1.15rem !important;
+    margin-bottom: 0.2rem !important;
+  }
+  #main-content p.font-mono {
+    margin-bottom: 0.55rem !important;
+    min-height: 1.4rem !important;
+  }
+  #main-content .grid.grid-cols-2 {
+    margin-top: 0.75rem !important;
+    gap: 0.65rem !important;
+  }
+  #main-content .grid.grid-cols-2 > div {
+    padding: 0.55rem 0.75rem !important;
+  }
+  #main-content .max-w-5xl {
+    margin-top: 0.75rem !important;
+  }
+  #hairline-arch-box {
+    padding: 10px 16px !important;
+  }
+  #hairline-arch-box .hl-eyebrow {
+    margin-bottom: 0.35rem !important;
+  }
+  #hairline-arch-box svg {
+    max-height: 138px;
+  }
+  #hairline-arch-caption {
+    margin-top: 0.35rem !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  #main-content {
+    padding-top: 6.5rem !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #main-content {
+    padding-top: 7.25rem !important;
+  }
+}
+
+/* 1. Full-Viewport Fluid Wake + Particle Overlay (works across ALL slides, never slices nav) */
+#portfolioFxCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 35;
+}
+
+/* 2. Full-Page Scroll Telemetry Laser Rail (tracks ALL 9 sections, not just slide 1) */
+.cm-page-laser {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 168px;
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 40;
+  display: none;
+}
+@media (min-width: 1180px) {
+  .cm-page-laser { display: block; }
+}
+.cm-page-laser-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transform: scaleY(0);
+  background: linear-gradient(180deg, var(--cm-beam-a), var(--cm-beam-b));
+  box-shadow: 0 0 12px var(--cm-beam-a);
+  border-radius: 999px;
+  will-change: transform;
+}
+
+/* 3. Interactive 3D-Tilt + Exploded-View Architecture Teardown */
+#hairline-arch-box {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 240ms var(--cm-ease), box-shadow 260ms var(--cm-ease), border-color 220ms var(--cm-ease);
+  will-change: transform;
+}
+#hairline-arch-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--cm-spot), transparent 65%);
+  transition: opacity 220ms var(--cm-ease);
+}
+#hairline-arch-box:hover::after {
+  opacity: 1;
+}
+
+.cm-explode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--cm-spot-border);
+  background: var(--cm-pin-bg);
+  color: var(--cm-pin-text);
+  cursor: pointer;
+  transition: transform 180ms var(--cm-spring), background-color 180ms var(--cm-ease), color 180ms var(--cm-ease);
+}
+.cm-explode-btn:hover {
+  transform: translateY(-1px) scale(1.04);
+}
+.cm-explode-btn.is-exploded {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+#hairline-arch-box .hairline-node {
+  transition: transform 420ms var(--cm-spring), filter 260ms var(--cm-ease);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+#hairline-arch-box.is-exploded .hairline-node[data-stage="0"] {
+  transform: translate3d(-10px, -12px, 0) scale(1.03);
+  filter: drop-shadow(0 12px 18px rgba(123, 66, 188, 0.28));
+}
+#hairline-arch-box.is-exploded .hairline-node[data-stage="1"] {
+  transform: translate3d(-3px, -14px, 0) scale(1.04);
+  filter: drop-shadow(0 14px 20px rgba(220, 38, 38, 0.3));
+}
+#hairline-arch-box.is-exploded .hairline-node[data-stage="2"] {
+  transform: translate3d(4px, 12px, 0) scale(1.04);
+  filter: drop-shadow(0 14px 20px rgba(50, 108, 229, 0.3));
+}
+#hairline-arch-box.is-exploded .hairline-node[data-stage="3"] {
+  transform: translate3d(10px, -10px, 0) scale(1.03);
+  filter: drop-shadow(0 12px 18px rgba(101, 166, 55, 0.28));
+}
+#hairline-arch-box.is-exploded .hairline-signal {
+  stroke-dasharray: 6 5;
+  animation: cmBeamDash 0.9s linear infinite;
+}
+@keyframes cmBeamDash {
+  from { stroke-dashoffset: 22; }
+  to { stroke-dashoffset: 0; }
+}
+
+.cm-anatomy-bar {
+  margin-top: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--cm-pin-bg);
+  border: 1px solid var(--cm-pin-border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--cm-pin-text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cm-anatomy-bar strong {
+  color: #dc2626;
+}
+[data-theme="dark"] .cm-anatomy-bar strong {
+  color: #f87171;
+}
+
+/* 4. Kinetic Scroll Reveal + 3D Specular Glass Spotlight Across ALL Sections */
+.cm-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.988);
+  transition: opacity 480ms var(--cm-ease), transform 540ms var(--cm-ease);
+  will-change: opacity, transform;
+}
+.cm-reveal.cm-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.cm-spotlight {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 220ms var(--cm-ease), border-color 220ms var(--cm-ease), box-shadow 240ms var(--cm-ease);
+}
+.cm-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--cm-spot), transparent 68%);
+  transition: opacity 200ms var(--cm-ease);
+  z-index: 1;
+}
+.cm-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Magnetic CTA pull */
+.cm-magnetic {
+  transition: transform 180ms var(--cm-spring), box-shadow 200ms var(--cm-ease);
+  will-change: transform;
+}
+
+/* 4b. Kinetic Title Animations (cinetic + gsap-skills — zero extra underlines) */
+.cm-hero-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.cm-hero-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 105%, 0) rotateX(-24deg);
+  transform-origin: 50% 100%;
+  animation: cmHeroWordIn 760ms var(--cm-ease) var(--cm-delay, 0ms) forwards;
+  will-change: transform, opacity;
+}
+@keyframes cmHeroWordIn {
+  0% { opacity: 0; transform: translate3d(0, 105%, 0) rotateX(-24deg); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg); }
+}
+
+/* Luminous metallic light-sweep shimmer directly on each Hero word (Light & Dark native) */
+h1.hero-title.cm-shimmer-ready .cm-hero-word {
+  background-size: 240% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(110deg, #0f172a 0%, #0f172a 38%, #dc2626 50%, #0f172a 62%, #0f172a 100%);
+  animation: cmHeroWordIn 760ms var(--cm-ease) var(--cm-delay, 0ms) forwards, cmTitleShimmer 2.8s var(--cm-ease) 0.1s 1 forwards;
+}
+body[data-theme="dark"] h1.hero-title.cm-shimmer-ready .cm-hero-word {
+  background-image: linear-gradient(110deg, #f8fafc 0%, #f8fafc 36%, #f87171 49%, #38bdf8 55%, #f8fafc 66%, #f8fafc 100%);
+}
+h1.hero-title.cm-shimmer-ready:hover .cm-hero-word {
+  animation: cmHeroWordIn 0ms linear 0ms forwards, cmTitleShimmerHover 1.25s var(--cm-ease) 1 forwards;
+}
+@keyframes cmTitleShimmer {
+  0% { background-position: 110% 0; }
+  100% { background-position: -110% 0; }
+}
+@keyframes cmTitleShimmerHover {
+  0% { background-position: 110% 0; }
+  100% { background-position: -110% 0; }
+}
+
+/* Section h2 kinetic blur-to-sharp spring reveal (keeps original single underline intact) */
+.cm-title-reveal {
+  opacity: 0;
+  filter: blur(7px);
+  transform: translate3d(0, 16px, 0) scale(0.975);
+  transition: opacity 560ms var(--cm-ease), filter 620ms var(--cm-ease), transform 620ms var(--cm-ease);
+  will-change: opacity, filter, transform;
+}
+.cm-title-reveal.cm-in {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 5. Light-Mode Cleanup — eliminate remaining dark-box traces in Project cards (body[data-theme] aware) */
+body:not([data-theme="dark"]) #projects .bg-gray-900.rounded-xl {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body:not([data-theme="dark"]) #projects .bg-gray-900.rounded-xl h4,
+body:not([data-theme="dark"]) #projects .bg-gray-900.rounded-xl i {
+  color: #0f172a !important;
+}
+body:not([data-theme="dark"]) #projects .bg-gray-900.rounded-xl p {
+  color: #475569 !important;
+}
+body:not([data-theme="dark"]) #projects .bg-gray-900.rounded-xl:hover {
+  background: #fef2f2 !important;
+  border-color: #dc2626 !important;
+}
+body:not([data-theme="dark"]) #projects .bg-gray-900.rounded-xl:hover h4,
+body:not([data-theme="dark"]) #projects .bg-gray-900.rounded-xl:hover i {
+  color: #dc2626 !important;
+}
+
+/* 6. Contact Form Select Chevron Alignment (Light + Dark Native) */
+#subject {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.75rem !important;
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] #subject {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+}
+
+/* 7. Circular Theme-Transition Ripple */
+.cm-theme-ripple {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0.42;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.35), rgba(14, 165, 233, 0.2), transparent 70%);
+  animation: cmRippleOut 560ms var(--cm-ease) forwards;
+}
+@keyframes cmRippleOut {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.55; }
+  100% { transform: translate(-50%, -50%) scale(90); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-reveal,
+  .cm-reveal.cm-in,
+  .cm-title-reveal,
+  .cm-title-reveal.cm-in {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  #hairline-arch-box.is-exploded .hairline-signal {
+    animation: none !important;
+  }
+  .cm-theme-ripple {
+    display: none !important;
+  }
+}
